@@ -17,6 +17,7 @@ declare global {
 				messages: AnthropicMessage[];
 				system?: string;
 				output_config?: {
+					effort?: 'high' | 'low' | 'max' | 'medium' | 'xhigh';
 					format: {
 						type: 'json_schema';
 						schema: Record<string, unknown>;
@@ -58,6 +59,7 @@ export const createWorkersAiCompletion = (feature: 'description' | 'translation'
 					messages: conversation,
 					system: system,
 					output_config: {
+						effort: 'low',
 						format: {
 							type: 'json_schema',
 							schema: responseSchema.schema,

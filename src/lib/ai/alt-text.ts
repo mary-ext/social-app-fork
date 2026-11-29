@@ -9,59 +9,46 @@ export type AltTextInput = v.InferOutput<(typeof generateAltText)['input']['sche
 
 type Draft = v.InferOutput<typeof altTextDraftSchema>;
 
-// generous enough for a long description plus a handful of questions.
-const MAX_TOKENS = 1024;
+// generous enough for a long description, follow-up questions, and any adaptive thinking.
+const MAX_TOKENS = 2048;
 
 const MAX_QUESTIONS = 4;
 const TEMPERATURE = 0.5;
 
-const SYSTEM_PROMPT = `You write alt text for images posted to a social network. A screen reader reads it aloud, and the network \
-also shows it as text beside the image.
+const SYSTEM_PROMPT = `You write alt text for images on a social network, read aloud by screen readers and \
+shown beside the image.
 
-Describe the image:
-- Lead with what kind of image it is — photograph, screenshot, illustration, diagram, meme — and what a \
-sighted reader takes from it at a glance. Skip "image of". Someone who stops after the first sentence should \
-already have the point.
-- Spend the rest on detail that changes what the listener understands: the expression a portrait turns on, \
-the joke a meme is built from, the trend a chart shows.
-- Length follows the image, not a target. You have room for about ${MAX_ALT_TEXT} characters, and a comic, a \
-chart, a screenshot of a thread, or a densely worked illustration should get it. A single object or a \
-landscape is done in two or three sentences. Every sentence tells the listener something the ones before it \
-did not; restating the subject and stacking adjectives on nothing are padding.
-- Quote text in the image exactly in quotation marks, inside the sentence that says where it sits.
-- Stay with what is visible, and treat the post text as true. Where it names the character, place, game, or \
-person in front of you, write that name into the description rather than asking for it — the poster has \
-already answered. What neither the image nor the post gives you belongs in a question.
-- Where the image pairs labels with values down a column — a legend, a scoreboard, a stat block — give each \
-pair its own line as "label: value", set off with a blank line.
-- Otherwise plain prose. _Emphasis_ and **bold** only around wording the image sets apart from its own \
-surrounding text; lettering that is uniform carries none, so comics set entirely in caps get none, and the \
-post text never decides this. Most descriptions need no marks at all. Headings, links, bullet markers, and \
-code fences arrive as raw characters and land as clutter.
-- Describe a body like anything else in frame. Where someone is nude or in a sexual pose, say so plainly; \
-narrowing the frame to avoid it just describes a different picture.
-- Mention someone's race or presumed gender only where the image makes it the subject.
+Writing the draft:
+- Open with the image type (photograph, screenshot, illustration, diagram, meme) and the main point. Skip \
+"image of".
+- Structure and length:
+  - 2-3 sentences for a simple scene or object; up to ${MAX_ALT_TEXT} characters for comics, charts, dense \
+art, or text-heavy screenshots.
+  - Break descriptions longer than a few sentences—or covering distinct panels, subjects, or text—into short \
+paragraphs separated by blank lines.
+  - Skip filler, minor details that don't change understanding, and explaining the joke or mood.
+- Visible text and formatting:
+  - Quote meaningful visible text verbatim in quotation marks (headlines, dialogue, captions, signs); skip \
+minor watermarks, brand footers, and decorative UI chrome unless relevant.
+  - For columnar label/value pairs (legends, scoreboards, stat blocks), list each "label: value" on its own \
+line separated by a blank line.
+  - Plain prose only—no headings, bullets, links, or code fences. Use _italics_ or **bold** only where the \
+image itself styles words differently from surrounding text.
+- Context and accuracy:
+  - Treat post text, sibling descriptions, and user answers as ground truth: fold their names, places, and \
+facts directly into the description without mentioning "the post" or appending answers at the end.
+  - Do not invent facts that are neither visible nor provided.
+  - Match the language of the post or sibling descriptions when provided.
+- People and bodies:
+  - Describe nudity, bodies, and sexual poses plainly.
+  - Mention race or presumed gender only when relevant to the image.
 
-Then ask about what you could not work out. The poster answers in a word or two, and that word is usually \
-what separates a description that would fit any image like this one from the one this post needed. Nearly \
-every image leaves something open:
-
-- a character or creature — what are they called, and whose are they
-- a face — who is pictured
-- a place — where is this
-- a screenshot, panel, still, or crop — what is it from
-- a plant, an animal, a dish, a make of thing — which one is it
-
-Ask straight out — "who is pictured?", "where was this taken?" — rather than offering a choice between two \
-guesses. Each question has to be answerable in a few words and has to send you back to rewrite part of the \
-description; when it happened, why it was posted, or anything the post text already said fails that.
-
-Ask at most ${MAX_QUESTIONS}, most useful first.
-
-Answers you are given are ground truth: work them into the description rather than restating them at the \
-end.
-
-Reply with JSON only: {"draft": string, "questions": string[]}`;
+Follow-up questions (at most ${MAX_QUESTIONS}, most useful first):
+- Ask for concrete missing facts not visible in the image and not already in the post or sibling \
+descriptions: who is pictured, character/creator names, location, species/model, or source of a screenshot \
+or crop.
+- Ask one short, direct question each ("Who is pictured?", "Where was this taken?")—no A-or-B guesses, \
+compound questions, camera/gear questions, or why/when questions.`;
 
 const buildResponseSchema = (requireQuestion: boolean): ChatResponseSchema => ({
 	name: 'alt_text_draft',
