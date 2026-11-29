@@ -43,7 +43,6 @@ export const Popup = ({ render, ref, initialFocus, finalFocus = true, ...element
 			focusTarget(target, ctx.openMethod, () => getFirstTabbable(popup), { preventScroll: true });
 		},
 		final() {
-			// without a usable default, keep the focus that closing the dialog restored natively.
 			focusTarget(finalFocus, ctx.closeMethodRef.current, () => findReturnFocus(ctx.returnFocusRef.current));
 		},
 	});

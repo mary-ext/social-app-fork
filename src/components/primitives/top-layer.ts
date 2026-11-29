@@ -64,6 +64,11 @@ const showModal = (el: HTMLDialogElement | null): void => {
 	if (el.matches(':popover-open')) {
 		el.hidePopover();
 	}
+	// blur before showModal() so close() doesn't restore pre-open focus before `focus.final()` runs.
+	const active = document.activeElement;
+	if (active !== document.body && (active instanceof HTMLElement || active instanceof SVGElement)) {
+		active.blur();
+	}
 	el.showModal();
 	nativeFocus.set(el, document.activeElement);
 };
