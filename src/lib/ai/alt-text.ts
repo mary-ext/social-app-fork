@@ -71,7 +71,6 @@ const buildResponseSchema = (requireQuestion: boolean): ChatResponseSchema => ({
 			draft: { type: 'string' },
 			questions: {
 				items: { type: 'string' },
-				maxItems: MAX_QUESTIONS,
 				...(requireQuestion ? { minItems: 1 } : {}),
 				type: 'array',
 			},
