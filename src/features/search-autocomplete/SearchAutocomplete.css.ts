@@ -25,6 +25,7 @@ export const popup = style({
 	backgroundColor: vars.palette.contrast_0,
 	width: '100%',
 	maxHeight: '70vh',
+	overflowX: 'hidden',
 	overflowY: 'auto',
 	overscrollBehavior: 'contain',
 	selectors: {
