@@ -1,4 +1,4 @@
-'use no memo'; // React Compiler rejects the conditional hook call
+'use no memo'; // effect-only hook
 
 import { type RefObject, useLayoutEffect } from 'react';
 
@@ -6,21 +6,10 @@ import { addHighlightRanges, isHighlightSupported, type TextHighlight } from '#/
 
 const isSupported = isHighlightSupported && typeof HTMLInputElement.prototype.createValueRange === 'function';
 
-/**
- * highlights input text with the CSS Custom Highlight API; no-op when unsupported.
- *
- * @param ref the input to highlight
- * @param highlights ranges in the current input value; a new array recreates the ranges
- */
-export const useInputHighlights = (
+const useInputHighlightsImpl = (
 	ref: RefObject<HTMLInputElement | null>,
 	highlights: readonly TextHighlight[],
 ): void => {
-	if (!isSupported) {
-		return;
-	}
-
-	// oxlint-disable-next-line react/rules-of-hooks -- `isSupported` is constant, so the call order is stable
 	useLayoutEffect(() => {
 		const input = ref.current;
 		if (!input) {
@@ -38,3 +27,16 @@ export const useInputHighlights = (
 		};
 	}, [ref, highlights]);
 };
+
+const noop = () => {};
+
+/**
+ * highlights input text with the CSS Custom Highlight API; no-op when unsupported.
+ *
+ * @param ref the input to highlight
+ * @param highlights ranges in the current input value; a new array recreates the ranges
+ */
+export const useInputHighlights: (
+	ref: RefObject<HTMLInputElement | null>,
+	highlights: readonly TextHighlight[],
+) => void = isSupported ? useInputHighlightsImpl : noop;

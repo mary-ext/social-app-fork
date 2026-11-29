@@ -95,11 +95,9 @@ export function useActorStatus(actor?: AnyProfileView) {
 	const status = shadowed && 'status' in shadowed ? shadowed.status : undefined;
 
 	// only subscribe while status expiry needs revalidation.
-	const tick = useTick(!!status);
+	useTick(!!status);
 
 	const moderation = computeStatusModeration(actor, moderationOpts);
-
-	void tick; // revalidate as time passes
 
 	/*
 	 * Do not even allow Live Now to show if filtered for `contentList`.
