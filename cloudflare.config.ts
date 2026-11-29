@@ -6,6 +6,17 @@ export default defineConfig({
 		entrypoint: './worker/index.ts',
 		compatibilityDate: '2026-05-19',
 		compatibilityFlags: ['global_fetch_strictly_public'],
+		observability: {
+			enabled: true,
+			logs: {
+				enabled: true,
+				headSamplingRate: 1,
+				invocationLogs: false,
+			},
+			issues: {
+				enabled: true,
+			},
+		},
 		assets: {
 			notFoundHandling: 'single-page-application',
 			runWorkerFirst: ['/.well-known/did.json', '/oauth-client-metadata.json', '/xrpc/*'],
