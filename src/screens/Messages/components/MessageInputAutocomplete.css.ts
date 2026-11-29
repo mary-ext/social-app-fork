@@ -1,18 +1,19 @@
 import { style } from '@vanilla-extract/css';
 
 import { vars } from '#/styles/contract.css';
-import { emojiFontFamily, fontSize, space } from '#/styles/tokens.css';
+import { borderRadius, emojiFontFamily, fontSize, space } from '#/styles/tokens.css';
 
 export const popup = style({
 	boxSizing: 'border-box',
 	border: `1px solid ${vars.palette.contrast_100}`,
-	borderRadius: 12,
+	borderRadius: borderRadius.md,
 	boxShadow: vars.shadow.lg,
 	backgroundColor: vars.palette.contrast_0,
-	paddingBlock: space.xs,
+	padding: space.xs,
 	width: 320,
 	overflowX: 'hidden',
 	overflowY: 'auto',
+	scrollPaddingBlock: space.xs,
 });
 
 export const row = style({
@@ -20,9 +21,10 @@ export const row = style({
 	display: 'flex',
 	gap: space.sm,
 	outline: 'none',
+	borderRadius: borderRadius.sm,
 	backgroundColor: 'transparent',
 	paddingBlock: 8,
-	paddingInline: space.md,
+	paddingInline: space.sm,
 	width: '100%',
 	textAlign: 'start',
 	color: vars.palette.contrast_1000,

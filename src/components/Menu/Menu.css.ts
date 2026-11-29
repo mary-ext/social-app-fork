@@ -32,6 +32,7 @@ export const popup = style({
 	minWidth: fallbackVar(minWidthVar, 'auto'),
 	maxWidth: 320,
 	overflowY: 'auto',
+	scrollPaddingBlock: 4,
 	selectors: {
 		'&[data-closed]': hidden,
 	},

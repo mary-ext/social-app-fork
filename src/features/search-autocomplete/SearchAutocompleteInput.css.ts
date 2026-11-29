@@ -2,14 +2,12 @@ import { style } from '@vanilla-extract/css';
 
 import { vars } from '#/styles/contract.css';
 import { highlightStyle } from '#/styles/highlight';
-import { space } from '#/styles/tokens.css';
 
 import type { SyntaxKind } from './query-syntax';
 
 export const list = style({
 	display: 'flex',
 	flexDirection: 'column',
-	paddingBlock: space.xs,
 });
 
 export const syntaxHighlights: Record<SyntaxKind, string> = {

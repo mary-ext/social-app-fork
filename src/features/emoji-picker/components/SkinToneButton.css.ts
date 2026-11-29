@@ -40,7 +40,7 @@ export const menu = style({
 	transitionDuration: '150ms',
 	transitionProperty: 'opacity',
 	outline: 0,
-	borderRadius: 10,
+	borderRadius: 12,
 	boxShadow: `0 0 0 1px ${vars.palette.contrast_100}, ${vars.shadow.md}`,
 	backgroundColor: vars.palette.contrast_0,
 	padding: 4,

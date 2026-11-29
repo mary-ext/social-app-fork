@@ -9,22 +9,24 @@ export const popup = style({
 	borderRadius: borderRadius.md,
 	boxShadow: vars.shadow.lg,
 	backgroundColor: vars.palette.contrast_0,
-	paddingBlock: space.xs,
+	padding: space.xs,
 	width: 320,
 	maxWidth: '100%',
 	// 100% respects the tooltip host's clamped height.
 	maxHeight: 'min(360px, 100%)',
 	overflowX: 'hidden',
 	overflowY: 'auto',
+	scrollPaddingBlock: space.xs,
 });
 
 export const row = style({
 	boxSizing: 'border-box',
 	display: 'flex',
 	gap: space.sm,
+	borderRadius: borderRadius.sm,
 	backgroundColor: 'transparent',
 	paddingBlock: 8,
-	paddingInline: space.md,
+	paddingInline: space.sm,
 	width: '100%',
 	textAlign: 'start',
 	color: vars.palette.contrast_1000,

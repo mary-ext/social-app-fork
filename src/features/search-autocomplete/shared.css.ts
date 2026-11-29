@@ -5,17 +5,24 @@ import { iconSize, space } from '#/styles/tokens.css';
 
 /** row padding override for touch layouts. */
 export const rowBlock = createVar();
-/** shared inset for rows, labels and dividers. */
+/** shared inset for rows and labels. */
 export const rowInset = createVar();
+/** corner radius for rows; rounded in floating popups, square in full-bleed dialogs. */
+export const rowRadius = createVar();
+/** inline margin for dividers; flush with padded popups, inset in full-bleed dialogs. */
+export const dividerInset = createVar();
 
 export const rowBlockPadding = fallbackVar(rowBlock, '8px');
 export const rowInsetPadding = fallbackVar(rowInset, `${space.md}px`);
+export const rowBorderRadius = fallbackVar(rowRadius, '0px');
+export const dividerInsetMargin = fallbackVar(dividerInset, rowInsetPadding);
 
 export const row = style({
 	boxSizing: 'border-box',
 	display: 'flex',
 	gap: space.sm,
 	outline: 'none',
+	borderRadius: rowBorderRadius,
 	backgroundColor: 'transparent',
 	paddingBlock: rowBlockPadding,
 	paddingInline: rowInsetPadding,
