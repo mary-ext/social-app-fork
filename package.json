@@ -62,7 +62,7 @@
 		"idb-keyval": "^6.3.0",
 		"lowlight": "^3.3.0",
 		"mediabunny": "^1.66.5",
-		"tldts": "^7.6.2",
+		"tldts": "^7.6.3",
 		"valibot": "^1.5.0",
 		"wordgard": "0.7.0"
 	},
@@ -84,7 +84,7 @@
 		"oxc-transform-react": "^0.158.0",
 		"oxfmt": "^0.80.0",
 		"oxlint": "^1.95.0",
-		"tsrs": "7.1.0-beta.tsrs5",
+		"tsrs": "7.1.0-beta.tsrs6",
 		"type-fest": "^6.0.3",
 		"vite": "^8.4.0"
 	},
