@@ -31,23 +31,28 @@ const OPEN_TIMEOUT_MS = 15000;
 
 export type PlayerStatus = 'loading' | 'ok' | 'retrying' | 'stopped';
 
+export type AttachOptions = {
+	/** initial playback position in seconds. */
+	startTime: number;
+	/** called when playable renditions are loaded. */
+	onRenditions: (renditions: Rendition[], selected: number) => void;
+	/** called when subtitle tracks are announced. */
+	onSubtitles: (tracks: SubtitleTrack[]) => void;
+	/** called on unrecoverable errors. */
+	onError: (error: PlayerError) => void;
+	/** called when playback status changes. */
+	onStatus: (status: PlayerStatus) => void;
+};
+
 export type PlayerHandle = {
 	/** switches quality at the current playback position. */
 	select: (index: number) => void;
 	/** sets the read-ahead limit in seconds. */
 	setBufferAhead: (ahead: number) => void;
-	/** registers a listener and emits loaded renditions. */
-	onRenditions: (fn: (renditions: Rendition[], selected: number) => void) => void;
-	/** registers a listener and emits available subtitle tracks. */
-	onSubtitles: (fn: (tracks: SubtitleTrack[]) => void) => void;
 	/** selects and loads a subtitle track, or disables subtitles with `null`. */
 	selectSubtitle: (id: string | null) => void;
 	/** sets the vertical position for subtitle cues. */
 	setCueLine: (line: number) => void;
-	/** registers an unrecoverable error listener. */
-	onError: (fn: (error: PlayerError) => void) => void;
-	/** registers a listener and emits the current status. */
-	onStatus: (fn: (status: PlayerStatus) => void) => void;
 	/** releases the player and its resources. */
 	destroy: () => void;
 };
@@ -57,14 +62,14 @@ export type PlayerHandle = {
  *
  * @param video video element to attach
  * @param playlist the master playlist url
- * @param startTime initial playback position in seconds
- * @returns player controls and listeners
+ * @param options playback start position and event callbacks
+ * @returns player controls
  * @throws when Media Source Extensions are unavailable
  */
 export const attachHlsPlayer = (
 	video: HTMLVideoElement,
 	playlist: string,
-	startTime: number,
+	{ startTime, onRenditions, onSubtitles, onError, onStatus }: AttachOptions,
 ): PlayerHandle => {
 	if (!MediaSourceClass) {
 		throw new Error('no MediaSource implementation');
@@ -95,29 +100,18 @@ export const attachHlsPlayer = (
 	let epoch = 0;
 	let loaded = false;
 	let streamDone = false;
-	let destroyed = false;
 	let workerBroken = false;
 	let loadTime = startTime;
 	let initialSeek = startTime > 0;
 
-	let renditions: Rendition[] = [];
-	let selectedRendition = -1;
-	let onRenditions: ((r: Rendition[], selected: number) => void) | undefined;
-
-	let onError: ((error: PlayerError) => void) | undefined;
-
 	let status: PlayerStatus = 'loading';
-	let onStatus: ((status: PlayerStatus) => void) | undefined;
-
 	const setStatus = (next: PlayerStatus) => {
-		if (status === next) {
-			return;
+		if (status !== next) {
+			status = next;
+			onStatus(next);
 		}
-		status = next;
-		onStatus?.(next);
 	};
 
-	let stopped = false;
 	let recoveries = 0;
 	let lastRestart = 0;
 	let deferredRestart: ReturnType<typeof setTimeout> | undefined;
@@ -132,16 +126,15 @@ export const attachHlsPlayer = (
 			clearInterval(watchdog);
 			watchdog = undefined;
 			stuckAt = undefined;
-		} else if (watchdog === undefined && !stopped && !destroyed) {
+		} else if (watchdog === undefined && status !== 'stopped' && !signal.aborted) {
 			watchdog = setInterval(tickWatchdog, STALL_CHECK_MS);
 		}
 	};
 
 	const fail = (error: PlayerError) => {
-		if (destroyed || stopped) {
+		if (signal.aborted || status === 'stopped') {
 			return;
 		}
-		stopped = true;
 		clearTimeout(deferredRestart);
 		setWatchdog(false);
 		loaded = false;
@@ -150,11 +143,11 @@ export const attachHlsPlayer = (
 		send({ type: 'stop', epoch: nextEpoch() });
 		setStatus('stopped');
 		console.error('[hls]', error.code, error.message);
-		onError?.(error);
+		onError(error);
 	};
 
 	const buffer = createMediaBuffer({ mediaSource, video, signal, fail });
-	const subtitles = createSubtitleController(video, (id) => send({ type: 'subtitle', id }));
+	const subtitles = createSubtitleController(video, (id) => send({ type: 'subtitle', id }), onSubtitles);
 
 	// #region media source
 
@@ -224,7 +217,7 @@ export const attachHlsPlayer = (
 	};
 
 	const recover = (time: number, exhausted: PlayerError) => {
-		if (stopped) {
+		if (status === 'stopped' || signal.aborted) {
 			return;
 		}
 		if (recoveries >= MAX_RECOVERIES) {
@@ -320,7 +313,6 @@ export const attachHlsPlayer = (
 
 	const selectRendition = (index: number, time: number) => {
 		clearTimeout(deferredRestart);
-		selectedRendition = index;
 		streamDone = false;
 		buffer.clear();
 		setWatchdog(true);
@@ -339,8 +331,8 @@ export const attachHlsPlayer = (
 		switch (message.type) {
 			case 'renditions': {
 				// only the main thread can check MediaSource codec support.
-				renditions = message.renditions.filter((rendition) => canPlayMimeType(rendition.mimeType));
-				if (renditions.length === 0) {
+				const playable = message.renditions.filter((rendition) => canPlayMimeType(rendition.mimeType));
+				if (playable.length === 0) {
 					fail({
 						code: 'unsupported',
 						message: `no playable rendition among ${message.renditions.length}`,
@@ -352,9 +344,8 @@ export const attachHlsPlayer = (
 				loaded = true;
 				subtitles.announce(message.subtitles);
 
-				const preferred = pickRendition(renditions);
-				selectedRendition = preferred.index;
-				onRenditions?.(renditions, preferred.index);
+				const preferred = pickRendition(playable);
+				onRenditions(playable, preferred.index);
 
 				// switch only if the speculative stream did not match the playable rendition or start time.
 				if (
@@ -420,12 +411,12 @@ export const attachHlsPlayer = (
 		{ signal },
 	);
 
-	const onWorkerBroken = (what: string) => () => {
+	const onWorkerBroken = () => {
 		workerBroken = true;
-		fail({ code: 'demux', message: `remux worker ${what}`, fatal: true });
+		fail({ code: 'demux', message: 'remux worker failed', fatal: true });
 	};
-	worker.addEventListener('error', onWorkerBroken('failed'), { signal });
-	worker.addEventListener('messageerror', onWorkerBroken('sent an undeserializable message'), { signal });
+	worker.addEventListener('error', onWorkerBroken, { signal });
+	worker.addEventListener('messageerror', onWorkerBroken, { signal });
 
 	// #endregion
 
@@ -468,7 +459,6 @@ export const attachHlsPlayer = (
 		initialSeek = false;
 
 		recoveries = 0;
-		stopped = false;
 
 		if (isBufferedAt(video.duration, buffer.buffered(), time)) {
 			clearTimeout(deferredRestart);
@@ -505,15 +495,12 @@ export const attachHlsPlayer = (
 	send({ type: 'load', epoch: nextEpoch(), playlist, time: startTime });
 
 	return {
-		onRenditions(fn) {
-			onRenditions = fn;
-
-			if (renditions.length > 0) {
-				fn(renditions, selectedRendition);
-			}
+		select(index) {
+			selectRendition(index, video.currentTime);
 		},
-		onSubtitles(fn) {
-			subtitles.onTracks(fn);
+		setBufferAhead(ahead) {
+			requestedAhead = ahead;
+			applyBufferAhead();
 		},
 		selectSubtitle(id) {
 			subtitles.select(id);
@@ -521,37 +508,17 @@ export const attachHlsPlayer = (
 		setCueLine(line) {
 			subtitles.setCueLine(line);
 		},
-		onError(fn) {
-			onError = fn;
-		},
-		onStatus(fn) {
-			onStatus = fn;
-
-			fn(status);
-		},
-		select(index) {
-			selectRendition(index, video.currentTime);
-		},
-		setBufferAhead(ahead) {
-			requestedAhead = ahead;
-
-			applyBufferAhead();
-		},
 		destroy() {
-			if (destroyed) {
+			if (signal.aborted) {
 				return;
 			}
 
 			// invalidate in-flight work before releasing its resources.
-			destroyed = true;
-			const wasStopped = stopped;
-			stopped = true;
+			const wasStopped = status === 'stopped';
 			nextEpoch();
 			buffer.clear();
 			clearTimeout(deferredRestart);
 			setWatchdog(false);
-
-			onRenditions = onError = onStatus = undefined;
 
 			teardown.abort();
 			subtitles.destroy();

@@ -156,21 +156,19 @@ function useHlsPlayer({
 			return;
 		}
 
-		const player = attachHlsPlayer(video, playlist, lastKnownTime.current ?? 0);
+		const player = attachHlsPlayer(video, playlist, {
+			startTime: lastKnownTime.current ?? 0,
+			onRenditions: (available, selected) => {
+				setRenditions(available);
+				setSelectedRendition(selected);
+			},
+			onSubtitles: setSubtitleTracks,
+			onStatus: setStatus,
+			onError: (failure) => {
+				setError(toAppError(failure));
+			},
+		});
 		playerRef.current = player;
-
-		player.onRenditions((available, selected) => {
-			setRenditions(available);
-			setSelectedRendition(selected);
-		});
-
-		player.onSubtitles(setSubtitleTracks);
-
-		player.onStatus(setStatus);
-
-		player.onError((failure) => {
-			setError(toAppError(failure));
-		});
 
 		return () => {
 			lastKnownTime.current = video.currentTime;

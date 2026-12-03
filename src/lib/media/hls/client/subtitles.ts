@@ -32,13 +32,17 @@ const placeCues = (track: TextTrack, line: number | undefined) => {
  *
  * @param video target video
  * @param request resolves the WebVTT source of a track ID, or cancels resolving with `null`
+ * @param onTracks receives announced subtitle tracks
  * @returns subtitle controls
  */
-export const createSubtitleController = (video: HTMLVideoElement, request: (id: string | null) => void) => {
+export const createSubtitleController = (
+	video: HTMLVideoElement,
+	request: (id: string | null) => void,
+	onTracks: (tracks: SubtitleTrack[]) => void,
+) => {
 	let tracks: ManagedSubtitleTrack[] = [];
 	let selected: string | null = null;
 	let cueLine: number | undefined;
-	let onTracks: ((tracks: SubtitleTrack[]) => void) | undefined;
 
 	const findTrack = (id: string | null) => tracks.find((track) => track.id === id);
 
@@ -96,7 +100,7 @@ export const createSubtitleController = (video: HTMLVideoElement, request: (id: 
 				return { id, label, language, element };
 			});
 			show();
-			onTracks?.(tracks);
+			onTracks(tracks);
 
 			if (selected !== null) {
 				requestSource();
@@ -141,20 +145,8 @@ export const createSubtitleController = (video: HTMLVideoElement, request: (id: 
 			cueLine = line;
 			placeSelected();
 		},
-		/**
-		 * replaces the track listener, immediately reporting tracks if any are available.
-		 *
-		 * @param fn listener for announced tracks
-		 */
-		onTracks(fn: (tracks: SubtitleTrack[]) => void) {
-			onTracks = fn;
-			if (tracks.length > 0) {
-				fn(tracks);
-			}
-		},
-		/** removes all tracks and drops the listener. */
+		/** removes all tracks. */
 		destroy() {
-			onTracks = undefined;
 			removeTracks();
 		},
 	};
