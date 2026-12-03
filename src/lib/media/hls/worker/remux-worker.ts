@@ -3,6 +3,7 @@ import { toPlayerError } from './errors';
 import { createFetcher, createStreamer, type Fetch, type Stream } from './network';
 import {
 	parseSubtitleMaster,
+	parseSubtitleMedia,
 	parseVideoMaster,
 	parseVideoMedia,
 	UnsupportedPlaylistError,
@@ -12,7 +13,6 @@ import {
 	type VideoVariant,
 } from './playlist';
 import { createRemuxer, type Timeline } from './remux';
-import { streamSubtitleCues } from './subtitles';
 import { fetchWarmed, warmPlaylist } from './warm';
 
 const PROGRESS_INTERVAL_MS = 1000;
@@ -82,22 +82,26 @@ const selectSubtitles = (id: string | null) => {
 	}
 
 	const controller = new AbortController();
+	const fetchResource = session.network.fetch;
 
 	session.subtitleRequest = controller;
-	streamSubtitleCues({
-		rendition,
-		fetchResource: session.network.fetch,
-		signal: controller.signal,
-		emit: (cues) => {
-			if (cues.length > 0) {
-				post({ type: 'cues', id: rendition.url, cues });
+
+	void (async () => {
+		try {
+			// Bluesky's video service publishes each rendition as one WebVTT file timed from the first
+			// video frame; later segments are ignored.
+			const { segments } = parseSubtitleMedia(
+				await fetchResource('subtitle', rendition.url, controller.signal),
+			);
+			if (!controller.signal.aborted) {
+				post({ type: 'subtitle', id: rendition.url, url: segments[0]!.url });
 			}
-		},
-	}).catch((error: unknown) => {
-		if (!controller.signal.aborted) {
-			console.warn('[hls] subtitles unavailable', error);
+		} catch (error) {
+			if (!controller.signal.aborted) {
+				console.warn('[hls] subtitles unavailable', error);
+			}
 		}
-	});
+	})();
 };
 
 const mediaPlaylist = async (current: Session, variant: VideoVariant, signal: AbortSignal) => {

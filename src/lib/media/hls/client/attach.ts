@@ -78,6 +78,8 @@ export const attachHlsPlayer = (
 
 	// iOS Safari requires this before ManagedMediaSource can open.
 	video.disableRemotePlayback = true;
+	// cross-origin subtitle tracks only load when the media element requests CORS.
+	video.crossOrigin = 'anonymous';
 	video.src = objectUrl;
 	// set after src resets playback; before metadata, currentTime stores the start position.
 	video.currentTime = startTime;
@@ -304,9 +306,9 @@ export const attachHlsPlayer = (
 	};
 
 	const handleMessage = async (message: WorkerToMain) => {
-		// subtitle streams use track IDs instead of video epochs.
-		if (message.type === 'cues') {
-			subtitles.addCues(message.id, message.cues);
+		// subtitle sources use track IDs instead of video epochs.
+		if (message.type === 'subtitle') {
+			subtitles.setSource(message.id, message.url);
 			return;
 		}
 		if (message.epoch !== epoch) {

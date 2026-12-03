@@ -22,15 +22,6 @@ export type Rendition = {
 export const pickRendition = <T extends Rendition>(renditions: T[]) =>
 	renditions.reduce((best, rendition) => (rendition.height > best.height ? rendition : best));
 
-export type SubtitleCue = {
-	start: number;
-	end: number;
-	text: string;
-	align?: 'start' | 'center' | 'end' | 'left' | 'right';
-	position?: number;
-	size?: number;
-};
-
 export type SubtitleRenditionInfo = {
 	id: string;
 	label: string;
@@ -63,7 +54,7 @@ export type WorkerToMain =
 	| { type: 'init'; epoch: number; mimeType: string }
 	| { type: 'duration'; epoch: number; duration: number }
 	| { type: 'chunk'; epoch: number; data: Uint8Array<ArrayBuffer> }
-	| { type: 'cues'; id: string; cues: SubtitleCue[] }
+	| { type: 'subtitle'; id: string; url: string }
 	| { type: 'done'; epoch: number }
 	| { type: 'retrying'; epoch: number }
 	| { type: 'progress'; epoch: number }

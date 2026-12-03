@@ -1,4 +1,4 @@
-import type { SubtitleCue, SubtitleRenditionInfo } from '../shared/protocol';
+import type { SubtitleRenditionInfo } from '../shared/protocol';
 
 export type SubtitleTrack = {
 	id: string;
@@ -6,62 +6,17 @@ export type SubtitleTrack = {
 	language: string;
 };
 
-type ManagedSubtitleTrack = SubtitleTrack & { track: TextTrack };
+type ManagedSubtitleTrack = SubtitleTrack & { element: HTMLTrackElement };
 
-const resetSubtitleTrack = (track: TextTrack) => {
-	const cues = track.cues;
-
-	for (let i = (cues?.length ?? 0) - 1; i >= 0; i--) {
-		track.removeCue(cues![i]!);
-	}
-};
-
-// text tracks cannot be removed; reuse them by rendition order.
-const claimTracks = (video: HTMLVideoElement, wanted: { label: string; language: string }[]) => {
-	const existing = [...video.textTracks].filter((track) => track.kind === 'subtitles');
-
-	return wanted.map(({ label, language }, index) => {
-		const reused = existing[index];
-		if (!reused || reused.label !== label || reused.language !== language) {
-			return video.addTextTrack('subtitles', label, language);
-		}
-
-		resetSubtitleTrack(reused);
-
-		return reused;
-	});
-};
-
-const placeCue = (cue: VTTCue, line: number | undefined) => {
+const placeCues = (track: TextTrack, line: number | undefined) => {
 	if (line === undefined) {
 		return;
 	}
 
-	cue.snapToLines = false;
-	cue.line = line;
-};
-
-const toVttCue = ({ start, end, text, align, position, size }: SubtitleCue, line: number | undefined) => {
-	const cue = new VTTCue(start, end, text);
-
-	if (align !== undefined) {
-		cue.align = align;
-	}
-	if (position !== undefined) {
-		cue.position = position;
-	}
-	if (size !== undefined) {
-		cue.size = size;
-	}
-	placeCue(cue, line);
-
-	return cue;
-};
-
-const placeTrackCues = (track: TextTrack, line: number) => {
 	for (const cue of track.cues ?? []) {
 		if (cue instanceof VTTCue) {
-			placeCue(cue, line);
+			cue.snapToLines = false;
+			cue.line = line;
 		}
 	}
 
@@ -76,7 +31,7 @@ const placeTrackCues = (track: TextTrack, line: number) => {
  * manages subtitle tracks on a video.
  *
  * @param video target video
- * @param request starts loading cues for a track ID, or stops loading with `null`
+ * @param request resolves the WebVTT source of a track ID, or cancels resolving with `null`
  * @returns subtitle controls
  */
 export const createSubtitleController = (video: HTMLVideoElement, request: (id: string | null) => void) => {
@@ -85,15 +40,41 @@ export const createSubtitleController = (video: HTMLVideoElement, request: (id: 
 	let cueLine: number | undefined;
 	let onTracks: ((tracks: SubtitleTrack[]) => void) | undefined;
 
+	const findTrack = (id: string | null) => tracks.find((track) => track.id === id);
+
+	// disabled tracks expose no cues, so the line is applied to the selected track whenever it shows.
+	const placeSelected = () => {
+		const target = findTrack(selected);
+		if (target) {
+			placeCues(target.element.track, cueLine);
+		}
+	};
+
 	const show = () => {
-		for (const track of tracks) {
-			track.track.mode = track.id === selected ? 'showing' : 'hidden';
+		for (const { id, element } of tracks) {
+			// disabled tracks don't fetch their source.
+			element.track.mode = id === selected ? 'showing' : 'disabled';
+		}
+		placeSelected();
+	};
+
+	const removeTracks = () => {
+		for (const { element } of tracks) {
+			element.remove();
+		}
+		tracks = [];
+	};
+
+	const requestSource = () => {
+		const target = findTrack(selected);
+		if (!target?.element.src) {
+			request(target?.id ?? null);
 		}
 	};
 
 	return {
 		/**
-		 * updates available tracks, clears their cues, and reloads the selection.
+		 * replaces the available tracks and reloads the selection.
 		 *
 		 * @param renditions renditions announced by the worker
 		 */
@@ -102,41 +83,41 @@ export const createSubtitleController = (video: HTMLVideoElement, request: (id: 
 				return;
 			}
 
-			const claimed = claimTracks(video, renditions);
-			tracks = renditions.map(({ id, label, language }, index) => {
-				const track = claimed[index]!;
+			removeTracks();
+			tracks = renditions.map(({ id, label, language }) => {
+				const element = document.createElement('track');
 
-				track.mode = 'hidden';
+				element.kind = 'subtitles';
+				element.label = label;
+				element.srclang = language;
+				element.addEventListener('load', () => placeCues(element.track, cueLine));
+				video.append(element);
 
-				return { id, label, language, track };
+				return { id, label, language, element };
 			});
+			show();
 			onTracks?.(tracks);
 
 			if (selected !== null) {
-				show();
-				request(selected);
+				requestSource();
 			}
 		},
 		/**
-		 * adds cues to a track.
+		 * sets the WebVTT source of a track.
 		 *
-		 * @param id destination track ID; unknown IDs are ignored
-		 * @param cues cues to add
+		 * @param id track ID; unknown IDs and tracks that already have a source are ignored
+		 * @param url WebVTT file URL
 		 */
-		addCues(id: string, cues: SubtitleCue[]) {
-			const target = tracks.find((track) => track.id === id);
-			if (!target) {
-				return;
-			}
-
-			for (const cue of cues) {
-				target.track.addCue(toVttCue(cue, cueLine));
+		setSource(id: string, url: string) {
+			const target = findTrack(id);
+			if (target && !target.element.src) {
+				target.element.src = url;
 			}
 		},
 		/**
-		 * selects a track and requests its cues.
+		 * selects a track and requests its source.
 		 *
-		 * @param id track ID, or `null` to hide subtitles and stop loading cues
+		 * @param id track ID, or `null` to hide subtitles
 		 */
 		select(id: string | null) {
 			if (id === selected) {
@@ -144,14 +125,8 @@ export const createSubtitleController = (video: HTMLVideoElement, request: (id: 
 			}
 
 			selected = id;
-			// subtitle streams restart from their first segment.
-			const target = tracks.find((track) => track.id === id);
-			if (target) {
-				resetSubtitleTrack(target.track);
-			}
 			show();
-
-			request(id);
+			requestSource();
 		},
 		/**
 		 * sets the vertical position of all cues.
@@ -164,9 +139,7 @@ export const createSubtitleController = (video: HTMLVideoElement, request: (id: 
 			}
 
 			cueLine = line;
-			for (const { track } of tracks) {
-				placeTrackCues(track, line);
-			}
+			placeSelected();
 		},
 		/**
 		 * replaces the track listener, immediately reporting tracks if any are available.
@@ -179,12 +152,10 @@ export const createSubtitleController = (video: HTMLVideoElement, request: (id: 
 				fn(tracks);
 			}
 		},
-		/** disables all tracks and drops the listener. */
+		/** removes all tracks and drops the listener. */
 		destroy() {
 			onTracks = undefined;
-			for (const { track } of tracks) {
-				track.mode = 'disabled';
-			}
+			removeTracks();
 		},
 	};
 };
