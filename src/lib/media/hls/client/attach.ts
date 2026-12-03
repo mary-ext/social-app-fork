@@ -93,6 +93,7 @@ export const attachHlsPlayer = (
 	let epoch = 0;
 	let loaded = false;
 	let destroyed = false;
+	let loadTime = startTime;
 
 	let renditions: Rendition[] = [];
 	let selectedRendition = -1;
@@ -139,17 +140,7 @@ export const attachHlsPlayer = (
 
 	// #region media source
 
-	let opened = false;
-	const openPromise = new Promise<void>((resolve) => {
-		mediaSource.addEventListener(
-			'sourceopen',
-			() => {
-				opened = true;
-				resolve();
-			},
-			{ once: true, signal },
-		);
-	});
+	mediaSource.addEventListener('sourceopen', () => URL.revokeObjectURL(objectUrl), { once: true, signal });
 
 	let requestedAhead = BUFFER_AHEAD.background;
 	let sated = false;
@@ -195,7 +186,8 @@ export const attachHlsPlayer = (
 		buffer.clear();
 
 		if (!loaded) {
-			send({ type: 'load', epoch: nextEpoch(), playlist });
+			loadTime = time;
+			send({ type: 'load', epoch: nextEpoch(), playlist, time });
 			return;
 		}
 
@@ -218,7 +210,7 @@ export const attachHlsPlayer = (
 	};
 
 	const onWaiting = () => {
-		if (!opened) {
+		if (mediaSource.readyState === 'closed') {
 			if (!video.paused && performance.now() - attachedAt > OPEN_TIMEOUT_MS) {
 				fail({
 					code: 'media',
@@ -305,7 +297,7 @@ export const attachHlsPlayer = (
 		send({ type: 'select', epoch: nextEpoch(), index, time });
 	};
 
-	const handleMessage = async (message: WorkerToMain) => {
+	const handleMessage = (message: WorkerToMain) => {
 		// subtitle sources use track IDs instead of video epochs.
 		if (message.type === 'subtitle') {
 			subtitles.setSource(message.id, message.url);
@@ -330,16 +322,17 @@ export const attachHlsPlayer = (
 				loaded = true;
 				subtitles.announce(message.subtitles);
 
-				await openPromise;
-
-				if (message.epoch !== epoch || destroyed) {
-					break;
-				}
-
 				const preferred = pickRendition(renditions);
-
+				selectedRendition = preferred.index;
 				onRenditions?.(renditions, preferred.index);
-				selectRendition(preferred.index, video.currentTime);
+
+				// switch only if the speculative stream did not match the playable rendition or start time.
+				if (
+					message.epoch === epoch &&
+					(preferred.index !== message.selected || Math.abs(video.currentTime - loadTime) > 0.01)
+				) {
+					selectRendition(preferred.index, video.currentTime);
+				}
 				break;
 			}
 			case 'duration': {
@@ -348,12 +341,6 @@ export const attachHlsPlayer = (
 			}
 			case 'init': {
 				lastDelivery = performance.now();
-				await openPromise;
-
-				if (message.epoch !== epoch || destroyed) {
-					break;
-				}
-
 				buffer.configure(message.mimeType);
 				break;
 			}
@@ -397,7 +384,7 @@ export const attachHlsPlayer = (
 	worker.addEventListener(
 		'message',
 		(event: MessageEvent<WorkerToMain>) => {
-			void handleMessage(event.data);
+			handleMessage(event.data);
 		},
 		{ signal },
 	);
@@ -450,7 +437,7 @@ export const attachHlsPlayer = (
 
 	// #endregion
 
-	send({ type: 'load', epoch: nextEpoch(), playlist });
+	send({ type: 'load', epoch: nextEpoch(), playlist, time: startTime });
 	// overwrite the previous player's read-ahead limit.
 	applyBufferAhead();
 

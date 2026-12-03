@@ -15,7 +15,7 @@ type BufferWindow = { back: number; forward: number; minimum: number };
 
 type Operation =
 	| { type: 'append'; data: Uint8Array<ArrayBuffer> }
-	| { type: 'changeType'; mimeType: string }
+	| { type: 'configure'; mimeType: string }
 	| { type: 'duration'; duration: number }
 	| ({ type: 'evict' } & BufferWindow)
 	| { type: 'end' };
@@ -71,19 +71,66 @@ export const createMediaBuffer = ({
 	};
 
 	const pump = () => {
-		if (signal.aborted || !sourceBuffer || sourceBuffer.updating) {
+		if (signal.aborted || mediaSource.readyState === 'closed' || sourceBuffer?.updating) {
 			return;
 		}
 		while (queue.length > 0) {
 			const operation = queue[0]!;
 			switch (operation.type) {
+				case 'configure': {
+					if (operation.mimeType === sourceMimeType) {
+						break;
+					}
+
+					if (sourceBuffer) {
+						sourceMimeType = operation.mimeType;
+						try {
+							sourceBuffer.changeType(operation.mimeType);
+						} catch (error) {
+							fail({ code: 'unsupported', message: String(error), fatal: true });
+							return;
+						}
+
+						break;
+					}
+
+					if (!canPlayMimeType(operation.mimeType)) {
+						fail({
+							code: 'unsupported',
+							message: `MediaSource cannot play ${operation.mimeType}`,
+							fatal: true,
+						});
+						return;
+					}
+
+					try {
+						sourceBuffer = mediaSource.addSourceBuffer(operation.mimeType);
+					} catch (error) {
+						fail({ code: 'media', message: String(error), fatal: true });
+						return;
+					}
+
+					sourceMimeType = operation.mimeType;
+					sourceBuffer.addEventListener('updateend', pump, { signal });
+					sourceBuffer.addEventListener(
+						'error',
+						() => {
+							fail({ code: 'media', message: 'SourceBuffer error', fatal: true });
+						},
+						{ signal },
+					);
+					break;
+				}
 				case 'append': {
+					if (!sourceBuffer) {
+						return;
+					}
 					try {
 						sourceBuffer.appendBuffer(operation.data);
 					} catch (error) {
 						if (!(error instanceof DOMException) || error.name !== 'QuotaExceededError') {
 							fail({ code: 'media', message: String(error), fatal: true });
-							break;
+							return;
 						}
 
 						// keep the chunk and retry after emergency eviction.
@@ -93,7 +140,7 @@ export const createMediaBuffer = ({
 								message: 'SourceBuffer is full with nothing evictable',
 								fatal: true,
 							});
-							break;
+							return;
 						}
 
 						panics++;
@@ -105,19 +152,9 @@ export const createMediaBuffer = ({
 					queue.shift();
 					return;
 				}
-				case 'changeType': {
-					try {
-						sourceBuffer.changeType(operation.mimeType);
-					} catch (error) {
-						fail({ code: 'unsupported', message: String(error), fatal: true });
-						return;
-					}
-
-					break;
-				}
 				case 'duration': {
-					const buffered = sourceBuffer.buffered;
-					const end = buffered.length > 0 ? buffered.end(buffered.length - 1) : 0;
+					const ranges = sourceBuffer?.buffered;
+					const end = ranges && ranges.length > 0 ? ranges.end(ranges.length - 1) : 0;
 					// MSE rejects durations shorter than buffered media.
 					if (mediaSource.readyState === 'open' && operation.duration >= end) {
 						try {
@@ -139,7 +176,7 @@ export const createMediaBuffer = ({
 
 					attempted = range;
 					try {
-						sourceBuffer.remove(range.start, range.end);
+						sourceBuffer!.remove(range.start, range.end);
 					} catch (error) {
 						fail({ code: 'media', message: String(error), fatal: true });
 						return;
@@ -164,6 +201,8 @@ export const createMediaBuffer = ({
 		}
 	};
 
+	mediaSource.addEventListener('sourceopen', pump, { once: true, signal });
+
 	const enqueue = (operation: Operation) => {
 		queue.push(operation);
 		pump();
@@ -173,38 +212,12 @@ export const createMediaBuffer = ({
 		/** @returns buffered time ranges, if a SourceBuffer exists */
 		buffered: () => sourceBuffer?.buffered,
 		/**
-		 * prepares the SourceBuffer for media of a MIME type; the MediaSource must be open.
+		 * queues preparing the SourceBuffer for media of a MIME type.
 		 *
 		 * @param mimeType MIME type of the following chunks
-		 * @throws if creating the SourceBuffer fails
 		 */
 		configure(mimeType: string) {
-			if (mimeType === sourceMimeType) {
-				return;
-			}
-
-			if (sourceBuffer) {
-				sourceMimeType = mimeType;
-				enqueue({ type: 'changeType', mimeType });
-				return;
-			}
-
-			if (!canPlayMimeType(mimeType)) {
-				fail({ code: 'unsupported', message: `MediaSource cannot play ${mimeType}`, fatal: true });
-				return;
-			}
-
-			sourceMimeType = mimeType;
-			sourceBuffer = mediaSource.addSourceBuffer(mimeType);
-			sourceBuffer.addEventListener('updateend', pump, { signal });
-			sourceBuffer.addEventListener(
-				'error',
-				() => {
-					fail({ code: 'media', message: 'SourceBuffer error', fatal: true });
-				},
-				{ signal },
-			);
-			pump();
+			enqueue({ type: 'configure', mimeType });
 		},
 		/**
 		 * queues a media chunk.

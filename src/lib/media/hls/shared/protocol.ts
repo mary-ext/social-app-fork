@@ -38,7 +38,7 @@ export type PlayerError = {
 };
 
 export type MainToWorker =
-	| { type: 'load'; epoch: number; playlist: string }
+	| { type: 'load'; epoch: number; playlist: string; time: number }
 	| { type: 'select'; epoch: number; index: number; time: number }
 	// `time` bounds read-ahead; `from` resumes fetching at or after it. both are in seconds.
 	| { type: 'seek'; epoch: number; time: number; from: number }
@@ -50,7 +50,13 @@ export type MainToWorker =
 	| { type: 'warm'; playlist: string };
 
 export type WorkerToMain =
-	| { type: 'renditions'; epoch: number; renditions: Rendition[]; subtitles: SubtitleRenditionInfo[] }
+	| {
+			type: 'renditions';
+			epoch: number;
+			renditions: Rendition[];
+			subtitles: SubtitleRenditionInfo[];
+			selected: number;
+	  }
 	| { type: 'init'; epoch: number; mimeType: string }
 	| { type: 'duration'; epoch: number; duration: number }
 	| { type: 'chunk'; epoch: number; data: Uint8Array<ArrayBuffer> }

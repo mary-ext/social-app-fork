@@ -1,4 +1,4 @@
-import { BUFFER_AHEAD, type MainToWorker, type WorkerToMain } from '../shared/protocol';
+import { BUFFER_AHEAD, pickRendition, type MainToWorker, type WorkerToMain } from '../shared/protocol';
 import { toPlayerError } from './errors';
 import { createFetcher, createStreamer, type Fetch, type Stream } from './network';
 import {
@@ -207,7 +207,7 @@ const streamFrom = async ({
 	post({ type: 'done', epoch: myEpoch });
 };
 
-const load = async (playlist: string, myEpoch: number) => {
+const load = async (playlist: string, time: number, myEpoch: number) => {
 	let lastProgress = 0;
 
 	const controller = new AbortController();
@@ -248,6 +248,8 @@ const load = async (playlist: string, myEpoch: number) => {
 		throw new UnsupportedPlaylistError('master playlist has no AVC rendition');
 	}
 
+	const preferred = pickRendition(current.variants);
+
 	post({
 		type: 'renditions',
 		epoch: myEpoch,
@@ -258,6 +260,15 @@ const load = async (playlist: string, myEpoch: number) => {
 			mimeType,
 		})),
 		subtitles: current.subtitles.map(({ url, label, language }) => ({ id: url, label, language })),
+		selected: preferred.index,
+	});
+
+	// speculatively start streaming the preferred rendition without waiting for a main-thread round-trip.
+	await streamFrom({
+		index: preferred.index,
+		time,
+		from: time,
+		myEpoch,
 	});
 };
 
@@ -299,7 +310,7 @@ self.addEventListener('message', (event) => {
 
 	switch (message.type) {
 		case 'load': {
-			load(message.playlist, message.epoch).catch(report(message.epoch));
+			load(message.playlist, message.time, message.epoch).catch(report(message.epoch));
 			break;
 		}
 		case 'stop': {
