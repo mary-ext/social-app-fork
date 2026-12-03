@@ -1,5 +1,4 @@
 import { MPEG_TS_TIMESCALE, type AudioConfig, type AvcConfig } from './mpeg-ts';
-import { ByteWriter } from './writer';
 
 export type MuxSample = {
 	data: Uint8Array;
@@ -11,231 +10,155 @@ export type MuxSample = {
 
 export type TrackSize = { height: number; width: number };
 
-const openBox = (writer: ByteWriter, type: string) => {
-	const at = writer.length;
+const TRACK_ID = { video: 1, audio: 2 } as const;
 
-	writer.u32(0);
-	writer.text(type);
+// #region bytes
 
-	return at;
+type Part = Uint8Array | number[];
+
+// `>>>` wraps negatives to two's complement and keeps values up to 2^32 unsigned.
+const u16 = (value: number) => [(value >>> 8) & 255, value & 255];
+const u32 = (value: number) => [value >>> 24, (value >>> 16) & 255, (value >>> 8) & 255, value & 255];
+const u64 = (value: number) => [...u32(value / 2 ** 32), ...u32(value)];
+const zeros = (length: number) => new Uint8Array(length);
+const ascii = (text: string) => Array.from(text, (char) => char.charCodeAt(0));
+
+const concat = (parts: Part[]) => {
+	const result = new Uint8Array(parts.reduce((length, part) => length + part.length, 0));
+	let offset = 0;
+
+	for (const part of parts) {
+		result.set(part, offset);
+		offset += part.length;
+	}
+
+	return result;
 };
 
-const openFullBox = (writer: ByteWriter, type: string, version: number, flags: number) => {
-	const at = openBox(writer, type);
+// box types are encoded on every fragment; keep their bytes.
+const typeCodes = new Map<string, number[]>();
 
-	writer.u8(version);
-	writer.u8(flags >>> 16);
-	writer.u8(flags >>> 8);
-	writer.u8(flags);
+const box = (type: string, ...parts: Part[]) => {
+	let code = typeCodes.get(type);
+	if (!code) {
+		code = ascii(type);
+		typeCodes.set(type, code);
+	}
 
-	return at;
+	const result = concat([zeros(4), code, ...parts]);
+
+	result.set(u32(result.length));
+	return result;
 };
 
-const closeBox = (writer: ByteWriter, at: number) => {
-	writer.patchU32(at, writer.length - at);
+const fullBox = (type: string, version: number, flags: number, ...parts: Part[]) => {
+	return box(type, [version, ...u32(flags).slice(1)], ...parts);
 };
 
-const writeMatrix = (writer: ByteWriter) => {
-	writer.u32(0x00010000);
-	writer.zeros(12);
-	writer.u32(0x00010000);
-	writer.zeros(12);
-	writer.u32(0x40000000);
-};
+const MATRIX = [0x00010000, 0, 0, 0, 0x00010000, 0, 0, 0, 0x40000000].flatMap(u32);
+
+// #endregion
 
 // #region initialization segment
 
-const writeDataInformation = (writer: ByteWriter) => {
-	const dinf = openBox(writer, 'dinf');
-	const dref = openFullBox(writer, 'dref', 0, 0);
-
-	writer.u32(1);
-	closeBox(writer, openFullBox(writer, 'url ', 0, 1));
-	closeBox(writer, dref);
-	closeBox(writer, dinf);
+const videoSampleEntry = ({ width, height }: TrackSize, { sps, pps }: AvcConfig) => {
+	return box(
+		'avc1',
+		zeros(6),
+		u16(1),
+		zeros(16),
+		u16(width),
+		u16(height),
+		u32(0x00480000),
+		u32(0x00480000),
+		zeros(4),
+		u16(1),
+		zeros(32),
+		u16(0x18),
+		u16(0xffff),
+		// one SPS and one PPS, 4-byte NAL unit lengths
+		box('avcC', [1, sps[1]!, sps[2]!, sps[3]!, 0xff, 0xe1], u16(sps.length), sps, [1], u16(pps.length), pps),
+	);
 };
 
-const writeAvcConfiguration = (writer: ByteWriter, { pps, sps }: AvcConfig) => {
-	const avcC = openBox(writer, 'avcC');
-
-	writer.u8(1);
-	writer.u8(sps[1]!);
-	writer.u8(sps[2]!);
-	writer.u8(sps[3]!);
-	writer.u8(0xff);
-	writer.u8(0xe1);
-	writer.u16(sps.byteLength);
-	writer.bytes(sps);
-	writer.u8(1);
-	writer.u16(pps.byteLength);
-	writer.bytes(pps);
-	closeBox(writer, avcC);
+const audioSampleEntry = ({ channels, objectType, rateIndex, sampleRate }: AudioConfig) => {
+	return box(
+		'mp4a',
+		zeros(6),
+		u16(1),
+		zeros(8),
+		u16(channels),
+		u16(16),
+		zeros(4),
+		u32(sampleRate * 2 ** 16),
+		fullBox(
+			'esds',
+			0,
+			0,
+			// ES_Descriptor, then DecoderConfigDescriptor for AAC audio with zeroed buffer size and bitrates
+			[0x03, 0x19, 0, 1, 0, 0x04, 0x11, 0x40, 0x15],
+			zeros(11),
+			// DecoderSpecificInfo holding the AudioSpecificConfig, then SLConfigDescriptor
+			[0x05, 0x02, (objectType << 3) | (rateIndex >>> 1), ((rateIndex & 1) << 7) | (channels << 3)],
+			[0x06, 0x01, 0x02],
+		),
+	);
 };
 
-const writeVideoSampleEntry = (writer: ByteWriter, size: TrackSize, avc: AvcConfig) => {
-	const avc1 = openBox(writer, 'avc1');
-
-	writer.zeros(6);
-	writer.u16(1);
-	writer.zeros(16);
-	writer.u16(size.width);
-	writer.u16(size.height);
-	writer.u32(0x00480000);
-	writer.u32(0x00480000);
-	writer.u32(0);
-	writer.u16(1);
-	writer.zeros(32);
-	writer.u16(0x18);
-	writer.u16(0xffff);
-	writeAvcConfiguration(writer, avc);
-	closeBox(writer, avc1);
-};
-
-// fixed MPEG-4 AAC descriptors.
-const writeElementaryStream = (writer: ByteWriter, config: AudioConfig) => {
-	const esds = openFullBox(writer, 'esds', 0, 0);
-
-	// ES_Descriptor
-	writer.u8(0x03);
-	writer.u8(0x19);
-	writer.u16(1);
-	writer.u8(0);
-	// DecoderConfigDescriptor: AAC audio, zeroed bufferSizeDB and bitrates
-	writer.u8(0x04);
-	writer.u8(0x11);
-	writer.u8(0x40);
-	writer.u8(0x15);
-	writer.zeros(11);
-	// DecoderSpecificInfo: AudioSpecificConfig
-	writer.u8(0x05);
-	writer.u8(0x02);
-	writer.u8((config.objectType << 3) | (config.rateIndex >>> 1));
-	writer.u8(((config.rateIndex & 1) << 7) | (config.channels << 3));
-	// SLConfigDescriptor
-	writer.u8(0x06);
-	writer.u8(0x01);
-	writer.u8(0x02);
-	closeBox(writer, esds);
-};
-
-const writeAudioSampleEntry = (writer: ByteWriter, config: AudioConfig) => {
-	const mp4a = openBox(writer, 'mp4a');
-
-	writer.zeros(6);
-	writer.u16(1);
-	writer.zeros(8);
-	writer.u16(config.channels);
-	writer.u16(16);
-	writer.zeros(4);
-	writer.u32(config.sampleRate * 2 ** 16);
-	writeElementaryStream(writer, config);
-	closeBox(writer, mp4a);
-};
-
-const writeSampleTable = (writer: ByteWriter, writeEntry: () => void) => {
-	const stbl = openBox(writer, 'stbl');
-	const stsd = openFullBox(writer, 'stsd', 0, 0);
-
-	writer.u32(1);
-	writeEntry();
-	closeBox(writer, stsd);
-	for (const type of ['stts', 'stsc'] as const) {
-		const at = openFullBox(writer, type, 0, 0);
-		writer.u32(0);
-		closeBox(writer, at);
-	}
-	const stsz = openFullBox(writer, 'stsz', 0, 0);
-
-	writer.u32(0);
-	writer.u32(0);
-	closeBox(writer, stsz);
-	const stco = openFullBox(writer, 'stco', 0, 0);
-
-	writer.u32(0);
-	closeBox(writer, stco);
-	closeBox(writer, stbl);
-};
-
-const writeMediaBox = (
-	writer: ByteWriter,
-	type: 'audio' | 'video',
-	timescale: number,
-	writeEntry: () => void,
+const track = (
+	options:
+		| { type: 'audio'; timescale: number; entry: Uint8Array }
+		| { type: 'video'; size: TrackSize; timescale: number; entry: Uint8Array },
 ) => {
-	const video = type === 'video';
-	const mdia = openBox(writer, 'mdia');
-	const mdhd = openFullBox(writer, 'mdhd', 0, 0);
+	const video = options.type === 'video';
+	// audio tracks use volume; video tracks use dimensions.
+	const { width, height } = video ? options.size : { width: 0, height: 0 };
 
-	writer.zeros(8);
-	writer.u32(timescale);
-	writer.u32(0);
-	writer.u16(0x55c4);
-	writer.u16(0);
-	closeBox(writer, mdhd);
-
-	const hdlr = openFullBox(writer, 'hdlr', 0, 0);
-
-	writer.u32(0);
-	writer.text(video ? 'vide' : 'soun');
-	writer.zeros(12);
-	writer.text(video ? 'VideoHandler\0' : 'SoundHandler\0');
-	closeBox(writer, hdlr);
-
-	const minf = openBox(writer, 'minf');
-
-	if (video) {
-		const vmhd = openFullBox(writer, 'vmhd', 0, 1);
-		writer.zeros(8);
-		closeBox(writer, vmhd);
-	} else {
-		const smhd = openFullBox(writer, 'smhd', 0, 0);
-		writer.zeros(4);
-		closeBox(writer, smhd);
-	}
-
-	writeDataInformation(writer);
-	writeSampleTable(writer, writeEntry);
-	closeBox(writer, minf);
-	closeBox(writer, mdia);
+	return box(
+		'trak',
+		fullBox(
+			'tkhd',
+			0,
+			7,
+			zeros(8),
+			u32(TRACK_ID[options.type]),
+			zeros(20),
+			u16(video ? 0 : 0x100),
+			zeros(2),
+			MATRIX,
+			u32(width * 2 ** 16),
+			u32(height * 2 ** 16),
+		),
+		box(
+			'mdia',
+			fullBox('mdhd', 0, 0, zeros(8), u32(options.timescale), zeros(4), u16(0x55c4), zeros(2)),
+			fullBox(
+				'hdlr',
+				0,
+				0,
+				zeros(4),
+				ascii(video ? 'vide' : 'soun'),
+				zeros(12),
+				ascii(video ? 'VideoHandler\0' : 'SoundHandler\0'),
+			),
+			box(
+				'minf',
+				video ? fullBox('vmhd', 0, 1, zeros(8)) : fullBox('smhd', 0, 0, zeros(4)),
+				box('dinf', fullBox('dref', 0, 0, u32(1), fullBox('url ', 0, 1))),
+				box(
+					'stbl',
+					fullBox('stsd', 0, 0, u32(1), options.entry),
+					fullBox('stts', 0, 0, zeros(4)),
+					fullBox('stsc', 0, 0, zeros(4)),
+					fullBox('stsz', 0, 0, zeros(8)),
+					fullBox('stco', 0, 0, zeros(4)),
+				),
+			),
+		),
+	);
 };
 
-// audio tracks use volume; video tracks use dimensions.
-const writeTrackBox = (
-	writer: ByteWriter,
-	track:
-		| { type: 'audio'; id: number; timescale: number; writeEntry: () => void }
-		| { type: 'video'; id: number; size: TrackSize; timescale: number; writeEntry: () => void },
-) => {
-	const audio = track.type === 'audio';
-	const size = audio ? { height: 0, width: 0 } : track.size;
-	const trak = openBox(writer, 'trak');
-	const tkhd = openFullBox(writer, 'tkhd', 0, 7);
-
-	writer.zeros(8);
-	writer.u32(track.id);
-	writer.u32(0);
-	writer.u32(0);
-	writer.zeros(8);
-	writer.u16(0);
-	writer.u16(0);
-	writer.u16(audio ? 0x100 : 0);
-	writer.u16(0);
-	writeMatrix(writer);
-	writer.u32(size.width * 2 ** 16);
-	writer.u32(size.height * 2 ** 16);
-	closeBox(writer, tkhd);
-	writeMediaBox(writer, track.type, track.timescale, track.writeEntry);
-	closeBox(writer, trak);
-};
-
-const writeTrackExtends = (writer: ByteWriter, id: number) => {
-	const trex = openFullBox(writer, 'trex', 0, 0);
-
-	writer.u32(id);
-	writer.u32(1);
-	writer.zeros(12);
-	closeBox(writer, trex);
-};
+const trackExtends = (id: number) => fullBox('trex', 0, 0, u32(id), u32(1), zeros(12));
 
 /**
  * creates an MP4 initialization segment.
@@ -246,104 +169,77 @@ const writeTrackExtends = (writer: ByteWriter, id: number) => {
  * @returns initialization bytes
  */
 export const createMp4InitSegment = (size: TrackSize, avc: AvcConfig, audio: AudioConfig | undefined) => {
-	const writer = new ByteWriter(768 + avc.sps.byteLength + avc.pps.byteLength + (audio ? 512 : 0));
-
-	const ftyp = openBox(writer, 'ftyp');
-
-	writer.text('isom');
-	writer.u32(0x200);
-	for (const brand of ['isom', 'iso6', 'mp41', 'avc1']) {
-		writer.text(brand);
-	}
-	closeBox(writer, ftyp);
-
-	const moov = openBox(writer, 'moov');
-	const mvhd = openFullBox(writer, 'mvhd', 0, 0);
-
-	writer.zeros(8);
-	writer.u32(1000);
-	writer.u32(0);
-	writer.u32(0x00010000);
-	writer.u16(0x100);
-	writer.zeros(10);
-	writeMatrix(writer);
-	writer.zeros(24);
-	writer.u32(audio ? 3 : 2);
-	closeBox(writer, mvhd);
-
-	writeTrackBox(writer, {
-		type: 'video',
-		id: 1,
-		size,
-		timescale: MPEG_TS_TIMESCALE,
-		writeEntry: () => writeVideoSampleEntry(writer, size, avc),
-	});
-	if (audio) {
-		writeTrackBox(writer, {
-			type: 'audio',
-			id: 2,
-			timescale: audio.sampleRate,
-			writeEntry: () => writeAudioSampleEntry(writer, audio),
-		});
-	}
-
-	const mvex = openBox(writer, 'mvex');
-
-	writeTrackExtends(writer, 1);
-	if (audio) {
-		writeTrackExtends(writer, 2);
-	}
-	closeBox(writer, mvex);
-	closeBox(writer, moov);
-
-	return writer.take();
+	return concat([
+		box('ftyp', ascii('isom'), u32(0x200), ['isom', 'iso6', 'mp41', 'avc1'].flatMap(ascii)),
+		box(
+			'moov',
+			fullBox(
+				'mvhd',
+				0,
+				0,
+				zeros(8),
+				u32(1000),
+				zeros(4),
+				u32(0x00010000),
+				u16(0x100),
+				zeros(10),
+				MATRIX,
+				zeros(24),
+				// next track ID
+				u32(audio ? TRACK_ID.audio + 1 : TRACK_ID.video + 1),
+			),
+			track({ type: 'video', size, timescale: MPEG_TS_TIMESCALE, entry: videoSampleEntry(size, avc) }),
+			audio ? track({ type: 'audio', timescale: audio.sampleRate, entry: audioSampleEntry(audio) }) : [],
+			box('mvex', trackExtends(TRACK_ID.video), audio ? trackExtends(TRACK_ID.audio) : []),
+		),
+	]);
 };
 
 // #endregion
 
 // #region media segment
 
-// returns the `data_offset` field for later patching.
-const writeTrackFragment = (
-	writer: ByteWriter,
-	track: { type: 'audio' | 'video'; id: number; samples: MuxSample[] },
-) => {
-	const video = track.type === 'video';
-	const traf = openBox(writer, 'traf');
-	const tfhd = openFullBox(writer, 'tfhd', 0, 0x020000);
-
-	writer.u32(track.id);
-	closeBox(writer, tfhd);
-
-	const tfdt = openFullBox(writer, 'tfdt', 1, 0);
-
-	writer.u64(track.samples[0]!.dts);
-	closeBox(writer, tfdt);
-
-	const flags = 0x000001 | 0x000100 | 0x000200 | (video ? 0x000400 | 0x000800 : 0);
-	// version 1 permits negative composition offsets.
-	const trun = openFullBox(writer, 'trun', video ? 1 : 0, flags);
-
-	writer.u32(track.samples.length);
-	const dataOffsetAt = writer.length;
-
-	writer.u32(0);
-	for (const sample of track.samples) {
-		writer.u32(sample.duration);
-		writer.u32(sample.data.byteLength);
-		if (video) {
-			writer.u32(sample.key ? 0x02000000 : 0x01010000);
-			writer.i32(sample.pts - sample.dts);
-		}
-	}
-	closeBox(writer, trun);
-	closeBox(writer, traf);
-
-	return dataOffsetAt;
-};
+// byte position of `trun`'s data_offset within `traf`: traf header, tfhd, tfdt, then trun's header,
+// version/flags and sample count.
+const DATA_OFFSET_AT = 8 + 16 + 20 + 8 + 4 + 4;
 
 const payloadLength = (samples: MuxSample[]) =>
-	samples.reduce((total, sample) => total + sample.data.byteLength, 0);
+	samples.reduce((total, sample) => total + sample.data.length, 0);
+
+// data_offset is left zero for the caller to patch at DATA_OFFSET_AT.
+const trackFragment = (type: 'audio' | 'video', samples: MuxSample[]) => {
+	const video = type === 'video';
+	const stride = video ? 16 : 8;
+	const rows = new Uint8Array(samples.length * stride);
+	const view = new DataView(rows.buffer);
+
+	for (const [index, sample] of samples.entries()) {
+		const at = index * stride;
+
+		view.setUint32(at, sample.duration);
+		view.setUint32(at + 4, sample.data.length);
+		if (video) {
+			view.setUint32(at + 8, sample.key ? 0x02000000 : 0x01010000);
+			view.setInt32(at + 12, sample.pts - sample.dts);
+		}
+	}
+
+	return box(
+		'traf',
+		// default-base-is-moof
+		fullBox('tfhd', 0, 0x020000, u32(TRACK_ID[type])),
+		fullBox('tfdt', 1, 0, u64(samples[0]!.dts)),
+		fullBox(
+			'trun',
+			// version 1 permits negative composition offsets.
+			video ? 1 : 0,
+			0x000001 | 0x000100 | 0x000200 | (video ? 0x000400 | 0x000800 : 0),
+			u32(samples.length),
+			zeros(4),
+			rows,
+		),
+	);
+};
 
 /**
  * creates a fragmented MP4 media segment.
@@ -356,40 +252,29 @@ const payloadLength = (samples: MuxSample[]) =>
 export const createMp4MediaSegment = (sequence: number, video: MuxSample[], audio: MuxSample[]) => {
 	const videoLength = payloadLength(video);
 	const mdatLength = 8 + videoLength + payloadLength(audio);
-	// the boxes around `mdat` come to 152 bytes plus one `trun` entry per sample -- 16 bytes for a
-	// video sample, 8 for an audio one. 512 rounds that up, leaving 360 bytes of headroom (424
-	// without an audio track); adding a box bigger than that means raising it, or the writer
-	// throws. slack itself costs nothing; `take()` trims it away.
-	const writer = new ByteWriter(mdatLength + 16 * video.length + 8 * audio.length + 512);
 
-	const moof = openBox(writer, 'moof');
-	const mfhd = openFullBox(writer, 'mfhd', 0, 0);
+	const mfhd = fullBox('mfhd', 0, 0, u32(sequence));
+	const videoFragment = trackFragment('video', video);
+	const audioFragment = audio.length > 0 ? trackFragment('audio', audio) : undefined;
+	const moof = box('moof', mfhd, videoFragment, audioFragment ?? []);
 
-	writer.u32(sequence);
-	closeBox(writer, mfhd);
-	const videoOffsetAt = writeTrackFragment(writer, { type: 'video', id: 1, samples: video });
-	const audioOffsetAt =
-		audio.length > 0 ? writeTrackFragment(writer, { type: 'audio', id: 2, samples: audio }) : undefined;
+	// data offsets count from the start of `moof` to each track's payload in `mdat`.
+	const view = new DataView(moof.buffer);
+	const videoAt = 8 + mfhd.length;
 
-	closeBox(writer, moof);
-
-	const moofLength = writer.length;
-
-	writer.patchU32(videoOffsetAt, moofLength + 8);
-	if (audioOffsetAt !== undefined) {
-		writer.patchU32(audioOffsetAt, moofLength + 8 + videoLength);
+	view.setUint32(videoAt + DATA_OFFSET_AT, moof.length + 8);
+	if (audioFragment) {
+		view.setUint32(videoAt + videoFragment.length + DATA_OFFSET_AT, moof.length + 8 + videoLength);
 	}
 
-	writer.u32(mdatLength);
-	writer.text('mdat');
-	for (const sample of video) {
-		writer.bytes(sample.data);
-	}
-	for (const sample of audio) {
-		writer.bytes(sample.data);
-	}
-
-	return writer.take();
+	// `mdat` is written in place rather than with `box()` so sample data is copied only once.
+	return concat([
+		moof,
+		u32(mdatLength),
+		ascii('mdat'),
+		...video.map((sample) => sample.data),
+		...audio.map((sample) => sample.data),
+	]);
 };
 
 // #endregion
