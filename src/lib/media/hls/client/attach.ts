@@ -6,7 +6,7 @@ import {
 	type Rendition,
 	type WorkerToMain,
 } from '../shared/protocol';
-import { canPlayMimeType, MediaSourceClass } from './media-source';
+import { canPlayMimeType, isManagedMediaSource, MediaSourceClass } from './media-source';
 import { bufferedEndAt, isBufferedAt, isNearEnd, jumpGap } from './playhead';
 import { createMediaBuffer } from './source-buffer';
 import { createSubtitleController, type SubtitleTrack } from './subtitles';
@@ -76,8 +76,10 @@ export const attachHlsPlayer = (
 	const mediaSource = new MediaSourceClass();
 	const objectUrl = URL.createObjectURL(mediaSource);
 
-	// iOS Safari requires this before ManagedMediaSource can open.
-	video.disableRemotePlayback = true;
+	if (isManagedMediaSource) {
+		// iOS Safari requires this before ManagedMediaSource can open.
+		video.disableRemotePlayback = true;
+	}
 	// cross-origin subtitle tracks only load when the media element requests CORS.
 	video.crossOrigin = 'anonymous';
 	video.src = objectUrl;
@@ -92,8 +94,11 @@ export const attachHlsPlayer = (
 
 	let epoch = 0;
 	let loaded = false;
+	let streamDone = false;
 	let destroyed = false;
+	let workerBroken = false;
 	let loadTime = startTime;
+	let initialSeek = startTime > 0;
 
 	let renditions: Rendition[] = [];
 	let selectedRendition = -1;
@@ -116,18 +121,31 @@ export const attachHlsPlayer = (
 	let recoveries = 0;
 	let lastRestart = 0;
 	let deferredRestart: ReturnType<typeof setTimeout> | undefined;
+	let watchdog: ReturnType<typeof setInterval> | undefined;
 	let recoveredAt = 0;
-	let lastDelivery = performance.now();
+	let lastDelivery = attachedAt;
 	let stuckAt: number | undefined;
 	let nudges = 0;
 
+	const setWatchdog = (active: boolean) => {
+		if (!active) {
+			clearInterval(watchdog);
+			watchdog = undefined;
+			stuckAt = undefined;
+		} else if (watchdog === undefined && !stopped && !destroyed) {
+			watchdog = setInterval(tickWatchdog, STALL_CHECK_MS);
+		}
+	};
+
 	const fail = (error: PlayerError) => {
-		if (destroyed) {
+		if (destroyed || stopped) {
 			return;
 		}
 		stopped = true;
 		clearTimeout(deferredRestart);
+		setWatchdog(false);
 		loaded = false;
+		streamDone = false;
 		buffer.clear();
 		send({ type: 'stop', epoch: nextEpoch() });
 		setStatus('stopped');
@@ -143,29 +161,37 @@ export const attachHlsPlayer = (
 	mediaSource.addEventListener('sourceopen', () => URL.revokeObjectURL(objectUrl), { once: true, signal });
 
 	let requestedAhead = BUFFER_AHEAD.background;
+	let sentAhead = BUFFER_AHEAD.background;
 	let sated = false;
 
 	const applyBufferAhead = () => {
-		send({ type: 'buffer', ahead: sated ? 0 : requestedAhead });
+		const next = sated ? 0 : requestedAhead;
+		if (next === sentAhead) {
+			return;
+		}
+		sentAhead = next;
+		send({ type: 'buffer', ahead: next });
 	};
 
-	// ManagedMediaSource uses these events to control fetching.
-	mediaSource.addEventListener(
-		'startstreaming',
-		() => {
-			sated = false;
-			applyBufferAhead();
-		},
-		{ signal },
-	);
-	mediaSource.addEventListener(
-		'endstreaming',
-		() => {
-			sated = true;
-			applyBufferAhead();
-		},
-		{ signal },
-	);
+	if (isManagedMediaSource) {
+		// ManagedMediaSource uses these events to control fetching.
+		mediaSource.addEventListener(
+			'startstreaming',
+			() => {
+				sated = false;
+				applyBufferAhead();
+			},
+			{ signal },
+		);
+		mediaSource.addEventListener(
+			'endstreaming',
+			() => {
+				sated = true;
+				applyBufferAhead();
+			},
+			{ signal },
+		);
+	}
 
 	// #endregion
 
@@ -181,9 +207,11 @@ export const attachHlsPlayer = (
 
 		lastRestart = performance.now();
 		// give the restarted request a new silence budget.
-		lastDelivery = performance.now();
+		lastDelivery = lastRestart;
 		recoveredAt = time;
+		streamDone = false;
 		buffer.clear();
+		setWatchdog(true);
 
 		if (!loaded) {
 			loadTime = time;
@@ -209,7 +237,7 @@ export const attachHlsPlayer = (
 		restartAt(time, RESTART_INTERVAL_MS.recovery);
 	};
 
-	const onWaiting = () => {
+	const checkWaiting = (buffered: TimeRanges | undefined) => {
 		if (mediaSource.readyState === 'closed') {
 			if (!video.paused && performance.now() - attachedAt > OPEN_TIMEOUT_MS) {
 				fail({
@@ -222,7 +250,6 @@ export const attachHlsPlayer = (
 			return;
 		}
 
-		const buffered = buffer.buffered();
 		if (jumpGap(video, buffered)) {
 			return;
 		}
@@ -245,7 +272,7 @@ export const attachHlsPlayer = (
 	};
 
 	// nudge a decoder stall after two checks without playhead progress.
-	const nudgeStall = () => {
+	const nudgeStall = (buffered: TimeRanges | undefined) => {
 		const time = video.currentTime;
 		const stuck =
 			time === stuckAt &&
@@ -253,7 +280,7 @@ export const attachHlsPlayer = (
 			!video.seeking &&
 			!video.ended &&
 			!isNearEnd(video.duration, time) &&
-			isBufferedAt(video.duration, buffer.buffered(), time);
+			isBufferedAt(video.duration, buffered, time);
 
 		stuckAt = time;
 		if (!stuck) {
@@ -274,26 +301,29 @@ export const attachHlsPlayer = (
 		return true;
 	};
 
-	// detect silent stalls, including startup while the element is paused.
-	const watchdog = setInterval(() => {
+	// run the stall watchdog only while playback is not ready.
+	const tickWatchdog = () => {
 		if (video.readyState >= video.HAVE_FUTURE_DATA) {
-			stuckAt = undefined;
-			return;
-		}
-		if (nudgeStall()) {
+			setWatchdog(false);
 			return;
 		}
 
-		onWaiting();
-	}, STALL_CHECK_MS);
+		const buffered = buffer.buffered();
+		if (!nudgeStall(buffered)) {
+			checkWaiting(buffered);
+		}
+	};
 
 	// #endregion
 
 	// #region worker messages
 
 	const selectRendition = (index: number, time: number) => {
+		clearTimeout(deferredRestart);
 		selectedRendition = index;
+		streamDone = false;
 		buffer.clear();
+		setWatchdog(true);
 		send({ type: 'select', epoch: nextEpoch(), index, time });
 	};
 
@@ -365,6 +395,7 @@ export const attachHlsPlayer = (
 				break;
 			}
 			case 'done': {
+				streamDone = true;
 				buffer.end();
 				break;
 			}
@@ -390,6 +421,7 @@ export const attachHlsPlayer = (
 	);
 
 	const onWorkerBroken = (what: string) => () => {
+		workerBroken = true;
 		fail({ code: 'demux', message: `remux worker ${what}`, fatal: true });
 	};
 	worker.addEventListener('error', onWorkerBroken('failed'), { signal });
@@ -407,39 +439,70 @@ export const attachHlsPlayer = (
 		}
 
 		lastTimeReport = now;
-		send({ type: 'time', time: video.currentTime });
+		const time = video.currentTime;
+		if (!streamDone) {
+			send({ type: 'time', time });
+		}
 
 		// only playhead progress confirms that recovery succeeded.
-		if (video.currentTime > recoveredAt + PROGRESS_AFTER_RECOVERY) {
+		if ((recoveries > 0 || nudges > 0) && time > recoveredAt + PROGRESS_AFTER_RECOVERY) {
 			recoveries = 0;
 			nudges = 0;
 		}
 
 		buffer.evict(requestedAhead);
 	};
-	video.addEventListener('timeupdate', onTime, { signal });
-	video.addEventListener('waiting', onWaiting, { signal });
 
 	// an explicit seek starts a new recovery budget.
 	const onSeeking = () => {
+		if (workerBroken) {
+			return;
+		}
+
+		const time = video.currentTime;
+		// ignore the automatic seek triggered when metadata resolves the initial startTime.
+		if (initialSeek && Math.abs(time - startTime) < 0.01) {
+			initialSeek = false;
+			return;
+		}
+		initialSeek = false;
+
 		recoveries = 0;
 		stopped = false;
 
-		if (isBufferedAt(video.duration, buffer.buffered(), video.currentTime)) {
+		if (isBufferedAt(video.duration, buffer.buffered(), time)) {
+			clearTimeout(deferredRestart);
 			setStatus('ok');
 			return;
 		}
 
 		setStatus('loading');
-		restartAt(video.currentTime, RESTART_INTERVAL_MS.seek);
+		restartAt(time, RESTART_INTERVAL_MS.seek);
 	};
+
+	video.addEventListener('timeupdate', onTime, { signal });
+	video.addEventListener(
+		'waiting',
+		() => {
+			setWatchdog(true);
+			checkWaiting(buffer.buffered());
+		},
+		{ signal },
+	);
+	video.addEventListener(
+		'canplay',
+		() => {
+			initialSeek = false;
+			setWatchdog(false);
+		},
+		{ signal },
+	);
 	video.addEventListener('seeking', onSeeking, { signal });
 
 	// #endregion
 
+	setWatchdog(true);
 	send({ type: 'load', epoch: nextEpoch(), playlist, time: startTime });
-	// overwrite the previous player's read-ahead limit.
-	applyBufferAhead();
 
 	return {
 		onRenditions(fn) {
@@ -481,22 +544,25 @@ export const attachHlsPlayer = (
 
 			// invalidate in-flight work before releasing its resources.
 			destroyed = true;
+			const wasStopped = stopped;
 			stopped = true;
 			nextEpoch();
 			buffer.clear();
 			clearTimeout(deferredRestart);
-			clearInterval(watchdog);
+			setWatchdog(false);
 
 			onRenditions = onError = onStatus = undefined;
 
 			teardown.abort();
 			subtitles.destroy();
 
-			// do not reuse a worker that reported a fatal error.
-			if (status === 'stopped') {
+			// do not reuse a worker that crashed or sent an invalid message.
+			if (workerBroken) {
 				worker.terminate();
 			} else {
-				send({ type: 'stop', epoch });
+				if (!wasStopped) {
+					send({ type: 'stop', epoch });
+				}
 				releaseWorker(worker);
 			}
 

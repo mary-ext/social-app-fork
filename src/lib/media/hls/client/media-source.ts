@@ -1,17 +1,14 @@
 declare const ManagedMediaSource: typeof MediaSource | undefined;
 
-const pickMediaSource = () => {
-	if (typeof ManagedMediaSource !== 'undefined') {
-		return ManagedMediaSource;
-	}
-	if (typeof MediaSource !== 'undefined') {
-		return MediaSource;
-	}
-	return undefined;
-};
+/** whether the selected implementation is Safari's ManagedMediaSource. */
+export const isManagedMediaSource = typeof ManagedMediaSource !== 'undefined';
 
 /** ManagedMediaSource or MediaSource; undefined if neither is available. */
-export const MediaSourceClass = pickMediaSource();
+export const MediaSourceClass = isManagedMediaSource
+	? ManagedMediaSource
+	: typeof MediaSource !== 'undefined'
+		? MediaSource
+		: undefined;
 
 /** @returns whether the browser supports the HLS player. */
 export const isHlsPlayerSupported = () => MediaSourceClass !== undefined;
