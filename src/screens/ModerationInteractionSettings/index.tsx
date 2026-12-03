@@ -88,7 +88,7 @@ function Inner({ preferences }: { preferences: UsePreferencesQueryResponse }) {
 				size="large"
 			>
 				<ButtonText>{m['common.action.save']()}</ButtonText>
-				{isPending && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+				{isPending && <ButtonSpinner label={m['common.status.saving']()} />}
 			</Button>
 
 			{error && <Admonition type="error">{error}</Admonition>}

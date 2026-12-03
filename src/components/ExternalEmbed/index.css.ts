@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover, hoverWithin, PRESSING } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
@@ -19,7 +18,7 @@ export const card = recipe(
 			borderWidth: 1,
 			borderStyle: 'solid',
 			borderRadius: borderRadius.md,
-			borderColor: vars.palette.contrast_100,
+			borderColor: vars.border.subtle,
 			backgroundColor: 'transparent',
 			width: '100%',
 			overflow: 'hidden',
@@ -27,7 +26,7 @@ export const card = recipe(
 			color: 'inherit',
 			selectors: {
 				'&:focus-visible': {
-					outline: `2px solid ${vars.palette.primary_500}`,
+					outline: `2px solid ${vars.border.focus}`,
 					outlineOffset: -2,
 				},
 			},
@@ -39,8 +38,8 @@ export const card = recipe(
 					{
 						cursor: 'pointer',
 						selectors: {
-							[hover()]: { borderColor: vars.palette.contrast_300 },
-							[PRESSING]: { backgroundColor: colors.bg },
+							[hover()]: { borderColor: vars.border.strong },
+							[PRESSING]: { backgroundColor: vars.bg.base },
 						},
 					},
 				],
@@ -63,10 +62,10 @@ export const bodyWithMedia = style({
 	transitionProperty: 'border-color',
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: vars.palette.contrast_100,
+	borderTopColor: vars.border.subtle,
 	selectors: {
 		[hoverWithin(isInteractive)]: {
-			borderTopColor: vars.palette.contrast_300,
+			borderTopColor: vars.border.strong,
 		},
 	},
 });
@@ -88,7 +87,7 @@ export const domainWrap = style({
 export const divider = style({
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: vars.palette.contrast_100,
+	borderTopColor: vars.border.subtle,
 	width: '100%',
 });
 
@@ -105,20 +104,20 @@ export const globe = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
 	transitionProperty: 'color',
-	color: vars.palette.contrast_400,
+	color: vars.fg.subtle,
 	selectors: {
 		[hoverWithin(isInteractive)]: {
-			color: vars.palette.contrast_700,
+			color: vars.fg.secondary,
 		},
 	},
 });
 
 export const domain = style({
 	transitionProperty: 'color',
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 	selectors: {
 		[hoverWithin(isInteractive)]: {
-			color: vars.palette.contrast_900,
+			color: vars.fg.primary,
 		},
 	},
 });

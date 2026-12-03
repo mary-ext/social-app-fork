@@ -3,7 +3,7 @@ import { globalStyle, style } from '@vanilla-extract/css';
 import { body } from '#/components/Dialog/Popup.css';
 import { getScrollDivider } from '#/components/Dialog/scroll-divider';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 // keep the row height independent of the border.
@@ -13,13 +13,13 @@ export const root = style({
 	flexShrink: 0,
 	gap: space.lg,
 	alignItems: 'center',
-	backgroundColor: colors.bg,
+	backgroundColor: vars.bg.base,
 	paddingInline: space.lg,
 	height: 56,
 });
 
 export const border = style({
-	borderBottom: `1px solid ${colors.contrast_200}`,
+	borderBottom: `1px solid ${vars.border.default}`,
 });
 
 export const scrollingBorder = style({});

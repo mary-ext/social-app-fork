@@ -28,7 +28,7 @@ export function LinkPreview({ linkMeta, loading }: { linkMeta?: LinkMeta; loadin
 						</Text>
 						<div className={styles.domainRow}>
 							<GlobeIcon className={styles.globeIcon} />
-							<Text color="textContrastMedium" numberOfLines={1} size="xs">
+							<Text color="secondary" numberOfLines={1} size="xs">
 								{toNiceDomain(linkMeta.url)}
 							</Text>
 						</div>

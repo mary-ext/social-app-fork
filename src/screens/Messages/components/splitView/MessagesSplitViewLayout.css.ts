@@ -3,7 +3,7 @@ import { style } from '@vanilla-extract/css';
 import { LEFT_NAV_MINIMAL_WIDTH } from '#/components/Shell/desktop/constants';
 import { CENTER_COLUMN_WIDTH } from '#/components/web/Layout/const';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 const LEFT_COLUMN_WIDTH = 360;
 
@@ -26,7 +26,7 @@ export const leftColumn = style({
 	flexDirection: 'column',
 	minHeight: 0,
 	width: LEFT_COLUMN_WIDTH,
-	borderLeft: `1px solid ${colors.borderContrastLow}`,
+	borderLeft: `1px solid ${vars.border.subtle}`,
 });
 
 export const centerColumn = style({
@@ -34,8 +34,8 @@ export const centerColumn = style({
 	flexDirection: 'column',
 	minHeight: 0,
 	width: CENTER_COLUMN_WIDTH,
-	borderLeft: `1px solid ${colors.borderContrastLow}`,
-	borderRight: `1px solid ${colors.borderContrastLow}`,
+	borderLeft: `1px solid ${vars.border.subtle}`,
+	borderRight: `1px solid ${vars.border.subtle}`,
 	'@media': {
 		[OFFSET_MEDIA]: { width: CENTER_COLUMN_WIDTH - CENTER_COLUMN_OFFSET },
 	},
@@ -50,5 +50,5 @@ export const splitScroller = style({
 	minHeight: 0,
 	overflowY: 'auto',
 	scrollbarWidth: 'thin',
-	scrollbarColor: `${colors.contrast_100} transparent`,
+	scrollbarColor: `${vars.border.subtle} transparent`,
 });

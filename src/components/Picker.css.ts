@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 const DIALOG_PADDING = space.lg;
@@ -18,7 +18,7 @@ export const item = style({
 	paddingInline: DIALOG_PADDING,
 	cursor: 'pointer',
 	selectors: {
-		'&[data-highlighted]': { backgroundColor: colors.contrast_25 },
+		'&[data-highlighted]': { backgroundColor: vars.bg.subtle },
 	},
 });
 
@@ -29,7 +29,7 @@ export const indicator = style({
 	justifyContent: 'center',
 	width: 24,
 	height: 24,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });
 
 export const indicatorInner = style({

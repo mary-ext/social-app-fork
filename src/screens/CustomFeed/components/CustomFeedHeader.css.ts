@@ -2,7 +2,6 @@ import { style } from '@vanilla-extract/css';
 
 import { leadingOverrideVar } from '#/components/Text.css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { iconSize, lineHeight, space } from '#/styles/tokens.css';
 
@@ -96,7 +95,7 @@ export const infoLikes = style({
 
 export const skeletonBar = style({
 	borderRadius: 8,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: '100%',
 	height: 40,
 });
@@ -106,7 +105,7 @@ export const skeletonPin = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: 999,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: 33,
 	height: 33,
 });
@@ -114,25 +113,25 @@ export const skeletonPin = style({
 export const pinIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 });
 
 export const pinFilledIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });
 
 export const heartFilledIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.pink,
+	color: vars.social.like,
 });
 
 export const likeIcon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 });
 
-export const likeIconLiked = style({ color: colors.pink });
+export const likeIconLiked = style({ color: vars.social.like });

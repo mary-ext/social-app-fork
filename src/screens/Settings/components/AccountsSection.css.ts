@@ -31,10 +31,10 @@ export const overflow = style({
 	padding: 0,
 	width: OVERFLOW_SIZE,
 	height: OVERFLOW_SIZE,
-	color: vars.palette.contrast_500,
+	color: vars.fg.muted,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { background: vars.palette.contrast_100 },
+		[hover()]: { background: vars.bg.mutedHover },
 	},
 });
 

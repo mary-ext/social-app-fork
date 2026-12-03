@@ -85,8 +85,8 @@ function CurrentAccountRow({
 function CurrentAccountRowSkeleton() {
 	return (
 		<Settings.StaticRow>
-			<ProfileCard.AvatarPlaceholder color="contrast_100" />
-			<ProfileCard.NameAndHandlePlaceholder color="contrast_100" />
+			<ProfileCard.AvatarPlaceholder color="strong" />
+			<ProfileCard.NameAndHandlePlaceholder color="strong" />
 		</Settings.StaticRow>
 	);
 }

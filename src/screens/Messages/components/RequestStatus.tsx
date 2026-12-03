@@ -30,7 +30,7 @@ export function RequestStatus({
 					type="button"
 				>
 					<EnvelopeIcon className={css.statusIcon} />
-					<Text className={css.label} color="primary_500" size="sm" weight="semiBold">
+					<Text className={css.label} color="accent" size="sm" weight="semiBold">
 						{count > JOIN_REQUESTS_THRESHOLD
 							? m['screens.messages.requests.newOverThreshold']({
 									count: JOIN_REQUESTS_THRESHOLD,

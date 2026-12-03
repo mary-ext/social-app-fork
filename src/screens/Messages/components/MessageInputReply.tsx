@@ -32,13 +32,13 @@ export function MessageInputReply() {
 		<div className={css.root}>
 			<div className={css.textColumn}>
 				{displayName && (
-					<Text color="textContrastHigh" numberOfLines={1} size="xs">
+					<Text color="primary" numberOfLines={1} size="xs">
 						{displayName}
 					</Text>
 				)}
 				<Text
 					className={clsx(subtle && css.italic)}
-					color={subtle ? 'textContrastHigh' : undefined}
+					color={subtle ? 'primary' : undefined}
 					numberOfLines={2}
 					size="sm"
 				>

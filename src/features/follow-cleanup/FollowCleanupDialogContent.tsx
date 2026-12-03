@@ -151,7 +151,7 @@ const CleanupFlow = () => {
 			<Dialog.Body className={styles.status} role="status">
 				<Spinner color="default" label={m['components.followCleanupDialog.action.scan']()} size="xl" />
 				{progress && (
-					<Text color="textContrastMedium">
+					<Text color="secondary">
 						{progress.phase === 'listing'
 							? m['components.followCleanupDialog.progress.listing']({ count: progress.done })
 							: m['components.followCleanupDialog.progress.checking']({
@@ -204,7 +204,7 @@ const CleanupFlow = () => {
 				keyExtractor={keyExtractor}
 				ListHeaderComponent={
 					<div className={styles.listHeader}>
-						<Text color="textContrastMedium" size="md">
+						<Text color="secondary" size="md">
 							{m['components.followCleanupDialog.summary']({ count: data.length })}
 						</Text>
 						<div className={styles.selectionRow}>
@@ -267,7 +267,7 @@ const CleanupFlow = () => {
 			/>
 			<Dialog.Footer>
 				<div className={styles.footerContent}>
-					<Text color="textContrastMedium" size="sm">
+					<Text color="secondary" size="sm">
 						{m['components.followCleanupDialog.selectionCount']({ count: selectedCount })}
 					</Text>
 					<Button
@@ -278,7 +278,7 @@ const CleanupFlow = () => {
 						size="small"
 						variant="solid"
 					>
-						{isUnfollowing && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+						{isUnfollowing && <ButtonSpinner label={m['common.status.saving']()} />}
 						<ButtonText>{unfollowLabel}</ButtonText>
 					</Button>
 				</div>

@@ -150,7 +150,7 @@ export function LanguageSelectDialogBody({
 						return (
 							<Text
 								className={styles.sectionHeader({ topPadded: index !== 0 })}
-								color="textContrastMedium"
+								color="secondary"
 								size="md_sub"
 								weight="semiBold"
 							>
@@ -181,10 +181,10 @@ export function LanguageSelectDialogBody({
 function Empty({ message }: { message: string }) {
 	return (
 		<div className={styles.empty}>
-			<Text className={styles.emptyMessage} color="textContrastHigh" size="sm">
+			<Text className={styles.emptyMessage} color="primary" size="sm">
 				{message}
 			</Text>
-			<Text color="textContrastLow" size="xs">
+			<Text color="subtle" size="xs">
 				(╯°□°)╯︵ ┻━┻
 			</Text>
 		</div>

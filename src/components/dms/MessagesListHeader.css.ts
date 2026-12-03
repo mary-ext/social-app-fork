@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const headingLink = style({
@@ -26,7 +26,7 @@ export const headingOverlay = style({
 	zIndex: 1,
 	selectors: {
 		'&:focus-visible': {
-			outline: `2px solid ${colors.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: -2,
 		},
 	},
@@ -56,5 +56,5 @@ export const badgePad = style({
 export const bellOffIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

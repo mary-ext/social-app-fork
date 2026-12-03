@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 export const createAnother = style({
@@ -8,7 +8,7 @@ export const createAnother = style({
 	justifyContent: 'center',
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
+	borderTopColor: vars.border.subtle,
 	paddingTop: space.lg,
 	paddingBottom: space.lg,
 });

@@ -106,31 +106,23 @@ export const root = style({
 });
 
 const neutral = {
-	borderColor: vars.palette.contrast_100,
-	backgroundColor: vars.palette.contrast_25,
-	color: vars.palette.contrast_1000,
+	borderColor: vars.border.subtle,
+	backgroundColor: vars.bg.subtle,
+	color: vars.fg.primary,
 };
 
 export const rootColor = styleVariants({
 	default: neutral,
 	error: {
-		borderColor: vars.palette.negative_200,
-		backgroundColor: vars.palette.negative_25,
-		color: vars.palette.negative_700,
-		selectors: {
-			'.theme--dim &': { color: vars.palette.negative_900 },
-			'.theme--dark &': { borderColor: vars.palette.negative_100, color: vars.palette.negative_900 },
-		},
+		borderColor: vars.negative.border,
+		backgroundColor: vars.negative.subtle,
+		color: vars.negative.onSubtle,
 	},
 	info: neutral,
 	success: {
-		borderColor: vars.palette.primary_300,
-		backgroundColor: vars.palette.primary_25,
-		color: vars.palette.primary_600,
-		selectors: {
-			'.theme--dim &': { borderColor: vars.palette.primary_200, color: vars.palette.primary_700 },
-			'.theme--dark &': { borderColor: vars.palette.primary_100, color: vars.palette.primary_700 },
-		},
+		borderColor: vars.accent.border,
+		backgroundColor: vars.accent.subtle,
+		color: vars.accent.onSubtle,
 	},
 	warning: neutral,
 });

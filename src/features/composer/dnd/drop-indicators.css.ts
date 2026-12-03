@@ -20,8 +20,8 @@ export const DROP_TINT = {
 	// center the edges in the gaps between posts.
 	inset: `-${POST_GAP_CENTER}px ${space.sm}px ${POST_GAP_CENTER}px`,
 	borderRadius: borderRadius.md,
-	boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${vars.palette.primary_500} 40%, transparent)`,
-	backgroundColor: `color-mix(in srgb, ${vars.palette.primary_500} 6%, transparent)`,
+	boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${vars.accent.solid} 40%, transparent)`,
+	backgroundColor: `color-mix(in srgb, ${vars.accent.solid} 6%, transparent)`,
 	pointerEvents: 'none',
 	content: '""',
 } as const;
@@ -48,8 +48,8 @@ const dropMarker = {
 	left: space.lg + AVATAR_SIZE / 2 - DROP_DOT_SIZE / 2,
 	height: DROP_DOT_SIZE,
 	background: [
-		`radial-gradient(circle at ${DROP_DOT_SIZE / 2}px 50%, ${vars.palette.primary_500} ${DROP_DOT_SIZE / 2 - 0.5}px, transparent ${DROP_DOT_SIZE / 2}px)`,
-		`linear-gradient(${vars.palette.primary_500}, ${vars.palette.primary_500}) ${DROP_DOT_SIZE / 2}px 50% / 100% ${DROP_LINE_THICKNESS}px no-repeat`,
+		`radial-gradient(circle at ${DROP_DOT_SIZE / 2}px 50%, ${vars.accent.solid} ${DROP_DOT_SIZE / 2 - 0.5}px, transparent ${DROP_DOT_SIZE / 2}px)`,
+		`linear-gradient(${vars.accent.solid}, ${vars.accent.solid}) ${DROP_DOT_SIZE / 2}px 50% / 100% ${DROP_LINE_THICKNESS}px no-repeat`,
 	].join(', '),
 	pointerEvents: 'none',
 	content: '""',

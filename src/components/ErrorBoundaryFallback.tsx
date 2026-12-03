@@ -18,7 +18,7 @@ export function ErrorBoundaryFallback({ details, onClose }: { details?: string; 
 			<Text size="lg" weight="semiBold">
 				{m['common.error.ohNo']()}
 			</Text>
-			<Text color="textContrastMedium">{m['common.error.unexpected']()}</Text>
+			<Text color="secondary">{m['common.error.unexpected']()}</Text>
 
 			{details && <pre className={css.details}>{details}</pre>}
 

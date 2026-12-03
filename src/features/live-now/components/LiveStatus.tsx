@@ -86,7 +86,7 @@ export function LiveStatus({
 					</Text>
 					<div className={css.domain}>
 						<GlobeIcon className={css.globeIcon} />
-						<Text color="textContrastMedium" numberOfLines={1} size="sm">
+						<Text color="secondary" numberOfLines={1} size="sm">
 							{toNiceDomain(embed.external.uri)}
 						</Text>
 					</div>
@@ -133,7 +133,7 @@ export function LiveStatus({
 				<div className={css.betaRow}>
 					<div className={css.beta}>
 						<CircleInfoIcon className={css.circleInfoIcon} />
-						<Text color="textContrastLow" size="sm">
+						<Text color="subtle" size="sm">
 							{m['features.liveNow.badge.beta']()}
 						</Text>
 					</div>
@@ -143,7 +143,7 @@ export function LiveStatus({
 						onClick={onReport}
 						variant="bare"
 					>
-						<Text color="textContrastMedium" size="sm">
+						<Text color="secondary" size="sm">
 							{m['common.action.report']()}
 						</Text>
 					</Button>

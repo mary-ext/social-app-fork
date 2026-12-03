@@ -194,7 +194,7 @@ function ReactionRow({
 			<div className={css.nameColumn}>
 				<ProfileCard.Handle profile={profile} />
 				{isFromSelf ? (
-					<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+					<Text color="secondary" numberOfLines={1} size="md_sub">
 						{m['components.dms.reaction.a11y.remove']()}
 					</Text>
 				) : (

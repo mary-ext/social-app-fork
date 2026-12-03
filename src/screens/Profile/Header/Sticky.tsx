@@ -46,7 +46,7 @@ export function ProfileStickyHeader({ isPlaceholderProfile, profile, ref }: Prop
 						<Text numberOfLines={1} size="lg" weight="bold">
 							{profile.handle}
 						</Text>
-						<Text color="textContrastMedium" numberOfLines={1} size="sm">
+						<Text color="secondary" numberOfLines={1} size="sm">
 							{m['screens.profile.posts.count']({
 								count: postsCount,
 								formatted: formatCount(postsCount),

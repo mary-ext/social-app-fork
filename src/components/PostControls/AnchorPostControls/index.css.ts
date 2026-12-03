@@ -31,7 +31,7 @@ export const button = style({
 	border: 'none',
 	backgroundColor: 'transparent',
 	padding: 0,
-	color: vars.palette.contrast_500,
+	color: vars.fg.muted,
 	fontFamily: 'inherit',
 	cursor: 'pointer',
 	selectors: {
@@ -55,10 +55,10 @@ export const iconCircle = style({
 	height: ICON_CIRCLE_SIZE,
 	selectors: {
 		[hoverWithin(button, ':not(:disabled)')]: {
-			backgroundColor: vars.palette.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 		[`${button}:focus-visible &`]: {
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: 2,
 		},
 	},

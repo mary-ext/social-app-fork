@@ -391,7 +391,7 @@ function Row({
 	return (
 		<MenuRow active={active} onOpen={onOpen} onClick={onOpen}>
 			<Icon className={styles.rowIcon} aria-hidden />
-			<Text size="md_sub" weight="medium" color="white" numberOfLines={1} className={styles.rowLabel}>
+			<Text size="md_sub" weight="medium" color="staticWhite" numberOfLines={1} className={styles.rowLabel}>
 				{label}
 			</Text>
 			{value !== undefined && (
@@ -433,7 +433,7 @@ function DownloadRow({ cid, did }: { cid: string; did: Did }) {
 	return (
 		<MenuRow onClick={() => void onDownload()} aria-disabled={resolving || undefined}>
 			<DownloadIcon className={styles.rowIcon} aria-hidden />
-			<Text size="md_sub" weight="medium" color="white" numberOfLines={1} className={styles.rowLabel}>
+			<Text size="md_sub" weight="medium" color="staticWhite" numberOfLines={1} className={styles.rowLabel}>
 				{label}
 			</Text>
 			{resolving && (
@@ -460,7 +460,13 @@ function PanelHeader({ title, onBack }: { title: string; onBack: () => void }) {
 		<>
 			<MenuRow onBack={onBack} aria-label={m['components.post.video.settings.back']()} onClick={onBack}>
 				<ChevronLeftIcon className={styles.rowIcon} aria-hidden />
-				<Text size="md_sub" weight="semiBold" color="white" numberOfLines={1} className={styles.rowLabel}>
+				<Text
+					size="md_sub"
+					weight="semiBold"
+					color="staticWhite"
+					numberOfLines={1}
+					className={styles.rowLabel}
+				>
 					{title}
 				</Text>
 			</MenuRow>
@@ -501,7 +507,7 @@ function Option({
 }) {
 	return (
 		<MenuRow active={selected} onBack={onBack} role="radio" aria-checked={selected} onClick={onClick}>
-			<Text size="md_sub" weight="medium" color="white" numberOfLines={1} className={styles.rowLabel}>
+			<Text size="md_sub" weight="medium" color="staticWhite" numberOfLines={1} className={styles.rowLabel}>
 				{label}
 			</Text>
 			<span className={styles.rowRadio}>{selected && <span className={styles.rowRadioDot} />}</span>

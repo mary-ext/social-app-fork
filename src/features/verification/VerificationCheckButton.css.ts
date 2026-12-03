@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 
 export const button = style({
@@ -15,6 +15,6 @@ export const button = style({
 	},
 });
 
-export const check = style({ color: colors.primary_500 });
+export const check = style({ color: vars.accent.solid });
 
-export const checkMuted = style({ color: colors.contrast_100 });
+export const checkMuted = style({ color: vars.bg.mutedHover });

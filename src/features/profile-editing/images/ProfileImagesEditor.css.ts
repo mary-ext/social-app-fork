@@ -14,7 +14,7 @@ export const avatar = style({
 	borderWidth: 2,
 	borderStyle: 'solid',
 	borderRadius: 42,
-	borderColor: vars.palette.contrast_0,
+	borderColor: vars.bg.base,
 	width: 84,
 	height: 84,
 });

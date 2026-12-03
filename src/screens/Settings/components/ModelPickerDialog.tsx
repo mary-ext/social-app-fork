@@ -206,7 +206,7 @@ const DialogInner = ({
 						<>
 							{isLoading && <CenteredSpinner label={m['screens.settings.ai.model.loading']()} size="xl" />}
 							{statusText !== undefined && (
-								<Text className={styles.status} color="textContrastMedium" size="sm">
+								<Text className={styles.status} color="secondary" size="sm">
 									{statusText}
 								</Text>
 							)}
@@ -227,11 +227,11 @@ const DialogInner = ({
 							value={entry}
 						>
 							<div className={styles.itemText}>
-								<Text color="textContrastHigh" numberOfLines={1} weight="semiBold">
+								<Text color="primary" numberOfLines={1} weight="semiBold">
 									{entry.name}
 								</Text>
 								{entry.detail !== undefined && (
-									<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+									<Text color="secondary" numberOfLines={1} size="md_sub">
 										{entry.detail}
 									</Text>
 								)}

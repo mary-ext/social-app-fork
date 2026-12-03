@@ -29,7 +29,7 @@ export const button = style({
 	cursor: 'pointer',
 	selectors: {
 		'&:focus-visible': {
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: 2,
 		},
 	},
@@ -39,5 +39,5 @@ export const icon = style({
 	marginRight: 2,
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 });

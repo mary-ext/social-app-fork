@@ -16,7 +16,7 @@ export function ThreadItemReadMoreUp({ item }: { item: Extract<ThreadItem, { typ
 				<PostLayout.AvatarColumn className={css.iconColumn}>
 					<UpIcon className={css.icon} />
 				</PostLayout.AvatarColumn>
-				<Text className={css.text} size="md_sub" color="textContrastMedium">
+				<Text className={css.text} size="md_sub" color="secondary">
 					{m['screens.postThread.reply.action.continueThreadMore']()}
 				</Text>
 			</PostLayout.Row>

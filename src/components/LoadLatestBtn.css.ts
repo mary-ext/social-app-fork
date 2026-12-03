@@ -2,9 +2,8 @@ import { fallbackVar, style } from '@vanilla-extract/css';
 
 import { bottomBarHeightVar, mainAnchor } from '#/components/Shell/Shell.css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
-import { HOVER, hoverWithin, MOUSE, PRESSED } from '#/styles/interaction';
+import { hoverWithin } from '#/styles/interaction';
 import { iconSize, zIndex } from '#/styles/tokens.css';
 
 export const outer = style({
@@ -31,8 +30,8 @@ export const button = style({
 	borderWidth: 1,
 	borderStyle: 'solid',
 	borderRadius: 999,
-	borderColor: vars.palette.contrast_100,
-	backgroundColor: vars.palette.contrast_0,
+	borderColor: vars.border.subtle,
+	backgroundColor: vars.bg.elevated,
 	padding: 0,
 	width: 42,
 	height: 42,
@@ -44,7 +43,7 @@ export const button = style({
 });
 
 export const indicator = style({
-	backgroundColor: vars.palette.primary_50,
+	backgroundColor: vars.accent.subtle,
 });
 
 export const hover = style({
@@ -52,22 +51,20 @@ export const hover = style({
 	inset: 0,
 	transition: 'opacity 0.1s',
 	opacity: 0,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.hover,
 	pointerEvents: 'none',
 	willChange: 'opacity',
 	selectors: {
-		[hoverWithin(button)]: { opacity: 0.5 },
-		[`${MOUSE}.theme--dim ${button}${HOVER} &, .theme--dim ${button}${PRESSED} &`]: { opacity: 0.45 },
-		[`${MOUSE}.theme--dark ${button}${HOVER} &, .theme--dark ${button}${PRESSED} &`]: { opacity: 0.4 },
+		[hoverWithin(button)]: { opacity: 1 },
 	},
 });
 
 export const icon = style({
-	width: iconSize.lg,
-	height: iconSize.lg,
-	color: colors.textContrastMedium,
 	position: 'relative',
 	zIndex: 10,
+	width: iconSize.lg,
+	height: iconSize.lg,
+	color: vars.fg.secondary,
 });
 
-export const iconIndicating = style({ color: colors.primary_500 });
+export const iconIndicating = style({ color: vars.accent.solid });

@@ -9,7 +9,7 @@ export const badge = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: 999,
-	backgroundColor: vars.palette.primary_500,
+	backgroundColor: vars.accent.solid,
 	paddingBlock: 2,
 	paddingInline: 5,
 	minWidth: 20,
@@ -19,7 +19,7 @@ export const badge = style({
 export const hasNewDot = style({
 	position: 'absolute',
 	borderRadius: 999,
-	backgroundColor: vars.palette.primary_500,
+	backgroundColor: vars.accent.solid,
 	width: 8,
 	height: 8,
 });

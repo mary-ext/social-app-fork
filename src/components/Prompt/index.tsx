@@ -66,7 +66,7 @@ export function TitleText({ children }: { children: ReactNode }) {
 
 export function DescriptionText({ children }: { children: ReactNode }) {
 	return (
-		<AlertDialog.Description className={styles.description} render={<Text color="textContrastHigh" />}>
+		<AlertDialog.Description className={styles.description} render={<Text color="primary" />}>
 			{children}
 		</AlertDialog.Description>
 	);
@@ -88,7 +88,7 @@ export function Row({
 	return (
 		<div className={styles.row}>
 			<Icon className={styles.rowIcon} />
-			<Text className={styles.rowText} color="textContrastHigh">
+			<Text className={styles.rowText} color="primary">
 				{children}
 			</Text>
 		</div>

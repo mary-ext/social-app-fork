@@ -135,7 +135,7 @@ export const CaptionsDialogBody = ({
 			</Dialog.Header.Root>
 
 			<Dialog.Body className={css.body} onDragLeave={dragLeave} onDragOver={dragOver} onDrop={drop}>
-				<Text color="textContrastMedium" leading="snug">
+				<Text color="secondary" leading="snug">
 					{m['features.composer.captions.hint']({ size: formatSize(MAX_CAPTION_SIZE) })}
 				</Text>
 
@@ -160,7 +160,7 @@ export const CaptionsDialogBody = ({
 				{!isFull && (
 					<div className={css.dropZone({ active: isDragging })}>
 						{isDragging ? (
-							<Text color="primary_500" weight="semiBold">
+							<Text color="accent" weight="semiBold">
 								{m['features.composer.captions.dropToAdd']()}
 							</Text>
 						) : (
@@ -169,7 +169,7 @@ export const CaptionsDialogBody = ({
 							<Trans
 								message={m['features.composer.captions.dropHint']}
 								markup={{
-									t0: ({ children }) => <Text color="textContrastMedium">{children}</Text>,
+									t0: ({ children }) => <Text color="secondary">{children}</Text>,
 									t1: ({ children }) => (
 										<Button
 											color="secondary"
@@ -232,7 +232,7 @@ const TrackRow = ({
 				<Text weight="semiBold" leading="snug" numberOfLines={1}>
 					{track.file.name}
 				</Text>
-				<Text size="sm" leading="snug" color="textContrastMedium">
+				<Text size="sm" leading="snug" color="secondary">
 					{formatSize(track.file.size)}
 				</Text>
 			</div>
@@ -284,7 +284,7 @@ const TrackRow = ({
 			{problem && (
 				<div className={css.message} id={messageId}>
 					<WarningIcon className={css.messageIcon} />
-					<Text size="sm" leading="snug" color="negative_600">
+					<Text size="sm" leading="snug" color="negative">
 						{getProblemMessage(problem, track)}
 					</Text>
 				</div>

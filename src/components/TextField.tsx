@@ -72,7 +72,7 @@ export function LabelText({
 			className={accessory === undefined ? styles.label : undefined}
 			size="md_sub"
 			weight="medium"
-			color="textContrastMedium"
+			color="secondary"
 		>
 			{children}
 		</BaseLabelText>

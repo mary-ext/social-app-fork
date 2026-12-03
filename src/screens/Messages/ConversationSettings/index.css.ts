@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 export const avatarRow = style({
@@ -32,7 +32,7 @@ export const groupName = style({
 export const headerBlock = style({
 	borderBottomWidth: 1,
 	borderBottomStyle: 'solid',
-	borderBottomColor: colors.borderContrastLow,
+	borderBottomColor: vars.border.subtle,
 	paddingBlock: space._4xl,
 	paddingInline: space.xl,
 });

@@ -26,7 +26,7 @@ export function MembersAndRequests({
 				<Text size="lg" weight="semiBold">
 					{m['screens.messages.members.label']()}
 				</Text>
-				<Text size="xs" weight="medium" color="textContrastMedium">
+				<Text size="xs" weight="medium" color="secondary">
 					{m['screens.messages.members.countRatio']({
 						count: memberCount,
 						limit: memberLimit,

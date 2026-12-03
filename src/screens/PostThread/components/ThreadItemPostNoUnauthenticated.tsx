@@ -33,7 +33,7 @@ export function ThreadItemPostNoUnauthenticated({
 				</PostLayout.AvatarColumn>
 
 				<PostLayout.ContentColumn>
-					<Text className={css.text} color="textContrastMedium" size="md">
+					<Text className={css.text} color="secondary" size="md">
 						{m['screens.postThread.visibility.signedInOnly']()}
 					</Text>
 				</PostLayout.ContentColumn>

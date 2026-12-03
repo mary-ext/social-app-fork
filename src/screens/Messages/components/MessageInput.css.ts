@@ -64,7 +64,7 @@ export const capped = style({
 	scrollPaddingTop: paddingTopVar,
 	scrollPaddingBottom: paddingBottomVar,
 	scrollbarWidth: 'thin',
-	scrollbarColor: `${vars.palette.contrast_200} transparent`,
+	scrollbarColor: `${vars.border.default} transparent`,
 });
 
 export const overlay = style([
@@ -76,13 +76,13 @@ export const overlay = style([
 		right: 0,
 		left: 0,
 		zIndex: 10,
-		color: vars.palette.contrast_1000,
+		color: vars.fg.primary,
 		pointerEvents: 'none',
 	},
 ]);
 
 export const facet = style({
-	color: vars.text.link,
+	color: vars.fg.link,
 });
 
 export const textarea = style([
@@ -104,9 +104,9 @@ export const textarea = style([
 		overflowY: 'hidden',
 		resize: 'none',
 		color: 'transparent',
-		caretColor: vars.palette.contrast_1000,
+		caretColor: vars.fg.primary,
 		selectors: {
-			'&::placeholder': { opacity: 1, color: vars.palette.contrast_500 },
+			'&::placeholder': { opacity: 1, color: vars.fg.muted },
 		},
 	},
 ]);

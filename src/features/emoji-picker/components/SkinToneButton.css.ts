@@ -24,11 +24,11 @@ export const trigger = style({
 	background: 'transparent',
 	width: TRIGGER_SIZE,
 	height: TRIGGER_SIZE,
-	color: vars.palette.contrast_900,
+	color: vars.fg.primary,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.palette.contrast_100 },
-		'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}` },
+		[hover()]: { backgroundColor: vars.bg.mutedHover },
+		'&:focus-visible': { outline: `2px solid ${vars.border.focus}` },
 	},
 });
 
@@ -41,8 +41,8 @@ export const menu = style({
 	transitionProperty: 'opacity',
 	outline: 0,
 	borderRadius: 12,
-	boxShadow: `0 0 0 1px ${vars.palette.contrast_100}, ${vars.shadow.md}`,
-	backgroundColor: vars.palette.contrast_0,
+	boxShadow: `0 0 0 1px ${vars.border.subtle}, ${vars.shadow.md}`,
+	backgroundColor: vars.bg.elevated,
 	padding: 4,
 	overflowY: 'auto',
 	selectors: {
@@ -62,8 +62,8 @@ export const item = style({
 	cursor: 'pointer',
 	userSelect: 'none',
 	selectors: {
-		[`&[data-highlighted], ${PRESSING}`]: { backgroundColor: vars.palette.contrast_50 },
-		'&[data-selected]': { backgroundColor: vars.palette.contrast_100 },
+		[`&[data-highlighted], ${PRESSING}`]: { backgroundColor: vars.bg.muted },
+		'&[data-selected]': { backgroundColor: vars.bg.mutedHover },
 	},
 });
 

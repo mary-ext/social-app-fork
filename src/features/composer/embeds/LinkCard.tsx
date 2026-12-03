@@ -151,7 +151,7 @@ function Notice({ icon: Icon, message }: { icon: typeof InfoIcon; message: strin
 	return (
 		<div className={css.notice}>
 			<Icon className={css.noticeIcon} />
-			<Text size="md_sub" weight="semiBold" color="textContrastMedium" numberOfLines={1}>
+			<Text size="md_sub" weight="semiBold" color="secondary" numberOfLines={1}>
 				{message}
 			</Text>
 		</div>
@@ -179,7 +179,7 @@ function ExternalPlaceholder() {
 				<Skeleton.Text size="md" width="80%" />
 				<div className={css.status}>
 					<Spinner color="default" label={null} size="sm" />
-					<Text size="md_sub" color="textContrastMedium">
+					<Text size="md_sub" color="secondary">
 						{m['features.composer.embeds.fetching']()}
 					</Text>
 				</div>
@@ -206,7 +206,7 @@ function RecordCardPlaceholder() {
 			<Skeleton.Square radius={borderRadius.sm} size={40} />
 			<Skeleton.Col grow>
 				<Skeleton.Text size="md" width="60%" />
-				<Skeleton.Text color="contrast_25" size="md_sub" width="40%" />
+				<Skeleton.Text color="subtle" size="md_sub" width="40%" />
 			</Skeleton.Col>
 		</Skeleton.Row>
 	);

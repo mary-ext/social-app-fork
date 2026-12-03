@@ -78,7 +78,7 @@ function Invalid() {
 					<Text size="lg" weight="bold">
 						{m['components.moderation.report.error.invalidSubject']()}
 					</Text>
-					<Text color="textContrastMedium">{m['components.moderation.report.error.dataInvalid']()}</Text>
+					<Text color="secondary">{m['components.moderation.report.error.dataInvalid']()}</Text>
 				</div>
 			</Dialog.Body>
 		</>
@@ -256,7 +256,7 @@ function Inner({
 					<Dialog.Body>
 						<div className={styles.body}>
 							<div className={styles.summary}>
-								<Text color="textContrastMedium" size="sm">
+								<Text color="secondary" size="sm">
 									{m['components.moderation.report.reportingFor']()}
 								</Text>
 								<Text weight="semiBold">{route.params.reason.title}</Text>
@@ -311,7 +311,7 @@ function Inner({
 									: m['components.moderation.report.submit']()}
 							</ButtonText>
 							{isPending ? (
-								<ButtonSpinner color="white" label={m['common.status.saving']()} />
+								<ButtonSpinner label={m['common.status.saving']()} />
 							) : (
 								<ButtonIcon icon={isSuccess ? CheckIcon : PaperPlaneIcon} />
 							)}
@@ -343,7 +343,7 @@ function CategoryCard({ category, onSelect }: { category: ReportCategoryConfig; 
 			<Text leading="snug" size="md" weight="semiBold">
 				{category.title}
 			</Text>
-			<Text color="textContrastMedium" leading="snug" size="sm">
+			<Text color="secondary" leading="snug" size="sm">
 				{category.description}
 			</Text>
 		</button>
@@ -394,7 +394,7 @@ function Recipient({
 								className={styles.changeLink}
 								type="button"
 							>
-								<Text color="textLink">{m['components.moderation.service.change.label']()}</Text>
+								<Text color="link">{m['components.moderation.service.change.label']()}</Text>
 							</button>
 						}
 					/>
@@ -408,10 +408,10 @@ function Recipient({
 								<Menu.Item key={option.creator.did} label={optionTitle} onClick={() => onChange(option)}>
 									<UserAvatar avatar={option.creator.avatar} size={32} type="labeler" />
 									<div className={styles.labelerOption}>
-										<Text color="textContrastHigh" size="md_sub" weight="medium">
+										<Text color="primary" size="md_sub" weight="medium">
 											{optionTitle}
 										</Text>
-										<Text color="textContrastMedium" size="sm">
+										<Text color="secondary" size="sm">
 											{`@${option.creator.handle}`}
 										</Text>
 									</div>
@@ -440,7 +440,7 @@ function Details({ onChange, value }: { onChange: (value: string) => void; value
 					<Text
 						aria-label={counterLabel}
 						className={styles.counter}
-						color={overLimit ? 'negative_500' : 'textContrastMedium'}
+						color={overLimit ? 'negative' : 'secondary'}
 						id={counterId}
 						size="sm"
 					>

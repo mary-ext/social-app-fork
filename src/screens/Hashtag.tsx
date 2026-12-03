@@ -140,7 +140,7 @@ function HashtagScreenTab({
 								</InlineButton>
 							),
 							t1: ({ children }) => <Text>{children}</Text>,
-							t2: ({ children }) => <Text color="textContrastMedium">{children}</Text>,
+							t2: ({ children }) => <Text color="secondary">{children}</Text>,
 						}}
 					/>
 				}

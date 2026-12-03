@@ -1,6 +1,5 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -8,7 +7,7 @@ import { overlayButton, overlayIcon } from '../shared/overlay.css';
 import { revealOnHover } from '../shared/reveal.css';
 
 const bordered = style({
-	border: `1px solid ${colors.borderContrastLow}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.md,
 });
 
@@ -23,7 +22,7 @@ export const frame = styleVariants({
 			gap: space.xs,
 			padding: space.sm,
 			paddingLeft: space.md,
-			backgroundColor: vars.palette.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 	],
 });
@@ -46,7 +45,7 @@ export const notice = style({
 	alignItems: 'center',
 	gap: space.sm,
 	minWidth: 0,
-	color: vars.palette.contrast_500,
+	color: vars.fg.muted,
 });
 
 export const noticeIcon = style({
@@ -64,7 +63,7 @@ export const body = style({
 
 export const skeletonThumb = style({
 	aspectRatio: '1.91 / 1',
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 });
 
 export const placeholder = style({

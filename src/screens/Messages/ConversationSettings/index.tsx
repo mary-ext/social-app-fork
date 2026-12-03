@@ -399,7 +399,7 @@ function SettingsHeader({
 				<Text align="center" className={css.groupName} size="_2xl" weight="bold">
 					{groupName}
 				</Text>
-				<Text align="center" className={css.createdAt} color="textContrastHigh" size="sm">
+				<Text align="center" className={css.createdAt} color="primary" size="sm">
 					{m['screens.messages.inviteLink.created']({
 						date: createdAt,
 					})}

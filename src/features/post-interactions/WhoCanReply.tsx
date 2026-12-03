@@ -80,7 +80,7 @@ export function WhoCanReply({ post, isThreadAuthor }: WhoCanReplyProps) {
 				onMouseEnter={isThreadAuthor ? prefetch : undefined}
 			>
 				<Icon replies={replies} />
-				<Text className={css.label} size="md_sub" color={isThreadAuthor ? 'textLink' : 'textContrastMedium'}>
+				<Text className={css.label} size="md_sub" color={isThreadAuthor ? 'link' : 'secondary'}>
 					{getReplyAudienceSummary(replies)}
 				</Text>
 				{isThreadAuthor && <TinyChevronDownIcon className={css.tinyChevronDownIcon} />}
@@ -208,11 +208,11 @@ function Rules({
 
 	return (
 		<>
-			<Text size="md" color="textContrastMedium">
+			<Text size="md" color="secondary">
 				{summary}{' '}
 			</Text>
 			{embeddingDisabled && (
-				<Text size="md" color="textContrastMedium">
+				<Text size="md" color="secondary">
 					{m['components.whoCanReply.quote.noOne']()}
 				</Text>
 			)}

@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { LINEAR_AVI_WIDTH } from '#/screens/PostThread/const';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 export const hider = style({
@@ -55,7 +55,7 @@ export const deletedRow = style({
 	flexDirection: 'row',
 	alignItems: 'center',
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingTop: space.md,
 	paddingBottom: space.md,
 });
@@ -66,7 +66,7 @@ export const deletedIcon = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	width: LINEAR_AVI_WIDTH,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const deletedSpacer = style({

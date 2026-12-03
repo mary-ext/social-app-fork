@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { borderRadius, monoFontFamily, space } from '#/styles/tokens.css';
 
@@ -17,7 +16,7 @@ export const outer = style({
 export const details = style({
 	boxSizing: 'border-box',
 	borderRadius: borderRadius.sm,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	padding: space.md,
 	width: '100%',
 	maxHeight: 160,
@@ -25,7 +24,7 @@ export const details = style({
 	textAlign: 'left',
 	whiteSpace: 'pre-wrap',
 	wordBreak: 'break-word',
-	color: colors.textContrastHigh,
+	color: vars.fg.primary,
 	fontFamily: monoFontFamily,
 	fontSize: 13,
 });

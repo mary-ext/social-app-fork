@@ -59,7 +59,7 @@ export function PlaybackSpeedPanel() {
 
 	return (
 		<div className={styles.root}>
-			<Text size="_2xl" weight="bold" align="center" color="white" className={styles.readout}>
+			<Text size="_2xl" weight="bold" align="center" color="staticWhite" className={styles.readout}>
 				{formatSpeedExact(speed)}
 			</Text>
 			<div className={styles.sliderRow}>

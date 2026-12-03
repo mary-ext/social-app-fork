@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { space } from '#/styles/tokens.css';
 
@@ -17,11 +17,11 @@ export const memberRow = style([
 	{
 		selectors: {
 			'&:focus-visible': {
-				outline: `2px solid ${colors.primary_500}`,
+				outline: `2px solid ${vars.border.focus}`,
 				outlineOffset: -2,
-				backgroundColor: colors.contrast_25,
+				backgroundColor: vars.bg.subtle,
 			},
-			[hover()]: { backgroundColor: colors.contrast_25 },
+			[hover()]: { backgroundColor: vars.bg.subtle },
 		},
 	},
 ]);

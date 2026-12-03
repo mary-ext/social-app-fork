@@ -149,17 +149,11 @@ function ContentHiderActive({
 	const triggerInner = (
 		<>
 			<desc.icon className={styles.iconWrap} />
-			<Text
-				size="md"
-				weight="medium"
-				color="textContrastMedium"
-				numberOfLines={2}
-				className={styles.labelText}
-			>
+			<Text size="md" weight="medium" color="secondary" numberOfLines={2} className={styles.labelText}>
 				{labelName}
 			</Text>
 			{!modui.noOverride && (
-				<Text size="md_sub" weight="medium" color="textContrastHigh" className={styles.toggleText}>
+				<Text size="md_sub" weight="medium" color="primary" className={styles.toggleText}>
 					{override ? m['common.action.hide']() : m['common.action.show']()}
 				</Text>
 			)}
@@ -189,11 +183,11 @@ function ContentHiderActive({
 					className={styles.learnMoreButton}
 					aria-label={m['components.moderation.label.learnMore.aboutContent']()}
 				>
-					<Text size="md_sub" color="textContrastMedium">
+					<Text size="md_sub" color="secondary">
 						{desc.sourceType === 'user'
 							? m['components.moderation.label.labeledByAuthor']()
 							: m['components.moderation.label.labeledBy']({ source: sanitizeDisplayName(desc.source) })}{' '}
-						<Text size="md_sub" color="textLink" className={styles.learnMoreLink}>
+						<Text size="md_sub" color="link" className={styles.learnMoreLink}>
 							{m['components.moderation.label.learnMore.dot']()}
 						</Text>
 					</Text>

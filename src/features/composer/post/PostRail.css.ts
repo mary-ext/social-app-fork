@@ -2,6 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { vars } from '#/styles/contract.css';
 import { hoverWithin } from '#/styles/interaction';
+import { staticColors } from '#/styles/static';
 import { iconSize, space } from '#/styles/tokens.css';
 
 import { control } from '../editor/post-overlays.css';
@@ -37,7 +38,7 @@ export const handle = style([
 		cursor: 'grab',
 		selectors: {
 			'&:active': { cursor: 'grabbing' },
-			'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: 2 },
+			'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 		},
 	},
 ]);
@@ -51,7 +52,7 @@ export const handleOverlay = style({
 	backgroundColor: 'rgba(0, 0, 0, 0.55)',
 	opacity: 0,
 	transition: 'opacity 100ms',
-	color: vars.palette.white,
+	color: staticColors.white,
 	selectors: {
 		[hoverWithin(handle)]: { opacity: 1 },
 		[`${handle}:focus-visible &, ${handle}[data-popup-open] &`]: { opacity: 1 },
@@ -66,6 +67,6 @@ export const handleIcon = style({
 export const line = style({
 	flexGrow: 1,
 	marginBottom: space.xs,
-	backgroundColor: vars.palette.contrast_100,
+	backgroundColor: vars.bg.mutedHover,
 	width: 2,
 });

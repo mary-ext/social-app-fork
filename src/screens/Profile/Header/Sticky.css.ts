@@ -4,16 +4,17 @@ import { SCRIM_BACKGROUND } from '#/components/web/Button.css';
 import { HEADER_HEIGHT } from '#/components/web/Layout/const';
 import { driven, OVERLAP, SUPPORTS } from '#/components/web/Layout/scroll-away';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
+import { staticColors } from '#/styles/static';
 import { space, zIndex } from '#/styles/tokens.css';
 
 const height = `calc(${HEADER_HEIGHT}px + env(safe-area-inset-top, 0px))`;
 
-const buttonOnSolid = { backgroundColor: 'transparent', color: colors.contrast_600 };
+const buttonOnSolid = { backgroundColor: 'transparent', color: vars.fg.secondary };
 
 const unscrim = keyframes({
-	from: { backgroundColor: SCRIM_BACKGROUND, color: colors.white },
+	from: { backgroundColor: SCRIM_BACKGROUND, color: staticColors.white },
 	to: buttonOnSolid,
 });
 

@@ -57,12 +57,7 @@ export function GifPickerHome({
 					{GIF_CATEGORIES.map(({ icon: Icon, id, label }) => (
 						<button key={id} type="button" className={styles.category} onClick={() => onOpenCategory(id)}>
 							<Icon className={styles.categoryIcon} aria-hidden />
-							<Text
-								className={styles.categoryLabel}
-								weight="semiBold"
-								color="textContrastHigh"
-								numberOfLines={1}
-							>
+							<Text className={styles.categoryLabel} weight="semiBold" color="primary" numberOfLines={1}>
 								{label()}
 							</Text>
 						</button>
@@ -77,7 +72,7 @@ export function GifPickerHome({
 
 function SectionTitle({ children }: { children: string }) {
 	return (
-		<Text aria-level={3} color="textContrastMedium" role="heading" size="md_sub" weight="semiBold">
+		<Text aria-level={3} color="secondary" role="heading" size="md_sub" weight="semiBold">
 			{children}
 		</Text>
 	);

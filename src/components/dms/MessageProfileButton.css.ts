@@ -1,9 +1,9 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 export const skeleton = style({
 	opacity: 0.3,
-	backgroundColor: colors.contrast_25,
-	color: colors.text,
+	backgroundColor: vars.bg.subtle,
+	color: vars.fg.primary,
 });

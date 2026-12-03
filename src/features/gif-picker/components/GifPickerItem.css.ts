@@ -14,7 +14,7 @@ export const tile = style({
 	width: '100%',
 	cursor: 'pointer',
 	selectors: {
-		'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: 2 },
+		'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 	},
 });
 
@@ -24,7 +24,7 @@ export const image = style({
 	transitionProperty: 'opacity, transform',
 	transitionTimingFunction: 'ease',
 	borderRadius: borderRadius.sm,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: '100%',
 	objectFit: 'cover',
 	selectors: {

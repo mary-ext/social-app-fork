@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, space } from '#/styles/tokens.css';
 
 export const card = style({
@@ -17,7 +17,7 @@ export const icon = style({
 	justifyContent: 'center',
 	marginRight: space.md,
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.primary_500,
+	backgroundColor: vars.accent.solid,
 	width: 36,
 	height: 36,
 });
@@ -25,5 +25,5 @@ export const icon = style({
 export const filterTimelineIcon = style({
 	width: 22,
 	height: 22,
-	color: colors.white,
+	color: vars.accent.onSolid,
 });

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover, hoverWithin } from '#/styles/interaction';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -21,12 +21,12 @@ export const row = style({
 	selectors: {
 		'&:disabled': { cursor: 'default' },
 		'&:focus-visible:not(:disabled)': {
-			outline: `2px solid ${colors.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: -2,
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 		[hover(':not(:disabled)')]: {
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 	},
 });
@@ -43,14 +43,14 @@ export const iconCircle = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.contrast_50,
+	backgroundColor: vars.bg.muted,
 	width: 40,
 	height: 40,
 
 	selectors: {
-		[`${row}:focus-visible:not(:disabled) &`]: { backgroundColor: colors.contrast_100 },
+		[`${row}:focus-visible:not(:disabled) &`]: { backgroundColor: vars.bg.mutedHover },
 		[hoverWithin(row, ':not(:disabled)')]: {
-			backgroundColor: colors.contrast_100,
+			backgroundColor: vars.bg.mutedHover,
 		},
 	},
 });
@@ -58,11 +58,11 @@ export const iconCircle = style({
 export const plusIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastHigh,
+	color: vars.fg.primary,
 });
 
 export const chevronIcon = style({
 	width: iconSize.md,
 	height: iconSize.md,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

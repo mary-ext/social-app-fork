@@ -41,7 +41,7 @@ export function OperatorValueRow({ row }: { row: Extract<ListRow, { kind: 'opera
 				<Text weight="medium">
 					{row.op}:{row.value}
 				</Text>
-				{label !== undefined && <Text color="textContrastMedium"> — {label}</Text>}
+				{label !== undefined && <Text color="secondary"> — {label}</Text>}
 			</Text>
 		</Autocomplete.Item>
 	);

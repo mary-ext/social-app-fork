@@ -1,8 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
-import { withAlpha } from '#/styles/functions';
 import { hover } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
 import { space } from '#/styles/tokens.css';
@@ -24,7 +22,7 @@ export const frame = recipe(
 					cursor: 'pointer',
 					selectors: {
 						[hover()]: {
-							backgroundColor: withAlpha(colors.contrast_50, vars.opacity.hover),
+							backgroundColor: vars.bg.hover,
 						},
 					},
 				},
@@ -34,7 +32,7 @@ export const frame = recipe(
 				true: {
 					borderTopWidth: 1,
 					borderTopStyle: 'solid',
-					borderTopColor: colors.borderContrastLow,
+					borderTopColor: vars.border.subtle,
 				},
 			},
 		},
@@ -84,11 +82,6 @@ export const content = style({
 export const spine = style({
 	flexGrow: 1,
 	marginInline: 'auto',
-	backgroundColor: colors.borderContrastLow,
+	backgroundColor: vars.border.thread,
 	width: REPLY_LINE_WIDTH,
-	selectors: {
-		'.theme--dark &, .theme--dim &': {
-			backgroundColor: colors.borderContrastMedium,
-		},
-	},
 });

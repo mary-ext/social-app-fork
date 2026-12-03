@@ -11,7 +11,7 @@ export function OperatorRow({ row }: { row: Extract<ListRow, { kind: 'operator' 
 			<Text>
 				<Text weight="medium">{row.operator.name}</Text>
 				<Text>: </Text>
-				<Text color="textContrastMedium">{row.operator.placeholder}</Text>
+				<Text color="secondary">{row.operator.placeholder}</Text>
 			</Text>
 		</Autocomplete.Item>
 	);

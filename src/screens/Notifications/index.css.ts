@@ -1,9 +1,9 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 export const warning = style({
-	borderBottom: `1px solid ${colors.borderContrastLow}`,
+	borderBottom: `1px solid ${vars.border.subtle}`,
 	paddingBlock: 12,
 	paddingInline: 16,
 });

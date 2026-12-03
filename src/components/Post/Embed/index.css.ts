@@ -1,7 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
 import { vars } from '#/styles/contract.css';
-import { withAlpha } from '#/styles/functions';
 import { HOVER, MOUSE, PRESSED } from '#/styles/interaction';
 
 export const activeMargin = style({
@@ -65,11 +64,11 @@ export const quoteMetaPad = style({
 });
 
 export const quoteCard = style({
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 12,
 	selectors: {
 		'&:has(> [role="link"]:focus-visible)': {
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: -2,
 		},
 	},
@@ -79,7 +78,7 @@ export const quoteCardHover = style({
 	cursor: 'pointer',
 	selectors: {
 		[`${MOUSE} &${HOVER}, &:has(> ${PRESSED})`]: {
-			backgroundColor: withAlpha(vars.palette.contrast_50, vars.opacity.hover),
+			backgroundColor: vars.bg.hover,
 		},
 	},
 });

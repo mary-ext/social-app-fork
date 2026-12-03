@@ -15,8 +15,8 @@ export function LinkDestination({ url }: { url: string }) {
 	const rest = parsed ? parsed.pathname.replace(/\/$/, '') + parsed.search : '';
 
 	return (
-		<Text color="textContrastMedium" leading="snug" numberOfLines={2} size="md_sub">
-			<Text color="text" leading="snug" size="md_sub" weight="semiBold">
+		<Text color="secondary" leading="snug" numberOfLines={2} size="md_sub">
+			<Text color="primary" leading="snug" size="md_sub" weight="semiBold">
 				{host}
 			</Text>
 			{rest}

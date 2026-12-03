@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { space } from '#/styles/tokens.css';
 
@@ -10,14 +10,14 @@ export const container = recipe(
 			display: 'flex',
 			flexDirection: 'column',
 			gap: space.md,
-			backgroundColor: colors.bg,
+			backgroundColor: vars.bg.base,
 			paddingBlock: 18,
 			paddingInline: space.xl,
 		},
 		variants: {
 			topBorder: {
 				true: {
-					borderTop: `1px solid ${colors.borderContrastLow}`,
+					borderTop: `1px solid ${vars.border.subtle}`,
 				},
 			},
 		},

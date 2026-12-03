@@ -97,7 +97,7 @@ const DialogInner = ({
 					{isPending && <CenteredSpinner label={m['screens.settings.ai.provider.loading']()} size="xl" />}
 
 					{statusText !== undefined && (
-						<Text className={styles.status} color="textContrastMedium" size="sm">
+						<Text className={styles.status} color="secondary" size="sm">
 							{statusText}
 						</Text>
 					)}
@@ -121,10 +121,10 @@ const DialogInner = ({
 							}}
 							value={provider}
 						>
-							<Text color="textContrastHigh" numberOfLines={1} weight="semiBold">
+							<Text color="primary" numberOfLines={1} weight="semiBold">
 								{provider.name}
 							</Text>
-							<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+							<Text color="secondary" numberOfLines={1} size="md_sub">
 								{provider.id}
 							</Text>
 						</Autocomplete.Item>

@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { iconSize } from '#/styles/tokens.css';
 
@@ -14,7 +13,7 @@ export const item = style({
 	alignItems: 'flex-start',
 	borderTopWidth: 0,
 	borderTopStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
+	borderTopColor: vars.border.subtle,
 	paddingBlock: 12,
 	paddingInline: 16,
 });
@@ -43,7 +42,7 @@ export const galleryTile = style({
 	flexBasis: 0,
 	flexGrow: 1,
 	borderRadius: 4,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	aspectRatio: '1',
 	minWidth: 0,
 	maxWidth: 100,
@@ -52,5 +51,5 @@ export const galleryTile = style({
 export const likeIcon = style({
 	width: iconSize.xl,
 	height: iconSize.xl,
-	color: colors.contrast_50,
+	color: vars.bg.muted,
 });

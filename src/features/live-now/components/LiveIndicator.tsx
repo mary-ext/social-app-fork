@@ -15,7 +15,7 @@ export function LiveIndicator({
 }) {
 	return (
 		<div className={clsx(styles.container({ size }), className)}>
-			<Text className={styles.pill({ size })} align="center" color="white" weight="semiBold">
+			<Text className={styles.pill({ size })} align="center" color="onNegative" weight="semiBold">
 				{m['features.liveNow.badge.live']()}
 			</Text>
 		</div>

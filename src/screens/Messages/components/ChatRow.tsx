@@ -88,7 +88,7 @@ export function TitleRow({ children }: { children: ReactNode }) {
 /** the conversation's name, truncated to one line. */
 export function Title({ children, dim }: { children: string; dim: boolean }) {
 	return (
-		<Text color={dim ? 'textContrastMedium' : 'text'} numberOfLines={1} weight="semiBold">
+		<Text color={dim ? 'secondary' : 'primary'} numberOfLines={1} weight="semiBold">
 			{children}
 		</Text>
 	);
@@ -103,7 +103,7 @@ export function Timestamp({ sentAt }: { sentAt: string }) {
 	return (
 		<TimeElapsed timestamp={sentAt}>
 			{({ timeElapsed }) => (
-				<Text className={css.timestamp} color="textContrastMedium" size="md_sub">
+				<Text className={css.timestamp} color="secondary" size="md_sub">
 					{timeElapsed}
 				</Text>
 			)}
@@ -126,7 +126,7 @@ export function RequestInfo({ children, dim, unread }: { children: string; dim: 
 	return (
 		<Text
 			className={css.requestInfo}
-			color={dim ? 'textContrastMedium' : unread ? 'text' : 'textContrastHigh'}
+			color={dim ? 'secondary' : unread ? 'primary' : 'primary'}
 			numberOfLines={1}
 			weight={unread ? 'medium' : undefined}
 		>
@@ -151,7 +151,7 @@ export function LastMessage({
 		<div className={css.lastMessageRow}>
 			{Icon && <Icon className={clsx(css.lastMessageIcon, unread && css.lastMessageIconUnread)} />}
 			<Text
-				color={dim ? 'textContrastMedium' : unread ? 'text' : 'textContrastHigh'}
+				color={dim ? 'secondary' : unread ? 'primary' : 'primary'}
 				numberOfLines={2}
 				size="md_sub"
 				weight={unread ? 'medium' : undefined}

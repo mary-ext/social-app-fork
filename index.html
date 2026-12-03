@@ -37,33 +37,35 @@
 			}
 
 			:root {
-				--text: black;
-				--background: white;
+				color-scheme: light;
+				--fg-primary: #000000;
+				--bg-base: #ffffff;
 			}
 			@media (prefers-color-scheme: dark) {
 				:root {
 					color-scheme: dark;
-					--text: white;
-					--background: black;
+					--fg-primary: #ffffff;
+					--bg-base: #000000;
 				}
 			}
 
 			.theme--light {
-				background-color: white;
-				--text: black;
-				--background: white;
+				color-scheme: light;
+				background-color: #ffffff;
+				--fg-primary: #000000;
+				--bg-base: #ffffff;
 			}
 			.theme--dark {
 				color-scheme: dark;
-				background-color: black;
-				--text: white;
-				--background: black;
+				background-color: #000000;
+				--fg-primary: #ffffff;
+				--bg-base: #000000;
 			}
 			.theme--dim {
 				color-scheme: dark;
 				background-color: #151d28;
-				--text: white;
-				--background: #151d28;
+				--fg-primary: #ffffff;
+				--bg-base: #151d28;
 			}
 
 			#splash {
@@ -90,8 +92,8 @@
 				align-items: center;
 				justify-content: center;
 				padding: 24px;
-				background-color: var(--background);
-				color: var(--text);
+				background-color: var(--bg-base);
+				color: var(--fg-primary);
 				font-size: 18px;
 				line-height: 24px;
 				text-align: center;
@@ -117,6 +119,7 @@
 			const theme = localStorage.getItem('ALF_THEME');
 			if (theme) {
 				document.documentElement.classList.add(`theme--${theme}`);
+				document.documentElement.dataset.scheme = theme === 'light' ? 'light' : 'dark';
 			}
 		</script>
 	</head>

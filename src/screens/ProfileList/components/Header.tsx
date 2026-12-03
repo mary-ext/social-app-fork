@@ -128,7 +128,7 @@ export function Header({
 						>
 							{!isPinned &&
 								(isPending ? (
-									<ButtonSpinner color="white" label={m['common.status.saving']()} />
+									<ButtonSpinner label={m['common.status.saving']()} />
 								) : (
 									<ButtonIcon icon={PinIcon} />
 								))}
@@ -147,7 +147,7 @@ export function Header({
 								size="small"
 								disabled={isBlockPending}
 							>
-								{isBlockPending && <ButtonSpinner color="default" label={m['common.status.saving']()} />}
+								{isBlockPending && <ButtonSpinner label={m['common.status.saving']()} />}
 								<ButtonText>{m['common.block.action.unblock']()}</ButtonText>
 							</Button>
 						) : isMuting ? (
@@ -158,7 +158,7 @@ export function Header({
 								size="small"
 								disabled={isMutePending}
 							>
-								{isMutePending && <ButtonSpinner color="default" label={m['common.status.saving']()} />}
+								{isMutePending && <ButtonSpinner label={m['common.status.saving']()} />}
 								<ButtonText>{m['common.mute.action.unmute']()}</ButtonText>
 							</Button>
 						) : (

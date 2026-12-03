@@ -103,18 +103,12 @@ export function DraftRow({
 
 					<div className={clsx(css.content, replyCount > 0 && css.threadContent)}>
 						<div className={css.header}>
-							<Text
-								className={css.handle}
-								color="textContrastHigh"
-								size="md"
-								weight="semiBold"
-								numberOfLines={1}
-							>
+							<Text className={css.handle} color="primary" size="md" weight="semiBold" numberOfLines={1}>
 								{profile?.handle}
 							</Text>
 							<TimeElapsed timestamp={view.updatedAt}>
 								{({ timeElapsed }) => (
-									<Text className={css.time} color="textContrastMedium" size="md">
+									<Text className={css.time} color="secondary" size="md">
 										{timeElapsed}
 									</Text>
 								)}
@@ -125,13 +119,7 @@ export function DraftRow({
 						</div>
 
 						{first?.text.trim() && (
-							<RichText
-								disableLinks
-								numberOfLines={6}
-								size="md"
-								color="textContrastHigh"
-								value={first.text}
-							/>
+							<RichText disableLinks numberOfLines={6} size="md" color="primary" value={first.text} />
 						)}
 
 						{first && isLocal && <DraftThumbnails post={first} storedMedia={storedMedia} />}
@@ -139,14 +127,14 @@ export function DraftRow({
 						{(hasQuote || mediaNotice) && (
 							<div className={css.meta}>
 								{hasQuote && (
-									<Text size="sm" color="textContrastMedium">
+									<Text size="sm" color="secondary">
 										{m['common.quote.post']()}
 									</Text>
 								)}
 								{mediaNotice && (
 									<>
 										<WarningIcon className={css.warning} />
-										<Text size="sm" color="textContrastMedium">
+										<Text size="sm" color="secondary">
 											{mediaNotice}
 										</Text>
 									</>
@@ -161,7 +149,7 @@ export function DraftRow({
 						<span className={css.repliesAvatar}>
 							<Avatar profile={profile} size={GHOST_AVATAR_SIZE} noBorder />
 						</span>
-						<Text color="textContrastMedium" size="md">
+						<Text color="secondary" size="md">
 							{m['features.composer.drafts.morePosts']({ count: replyCount })}
 						</Text>
 					</div>

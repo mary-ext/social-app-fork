@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 export const group = style({
@@ -25,10 +25,10 @@ export const headerIcon = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: 28,
 	height: 28,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const icon = style({
@@ -39,7 +39,7 @@ export const icon = style({
 export const count = style({
 	display: 'inline-flex',
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingBlock: space._2xs,
 	paddingInline: space.sm,
 });

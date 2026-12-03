@@ -65,7 +65,7 @@ export function CreateListFromStarterPackDialog({
 								<Dialog.Close />
 							</Dialog.TitleRow>
 
-							<Text color="textContrastHigh" size="md">
+							<Text color="primary" size="md">
 								{m['components.dialogs.starterPack.cloneDescription']()}
 							</Text>
 

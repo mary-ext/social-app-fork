@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { LINEAR_AVI_WIDTH, REPLY_LINE_WIDTH, TREE_AVI_WIDTH, TREE_INDENT } from '#/screens/PostThread/const';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hoverWithin } from '#/styles/interaction';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -18,8 +18,8 @@ export const connectorBase = style({
 	borderBottomStyle: 'solid',
 	borderLeftStyle: 'solid',
 	borderBottomLeftRadius: borderRadius.sm,
-	borderBottomColor: colors.borderContrastLow,
-	borderLeftColor: colors.borderContrastLow,
+	borderBottomColor: vars.border.subtle,
+	borderLeftColor: vars.border.subtle,
 	height: 18,
 });
 
@@ -48,13 +48,13 @@ export const link = style({
 export const icon = style({
 	width: iconSize.md,
 	height: iconSize.md,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 	selectors: {
 		[hoverWithin(link)]: {
-			color: colors.textContrastHigh,
+			color: vars.fg.primary,
 		},
 		[`${link}:focus-visible &`]: {
-			color: colors.textContrastHigh,
+			color: vars.fg.primary,
 		},
 	},
 });

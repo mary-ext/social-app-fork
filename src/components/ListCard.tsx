@@ -161,7 +161,7 @@ export function TitleAndByline({
 				</Hider.Content>
 			</Hider.Outer>
 			{subtitle && (
-				<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+				<Text color="secondary" numberOfLines={1} size="md_sub">
 					{subtitle}
 				</Text>
 			)}
@@ -173,7 +173,7 @@ export function TitleAndBylinePlaceholder({ creator }: { creator?: boolean }) {
 	return (
 		<Skeleton.Col grow>
 			<Skeleton.Text size="md" width="60%" />
-			{creator && <Skeleton.Text color="contrast_25" size="md" width="40%" />}
+			{creator && <Skeleton.Text color="subtle" size="md" width="40%" />}
 		</Skeleton.Col>
 	);
 }

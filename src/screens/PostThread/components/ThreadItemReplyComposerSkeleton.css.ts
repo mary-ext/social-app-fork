@@ -1,12 +1,12 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 export const outer = style({
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
+	borderTopColor: vars.border.subtle,
 	paddingTop: space.xs,
 	paddingRight: space.sm,
 	paddingBottom: space.xs,

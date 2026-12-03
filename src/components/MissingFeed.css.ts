@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
@@ -23,14 +23,14 @@ export const button = recipe(
 			cursor: 'pointer',
 			selectors: {
 				[hover()]: {
-					backgroundColor: colors.contrast_25,
+					backgroundColor: vars.bg.subtle,
 				},
 			},
 		},
 		variants: {
 			borderTop: {
 				true: {
-					borderTop: `1px solid ${colors.borderContrastLow}`,
+					borderTop: `1px solid ${vars.border.subtle}`,
 				},
 			},
 		},
@@ -47,7 +47,7 @@ export const iconBox = style({
 	marginRight: space.md,
 	flexShrink: 0,
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 });
 
 export const textContent = style({
@@ -88,5 +88,5 @@ export const notice = style({
 export const warningIcon = style({
 	width: iconSize.xl,
 	height: iconSize.xl,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -30,7 +30,7 @@ export const row = style({
 		},
 
 		'&[data-disabled]': { cursor: 'default' },
-		'&[data-highlighted]': { backgroundColor: colors.contrast_25 },
+		'&[data-highlighted]': { backgroundColor: vars.bg.subtle },
 	},
 });
 
@@ -52,7 +52,7 @@ export const indicator = style({
 	justifyContent: 'center',
 	width: 24,
 	height: 24,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });
 
 export const chips = style({
@@ -60,7 +60,7 @@ export const chips = style({
 	display: 'flex',
 	flexShrink: 0,
 	gap: space.sm,
-	backgroundColor: colors.bg,
+	backgroundColor: vars.bg.base,
 	paddingTop: space.xs,
 	paddingBottom: DIALOG_PADDING,
 	paddingInline: DIALOG_PADDING,
@@ -74,7 +74,7 @@ export const chip = recipe(
 			display: 'flex',
 			flexShrink: 0,
 			alignItems: 'center',
-			border: `1px solid ${colors.contrast_100}`,
+			border: `1px solid ${vars.border.subtle}`,
 			borderRadius: borderRadius.full,
 			paddingBlock: space.xs,
 			paddingInlineStart: space.xs,

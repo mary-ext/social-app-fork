@@ -6,5 +6,5 @@ export const loading = style({
 	display: 'flex',
 	alignItems: 'center',
 	justifyContent: 'center',
-	color: vars.palette.contrast_1000,
+	color: vars.fg.primary,
 });

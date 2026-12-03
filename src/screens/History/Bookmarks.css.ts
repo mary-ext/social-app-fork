@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { iconSize, space } from '#/styles/tokens.css';
 
@@ -20,7 +20,7 @@ export const notFoundRow = recipe(
 				true: {
 					borderTopWidth: 1,
 					borderTopStyle: 'solid',
-					borderTopColor: colors.borderContrastLow,
+					borderTopColor: vars.border.subtle,
 				},
 			},
 		},
@@ -34,7 +34,7 @@ export const deletedAvatar = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: '50%',
-	backgroundColor: colors.contrast_50,
+	backgroundColor: vars.bg.muted,
 	width: 36,
 	height: 36,
 });
@@ -46,5 +46,5 @@ export const deletedMessage = style({
 export const questionIcon = style({
 	width: iconSize.xl,
 	height: iconSize.xl,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 });

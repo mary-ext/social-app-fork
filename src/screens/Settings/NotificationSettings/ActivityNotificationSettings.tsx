@@ -186,7 +186,7 @@ function SubscriptionRow({
 					<ProfileCard.Avatar disabledPreview moderationOpts={moderationOpts} profile={profile} />
 					<div className={css.rowText}>
 						<ProfileCard.NameAndHandle moderationOpts={moderationOpts} profile={profile} />
-						<Text color="textContrastMedium" size="sm">
+						<Text color="secondary" size="sm">
 							{preview}
 						</Text>
 					</div>

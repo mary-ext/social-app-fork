@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { space } from '#/styles/tokens.css';
 
@@ -51,5 +51,5 @@ export const more = style({
 	paddingBlock: 6,
 	paddingRight: 12,
 	paddingLeft: 10,
-	color: colors.text,
+	color: vars.fg.primary,
 });

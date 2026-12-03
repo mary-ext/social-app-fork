@@ -27,17 +27,17 @@ export const card = style({
 	display: 'flex',
 	flexDirection: 'column',
 	gap: 2,
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 8,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingBlock: 10,
 	paddingInline: 12,
 	width: '100%',
 	textAlign: 'left',
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { borderColor: vars.palette.contrast_300 },
-		'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: 2 },
+		[hover()]: { borderColor: vars.border.strong },
+		'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 	},
 });
 
@@ -52,13 +52,13 @@ export const changeLink = style({
 	border: 'none',
 	background: 'none',
 	padding: 0,
-	color: vars.text.link,
+	color: vars.fg.link,
 	font: 'inherit',
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: { textDecoration: 'underline' },
 		'&:focus-visible': {
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: 2,
 			borderRadius: 2,
 		},

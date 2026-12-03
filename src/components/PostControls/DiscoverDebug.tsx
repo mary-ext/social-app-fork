@@ -25,7 +25,7 @@ export function DiscoverDebug({ feedContext }: { feedContext: string | undefined
 			}}
 			type="button"
 		>
-			<Text className={css.text} color="contrast_400" numberOfLines={1}>
+			<Text className={css.text} color="subtle" numberOfLines={1}>
 				{feedContext}
 			</Text>
 		</button>

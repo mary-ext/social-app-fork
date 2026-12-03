@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const actionButton = style({
@@ -56,7 +56,7 @@ export const ownerRow = style({
 export const personGroupIcon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	marginTop: -2,
 	marginRight: 4,
 	marginLeft: space.md,
@@ -84,11 +84,11 @@ export const unavailableSection = style({
 export const chainLinkBrokenIcon = style({
 	width: iconSize._4xl,
 	height: iconSize._4xl,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });
 
 export const warningIcon = style({
 	width: iconSize._4xl,
 	height: iconSize._4xl,
-	color: colors.textContrastHigh,
+	color: vars.fg.primary,
 });

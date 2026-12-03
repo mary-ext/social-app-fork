@@ -58,14 +58,14 @@ export function MessagesListBlockedFooter({
 		<div className={css.outer}>
 			<div className={css.card}>
 				<PersonXIcon className={css.icon} />
-				<Text align="center" className={css.heading} color="text" size="md" weight="semiBold">
+				<Text align="center" className={css.heading} color="primary" size="md" weight="semiBold">
 					{isGroup
 						? m['components.dms.block.youAreBlockingOwner']()
 						: isBlocking
 							? m['components.dms.block.youAreBlockingPerson']()
 							: m['components.dms.block.personBlockingYou']()}
 				</Text>
-				<Text align="center" color="textContrastHigh" size="sm">
+				<Text align="center" color="primary" size="sm">
 					{m['components.dms.chat.readOnlyHint']()}
 				</Text>
 				{isBlocking ? (

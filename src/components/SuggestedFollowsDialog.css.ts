@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 const DIALOG_PADDING = space.lg;
@@ -13,7 +13,7 @@ export const list = style({
 export const tabs = style({
 	borderBottomWidth: 1,
 	borderBottomStyle: 'solid',
-	borderBottomColor: colors.borderContrastLow,
+	borderBottomColor: vars.border.subtle,
 	paddingTop: space.md,
 	paddingBottom: DIALOG_PADDING,
 });

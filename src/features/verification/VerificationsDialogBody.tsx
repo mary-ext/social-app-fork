@@ -52,7 +52,7 @@ export function VerificationsDialogBody({
 						<Dialog.Close />
 					</Dialog.TitleRow>
 
-					<Text color="textContrastMedium">
+					<Text color="secondary">
 						{isVerified
 							? m['components.verification.verified.description']()
 							: m['components.verification.verified.notVerified']()}
@@ -62,7 +62,7 @@ export function VerificationsDialogBody({
 				{profile.verification ? (
 					<Stack gap="lg">
 						<Stack gap="md">
-							<Text color="textContrastMedium" size="sm" weight="semiBold">
+							<Text color="secondary" size="sm" weight="semiBold">
 								{m['components.verification.verifications.verifiedBy']()}
 							</Text>
 
@@ -118,7 +118,7 @@ function VerifierCard({
 									{m['components.verification.trustedVerifier.unknown']()}
 								</Text>
 
-								<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+								<Text color="secondary" numberOfLines={1} size="md_sub">
 									{verification.issuer}
 								</Text>
 							</div>
@@ -136,7 +136,7 @@ function VerifierCard({
 							<div className={css.nameColumn}>
 								<ProfileCard.Handle profile={profile} />
 
-								<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+								<Text color="secondary" numberOfLines={1} size="md_sub">
 									{dateLong.format(new Date(verification.createdAt))}
 								</Text>
 							</div>

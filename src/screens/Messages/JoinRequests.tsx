@@ -263,7 +263,7 @@ function JoinRequestsList({ convo }: { convo: Extract<ConvoWithDetails, { kind: 
 				<Header count={requestCount} hasMoreRequests={hasNextPage} />
 				<div className={css.errorFill}>
 					<ErrorIcon className={css.errorIcon} />
-					<Text align="center" className={css.errorText} color="textContrastHigh" size="md">
+					<Text align="center" className={css.errorText} color="primary" size="md">
 						{m['screens.messages.requests.error.fetch']()}
 					</Text>
 					<Button
@@ -276,7 +276,7 @@ function JoinRequestsList({ convo }: { convo: Extract<ConvoWithDetails, { kind: 
 					>
 						<ButtonText>{m['common.action.retry']()}</ButtonText>
 						{isPTRing ? (
-							<ButtonSpinner color="white" label={m['common.status.loading']()} />
+							<ButtonSpinner label={m['common.status.loading']()} />
 						) : (
 							<ButtonIcon icon={RetryIcon} />
 						)}

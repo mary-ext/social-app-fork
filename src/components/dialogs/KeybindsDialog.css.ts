@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { borderRadius, fontSize, monoFontFamily, space } from '#/styles/tokens.css';
@@ -12,14 +11,14 @@ export const sectionHeader = recipe(
 		base: {
 			boxSizing: 'border-box',
 			margin: 0,
-			backgroundColor: vars.palette.contrast_25,
+			backgroundColor: vars.bg.subtle,
 			paddingBlock: space.xs,
 			paddingInline: DIALOG_PADDING,
 		},
 		variants: {
 			topBorder: {
 				true: {
-					borderTop: `1px solid ${colors.borderContrastLow}`,
+					borderTop: `1px solid ${vars.border.subtle}`,
 				},
 			},
 		},
@@ -37,7 +36,7 @@ export const row = style({
 	alignItems: 'center',
 	justifyContent: 'space-between',
 	gap: space.md,
-	borderTop: `1px solid ${colors.borderContrastLow}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 	paddingBlock: space.md,
 	paddingInline: DIALOG_PADDING,
 });
@@ -54,7 +53,7 @@ export const key = style({
 	display: 'inline-flex',
 	alignItems: 'center',
 	justifyContent: 'center',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderBottomWidth: 2,
 	borderRadius: borderRadius.xs,
 	paddingInline: space.xs,
@@ -62,5 +61,5 @@ export const key = style({
 	height: '1.5rem',
 	fontFamily: monoFontFamily,
 	fontSize: fontSize.sm,
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 });

@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
@@ -11,7 +10,7 @@ const MIN_HEIGHT = 40;
 export const container = style({
 	paddingInline: space.lg,
 	paddingBottom: `calc(${space.lg}px + env(safe-area-inset-bottom, 0px))`,
-	backgroundImage: `linear-gradient(to bottom, transparent, color-mix(in srgb, ${colors.bg} 80%, transparent) 80%, ${colors.bg})`,
+	backgroundImage: `linear-gradient(to bottom, transparent, color-mix(in srgb, ${vars.bg.base} 80%, transparent) 80%, ${vars.bg.base})`,
 });
 
 export const row = style({
@@ -27,7 +26,7 @@ export const inputBox = style({
 	flex: 1,
 	minHeight: MIN_HEIGHT,
 	borderRadius: borderRadius.xl,
-	background: colors.contrast_50,
+	background: vars.bg.muted,
 });
 
 export const inputInner = style({
@@ -51,8 +50,8 @@ export const submit = recipe(
 		},
 		variants: {
 			disabled: {
-				true: { background: colors.contrast_100, cursor: 'default' },
-				false: { background: colors.primary_500, cursor: 'pointer' },
+				true: { background: vars.bg.mutedHover, cursor: 'default' },
+				false: { background: vars.accent.solid, cursor: 'pointer' },
 			},
 		},
 	},
@@ -74,12 +73,12 @@ export const emojiButton = style({
 	padding: 0,
 	width: 20,
 	height: 20,
-	color: vars.palette.contrast_900,
+	color: vars.fg.primary,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { color: vars.palette.primary_500 },
-		'&:focus-visible': { color: vars.palette.primary_500 },
-		'&[data-popup-open]': { color: vars.palette.primary_500 },
+		[hover()]: { color: vars.accent.solid },
+		'&:focus-visible': { color: vars.accent.solid },
+		'&[data-popup-open]': { color: vars.accent.solid },
 	},
 });
 
@@ -90,7 +89,7 @@ export const editor = style({
 export const sendIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.white,
+	color: vars.accent.onSolid,
 	marginBottom: 2,
 });
 

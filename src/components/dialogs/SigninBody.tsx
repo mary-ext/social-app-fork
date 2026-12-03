@@ -100,7 +100,7 @@ function ChooseAccountScreen({
 				</Dialog.TitleRow>
 
 				{intent !== 'switch' && (
-					<Text color="textContrastMedium">{m['components.dialogs.account.chooseDescription']()}</Text>
+					<Text color="secondary">{m['components.dialogs.account.chooseDescription']()}</Text>
 				)}
 			</Stack>
 
@@ -153,7 +153,7 @@ function NewAccountScreen({ initialHandle, onBack }: { initialHandle: string; on
 					<Dialog.Close />
 				</Dialog.TitleRow>
 
-				<Text color="textContrastMedium">{m['components.dialogs.signin.description']()}</Text>
+				<Text color="secondary">{m['components.dialogs.signin.description']()}</Text>
 			</Stack>
 			<TextField.Root isInvalid={!!error}>
 				<TextField.LabelText>{m['components.dialogs.account.handle.label']()}</TextField.LabelText>
@@ -172,7 +172,7 @@ function NewAccountScreen({ initialHandle, onBack }: { initialHandle: string; on
 				</div>
 
 				{error && (
-					<Text className={css.error} color="textContrastMedium" size="sm">
+					<Text className={css.error} color="secondary" size="sm">
 						{error}
 					</Text>
 				)}
@@ -187,7 +187,7 @@ function NewAccountScreen({ initialHandle, onBack }: { initialHandle: string; on
 					size="large"
 				>
 					{isSubmitting ? (
-						<ButtonSpinner color="white" label={m['common.status.loading']()} />
+						<ButtonSpinner label={m['common.status.loading']()} />
 					) : (
 						<ButtonText>{m['common.session.action.signIn']()}</ButtonText>
 					)}

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const loadingFill = style({
@@ -68,12 +68,12 @@ export const footer = style({
 	marginTop: 'auto',
 	paddingBlock: space.lg,
 	paddingInline: space.xl,
-	borderTop: `1px solid ${colors.borderContrastLow}`,
-	background: colors.bg,
+	borderTop: `1px solid ${vars.border.subtle}`,
+	background: vars.bg.base,
 });
 
 export const errorIcon = style({
 	width: iconSize._4xl,
 	height: iconSize._4xl,
-	color: colors.textContrastHigh,
+	color: vars.fg.primary,
 });

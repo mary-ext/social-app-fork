@@ -241,11 +241,11 @@ function ExistingChatRow({
 						</Text>
 
 						{enabled ? (
-							<Text color="textContrastMedium" numberOfLines={2} size="md_sub">
+							<Text color="secondary" numberOfLines={2} size="md_sub">
 								{m['components.dialogs.list.memberCount']({ count: convo.details.memberCount })}
 							</Text>
 						) : (
-							<Text color="textContrastHigh" numberOfLines={2} size="md_sub">
+							<Text color="primary" numberOfLines={2} size="md_sub">
 								{m['components.dialogs.chat.groupLocked']()}
 							</Text>
 						)}

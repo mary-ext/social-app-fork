@@ -50,13 +50,13 @@ export function ScreenHider({
 				{isNoPwi ? m['common.session.signInRequiredTitle']() : m['common.moderation.contentWarning']()}
 			</Text>
 			{isNoPwi ? (
-				<Text className={css.body} color="textContrastMedium" size="lg">
+				<Text className={css.body} color="secondary" size="lg">
 					{m['components.moderation.signInRequired.message']()}
 				</Text>
 			) : (
-				<Text className={css.body} color="textContrastMedium" size="lg">
+				<Text className={css.body} color="secondary" size="lg">
 					{m['components.moderation.label.flaggedPrefix']({ type: screenDescription })}{' '}
-					<Text color="text" size="lg" weight="semiBold">
+					<Text color="primary" size="lg" weight="semiBold">
 						{desc.name}.{' '}
 					</Text>
 					<Dialog.Trigger
@@ -64,7 +64,7 @@ export function ScreenHider({
 						className={css.learnMore}
 						handle={handle}
 					>
-						<Text color="textLink" size="lg">
+						<Text color="link" size="lg">
 							{m['components.moderation.label.learnMore.label']()}
 						</Text>
 					</Dialog.Trigger>

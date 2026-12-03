@@ -1,8 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
-import { withAlpha } from '#/styles/functions';
 import { hover } from '#/styles/interaction';
 import { space } from '#/styles/tokens.css';
 
@@ -16,7 +14,7 @@ export const outer = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: withAlpha(colors.contrast_50, vars.opacity.hover),
+			backgroundColor: vars.bg.hover,
 		},
 	},
 });
@@ -24,7 +22,7 @@ export const outer = style({
 export const outerBorder = style({
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
+	borderTopColor: vars.border.subtle,
 });
 
 export const metaSpacing = style({

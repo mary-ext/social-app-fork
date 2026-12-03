@@ -14,10 +14,10 @@ export const tile = style({
 	position: 'relative',
 	borderRadius: borderRadius.sm,
 	overflow: 'hidden',
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	selectors: {
 		'&:focus-visible': {
-			outline: `${FOCUS_RING_EXTENT - FOCUS_RING_OFFSET}px solid ${vars.palette.primary_500}`,
+			outline: `${FOCUS_RING_EXTENT - FOCUS_RING_OFFSET}px solid ${vars.border.focus}`,
 			outlineOffset: FOCUS_RING_OFFSET,
 		},
 	},

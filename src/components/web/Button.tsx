@@ -142,16 +142,15 @@ export function ButtonIcon({ icon: Icon, size }: ButtonIconProps) {
 }
 
 export type ButtonSpinnerProps = {
-	color?: 'white' | 'default';
 	label: string;
 	size?: keyof typeof iconSize;
 };
 
-export function ButtonSpinner({ color, label, size }: ButtonSpinnerProps) {
+export function ButtonSpinner({ label, size }: ButtonSpinnerProps) {
 	const { className, iconToken } = useIconBox(size);
 	return (
 		<span className={className}>
-			<Spinner color={color} label={label} size={iconToken} />
+			<Spinner color="inherit" label={label} size={iconToken} />
 		</span>
 	);
 }

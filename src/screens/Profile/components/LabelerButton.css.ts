@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 export const pill = style({
@@ -10,15 +10,15 @@ export const pill = style({
 	alignSelf: 'flex-start',
 	gap: space.xs,
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.contrast_50,
+	backgroundColor: vars.bg.muted,
 	paddingBlock: 6,
 	paddingInline: space.sm,
 	textDecoration: 'none',
-	color: colors.text,
+	color: vars.fg.primary,
 });
 
 export const shieldIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.text,
+	color: vars.fg.primary,
 });

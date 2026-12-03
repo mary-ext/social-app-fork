@@ -131,7 +131,7 @@ function BlockDialogInner({
 
 			<Dialog.Body>
 				<div className={css.description}>
-					<Text color="textContrastMedium">
+					<Text color="secondary">
 						{isBlocking
 							? m['common.block.unblockHint']()
 							: profile.associated?.labeler
@@ -146,7 +146,7 @@ function BlockDialogInner({
 					</div>
 				) : previewItems.length > 0 ? (
 					<div className={css.groups}>
-						<Text color="textContrastHigh" size="sm" weight="semiBold">
+						<Text color="primary" size="sm" weight="semiBold">
 							{m['components.moderation.chat.mutualGroups']()}
 						</Text>
 						<div className={css.groupsBox}>
@@ -155,7 +155,7 @@ function BlockDialogInner({
 							))}
 							{hiddenCount > 0 || hasNextPage ? (
 								<button type="button" className={css.seeMore} onClick={() => allGroupsHandle.open()}>
-									<Text color="primary_500" weight="medium">
+									<Text color="accent" weight="medium">
 										{hasNextPage
 											? m['components.moderation.chat.seeMore']()
 											: m['components.moderation.chat.seeMoreCount']({ count: hiddenCount })}
@@ -316,11 +316,11 @@ function MutualGroupChat({
 						{convo.details.name}
 					</Text>
 					{isViewerOwner ? (
-						<Text color="textContrastMedium" size="xs">
+						<Text color="secondary" size="xs">
 							{m['components.moderation.chat.youOwn']()}
 						</Text>
 					) : isProfileOwner ? (
-						<Text color="textContrastMedium" size="xs">
+						<Text color="secondary" size="xs">
 							{m['components.moderation.chat.theyOwn']()}
 						</Text>
 					) : null}
@@ -338,10 +338,10 @@ function MutualGroupChat({
 					size="small"
 				>
 					<ButtonText>{m['components.moderation.chat.removeMember']()}</ButtonText>
-					{isRemovePending && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+					{isRemovePending && <ButtonSpinner label={m['common.status.saving']()} />}
 				</Button>
 			) : isCurrentConvo ? (
-				<Text color="textContrastMedium" size="sm" weight="medium">
+				<Text color="secondary" size="sm" weight="medium">
 					{m['components.moderation.chat.current']()}
 				</Text>
 			) : (
@@ -356,7 +356,7 @@ function MutualGroupChat({
 					size="small"
 				>
 					<ButtonText>{m['common.chat.action.leave']()}</ButtonText>
-					{isLeavePending && <ButtonSpinner color="default" label={m['common.status.saving']()} />}
+					{isLeavePending && <ButtonSpinner label={m['common.status.saving']()} />}
 				</Button>
 			)}
 		</div>

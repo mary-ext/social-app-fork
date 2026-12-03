@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 export const errorText = style({ marginTop: space.xs });
@@ -17,7 +17,7 @@ export const pronounsPill = style({
 	paddingBlock: 6,
 	paddingRight: 8,
 	paddingLeft: 12,
-	color: colors.text,
+	color: vars.fg.primary,
 });
 
 export const suggestions = style({

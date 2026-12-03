@@ -161,7 +161,7 @@ function FeedgenErrorMessage({
 				<Text>{msg}</Text>
 
 				{rawError?.message && (
-					<Text color="textContrastMedium">
+					<Text color="secondary">
 						{m['view.posts.feed.error.serverMessage']({ message: rawError.message })}
 					</Text>
 				)}

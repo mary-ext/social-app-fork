@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 export const button = style({
@@ -18,7 +18,7 @@ export const button = style({
 
 	selectors: {
 		'&:focus-visible': {
-			outline: `2px solid ${colors.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: -2,
 		},
 	},
@@ -30,7 +30,7 @@ export const iconBox = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: 36,
 	height: 36,
 });
@@ -66,5 +66,5 @@ export const notice = style({
 export const warningIcon = style({
 	width: iconSize.xl,
 	height: iconSize.xl,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });

@@ -70,12 +70,12 @@ export function Section({
 			{(titleText != null || bodyText != null) && (
 				<div className={styles.sectionHeading}>
 					{titleText != null && (
-						<Text weight="semiBold" color="textContrastHigh">
+						<Text weight="semiBold" color="primary">
 							{titleText}
 						</Text>
 					)}
 					{bodyText != null && (
-						<Text size="md_sub" color="textContrastMedium">
+						<Text size="md_sub" color="secondary">
 							{bodyText}
 						</Text>
 					)}
@@ -83,7 +83,7 @@ export function Section({
 			)}
 			<div className={styles.card}>{children}</div>
 			{footnoteText != null && (
-				<Text className={styles.sectionFootnote} size="sm" color="textContrastMedium">
+				<Text className={styles.sectionFootnote} size="sm" color="secondary">
 					{footnoteText}
 				</Text>
 			)}
@@ -134,14 +134,14 @@ export function Label({
 }) {
 	return (
 		<span className={styles.label}>
-			<Text className={styles.title} size="md" weight="medium" color="text">
+			<Text className={styles.title} size="md" weight="medium" color="primary">
 				{titleText}
 			</Text>
 			{loading ? (
-				<Skele.Text color="contrast_100" size="md_sub" width={140} />
+				<Skele.Text color="strong" size="md_sub" width={140} />
 			) : (
 				subtitleText != null && (
-					<Text size="md_sub" color="textContrastMedium">
+					<Text size="md_sub" color="secondary">
 						{subtitleText}
 					</Text>
 				)
@@ -162,7 +162,7 @@ export function Trailing({ children }: { children: ReactNode }) {
  */
 export function Value({ text }: { text: string }) {
 	return (
-		<Text align="right" className={styles.value} color="textContrastMedium" numberOfLines={1} size="md_sub">
+		<Text align="right" className={styles.value} color="secondary" numberOfLines={1} size="md_sub">
 			{text}
 		</Text>
 	);

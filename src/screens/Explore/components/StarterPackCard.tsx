@@ -46,7 +46,7 @@ export function StarterPackCard({ view }: { view: AppBskyGraphDefs.StarterPackVi
 						<Text numberOfLines={1} size="md" weight="semiBold">
 							{record.name}
 						</Text>
-						<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+						<Text color="secondary" numberOfLines={1} size="md_sub">
 							{m['screens.search.byCreator']({ handle: view.creator.handle })}
 						</Text>
 					</div>

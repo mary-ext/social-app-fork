@@ -3,7 +3,7 @@ import { globalStyle, style } from '@vanilla-extract/css';
 import { body } from '#/components/Dialog/Popup.css';
 import { getScrollDivider } from '#/components/Dialog/scroll-divider';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 export const root = style({
@@ -12,7 +12,7 @@ export const root = style({
 	gap: space.md,
 	justifyContent: 'space-between',
 	alignItems: 'center',
-	backgroundColor: colors.bg,
+	backgroundColor: vars.bg.base,
 	padding: space.lg,
 });
 

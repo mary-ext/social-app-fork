@@ -1,6 +1,7 @@
 import { style } from '@vanilla-extract/css';
 
 import { vars } from '#/styles/contract.css';
+import { staticColors } from '#/styles/static';
 
 export const playButton = style({
 	appearance: 'none',
@@ -29,11 +30,8 @@ export const dim = style({
 	left: 0,
 	opacity: 0.2,
 	zIndex: 1,
+	backgroundColor: staticColors.black,
 	pointerEvents: 'none',
-	selectors: {
-		'.theme--light &': { backgroundColor: vars.palette.contrast_975 },
-		'.theme--dark &, .theme--dim &': { backgroundColor: vars.palette.contrast_0 },
-	},
 });
 
 const badge = style({
@@ -60,7 +58,7 @@ export const altBadge = style([
 		border: 0,
 		cursor: 'pointer',
 		selectors: {
-			'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: -2 },
+			'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -2 },
 		},
 	},
 ]);

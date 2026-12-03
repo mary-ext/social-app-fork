@@ -1,13 +1,13 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { zIndex } from '#/styles/tokens.css';
 
 export const footer = style({
 	boxSizing: 'border-box',
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
+	borderTopColor: vars.border.subtle,
 	height: 180,
 });
 

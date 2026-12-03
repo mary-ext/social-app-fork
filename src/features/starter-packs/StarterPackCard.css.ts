@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
 import { borderRadius, space } from '#/styles/tokens.css';
@@ -53,13 +53,13 @@ export const embedCard = recipe(
 			borderWidth: 1,
 			borderStyle: 'solid',
 			borderRadius: borderRadius.sm,
-			borderColor: colors.borderContrastLow,
-			backgroundColor: colors.bg,
+			borderColor: vars.border.subtle,
+			backgroundColor: vars.bg.base,
 			width: '100%',
 			overflow: 'hidden',
 			selectors: {
 				'&:focus-visible': {
-					outline: `2px solid ${colors.primary_500}`,
+					outline: `2px solid ${vars.border.focus}`,
 					outlineOffset: -2,
 				},
 			},
@@ -68,7 +68,7 @@ export const embedCard = recipe(
 			interactive: {
 				true: {
 					selectors: {
-						[hover()]: { borderColor: colors.borderContrastHigh },
+						[hover()]: { borderColor: vars.border.strong },
 					},
 				},
 			},
@@ -89,7 +89,7 @@ export const defaultRow = recipe(
 			paddingBlock: space.md,
 			paddingInline: space.lg,
 			selectors: {
-				[hover()]: { backgroundColor: colors.contrast_25 },
+				[hover()]: { backgroundColor: vars.bg.subtle },
 			},
 		},
 		defaultVariants: { topBorder: true },
@@ -98,7 +98,7 @@ export const defaultRow = recipe(
 				true: {
 					borderTopWidth: 1,
 					borderTopStyle: 'solid',
-					borderTopColor: colors.borderContrastLow,
+					borderTopColor: vars.border.subtle,
 				},
 			},
 		},
@@ -117,7 +117,7 @@ export const loadingRow = recipe(
 				true: {
 					borderTopWidth: 1,
 					borderTopStyle: 'solid',
-					borderTopColor: colors.borderContrastLow,
+					borderTopColor: vars.border.subtle,
 				},
 			},
 		},

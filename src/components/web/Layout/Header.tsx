@@ -71,7 +71,7 @@ export function SubtitleText({
 	numberOfLines?: number;
 }) {
 	return (
-		<Text size="sm" color="textContrastMedium" numberOfLines={numberOfLines}>
+		<Text size="sm" color="secondary" numberOfLines={numberOfLines}>
 			{children}
 		</Text>
 	);

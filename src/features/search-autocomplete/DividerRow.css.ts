@@ -8,5 +8,5 @@ import { dividerInsetMargin } from './shared.css';
 export const divider = style({
 	marginBlock: space.xs,
 	marginInline: dividerInsetMargin,
-	borderTop: `1px solid ${vars.palette.contrast_100}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 });

@@ -4,7 +4,7 @@ import { HEADER_HEIGHT } from '#/components/web/Layout/const';
 import { outer } from '#/components/web/Layout/Header.css';
 import { driven, TIMELINE } from '#/components/web/Layout/scroll-away';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 export const scope = style({
 	timelineScope: TIMELINE,
@@ -17,8 +17,8 @@ export const region = style({
 });
 
 const solid = {
-	borderBottomColor: colors.borderContrastLow,
-	backgroundColor: colors.bg,
+	borderBottomColor: vars.border.subtle,
+	backgroundColor: vars.bg.base,
 } as const;
 
 const revealed = {

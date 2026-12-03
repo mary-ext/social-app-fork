@@ -82,7 +82,7 @@ function ThreadItemTreePostDeleted({ item }: { item: Extract<ThreadItem, { type:
 			<ThreadItemTreePostInnerWrapper item={item}>
 				<div className={css.deletedRow}>
 					<TrashIcon className={css.trashIcon} />
-					<Text color="textContrastMedium" className={css.deletedText}>
+					<Text color="secondary" className={css.deletedText}>
 						{m['screens.postThread.post.error.deleted']()}
 					</Text>
 				</div>

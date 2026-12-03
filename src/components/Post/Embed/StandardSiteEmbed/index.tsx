@@ -25,13 +25,13 @@ import { useNavigationDisabled } from '#/components/NavigationDisabled';
 import { Text } from '#/components/Text';
 import { UserAvatar } from '#/components/UserAvatar';
 import { ButtonIcon, ButtonText } from '#/components/web/Button';
+import { invertedBgVar, invertedFgVar, invertedHoverBgVar } from '#/components/web/Button.css';
 import { ExternalLink, ExternalLinkButton } from '#/components/web/Link';
 
 import StandardSite from '#/icons/brands/StandardSite.svg';
 import ArrowTopRightIcon from '#/icons/central/ArrowUpRight_round_outlined_radius1_stroke2.svg';
 import Clock from '#/icons/central/Clock_round_outlined_radius1_stroke2.svg';
 import { m } from '#/paraglide/messages';
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 
 import * as styles from './index.css';
@@ -90,9 +90,9 @@ const themed = (background: ColorValue, foreground: ColorValue): ThemeColors => 
  */
 function themeColorsFor(view: AppBskyEmbedExternal.ViewExternal): ThemeColors {
 	const fallback: ThemeColors = {
-		accent: colors.text,
-		accentForeground: colors.textInverted,
-		accentHover: colors.text,
+		accent: vars.inverted.solid,
+		accentForeground: vars.inverted.onSolid,
+		accentHover: vars.inverted.solidHover,
 		legible: false,
 	};
 
@@ -169,14 +169,14 @@ function ArticleCard({ className, onOpen, view }: StandardSiteEmbedProps) {
 						{view.createdAt || view.readingTime ? (
 							<div className={styles.metaInline}>
 								{view.createdAt ? (
-									<Text color="textContrastMedium" size="xs">
+									<Text color="secondary" size="xs">
 										{niceDate(view.createdAt, 'long', 'none')}
 									</Text>
 								) : null}
 								{view.readingTime ? (
 									<span className={styles.readingTime}>
 										<Clock className={styles.metaIcon} />
-										<Text color="textContrastMedium" size="xs">
+										<Text color="secondary" size="xs">
 											{m['components.post.publication.readingTime']({ readingTime: view.readingTime })}
 										</Text>
 									</span>
@@ -233,7 +233,7 @@ function PublicationCard({ className, onOpen, preview, view }: StandardSiteEmbed
 				<div className={styles.pubIdentity}>
 					<PublicationIcon size="lg" view={view} />
 					<div className={styles.identityText}>
-						<Text color="text" numberOfLines={1} size="md" weight="semiBold">
+						<Text color="primary" numberOfLines={1} size="md" weight="semiBold">
 							{view.source.title}
 						</Text>
 						<MetaRow hideDomain={!preview && !!highlightedPublisher} type="publication" view={view} />
@@ -301,7 +301,7 @@ function PublicationFooter({
 			<div className={styles.footerIdentity}>
 				<PublicationIcon size="sm" view={view} />
 				<div className={styles.identityText}>
-					<Text className={styles.footerTitle} color="text" numberOfLines={1} size="sm" weight="medium">
+					<Text className={styles.footerTitle} color="primary" numberOfLines={1} size="sm" weight="medium">
 						{view.source.title}
 					</Text>
 					<MetaRow type="publication" view={view} />
@@ -396,10 +396,9 @@ function SubscribeButton({
 	let themeStyle: ReturnType<typeof assignInlineVars> | undefined;
 	if (themeColors.legible) {
 		themeStyle = assignInlineVars({
-			// override the three palette vars the `secondary_inverted` button reads: idle bg, hover bg, text.
-			[vars.palette.contrast_0]: themeColors.accentForeground,
-			[vars.palette.contrast_900]: themeColors.accent,
-			[vars.palette.contrast_975]: themeColors.accentHover,
+			[invertedFgVar]: themeColors.accentForeground,
+			[invertedBgVar]: themeColors.accent,
+			[invertedHoverBgVar]: themeColors.accentHover,
 		});
 	}
 

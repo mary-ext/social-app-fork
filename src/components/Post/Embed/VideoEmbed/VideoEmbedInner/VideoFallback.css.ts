@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { mediaBorder } from '#/styles/media-border.css';
 import { borderRadius, space } from '#/styles/tokens.css';
 
@@ -15,7 +15,7 @@ export const container = style([
 		alignItems: 'center',
 		justifyContent: 'center',
 		borderRadius: borderRadius.md,
-		backgroundColor: colors.contrast_25,
+		backgroundColor: vars.bg.subtle,
 		paddingInline: space.lg,
 		overflow: 'hidden',
 	},
@@ -23,5 +23,5 @@ export const container = style([
 
 export const text = style({
 	maxWidth: 300,
-	color: colors.textContrastHigh,
+	color: vars.fg.primary,
 });

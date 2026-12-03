@@ -2,10 +2,14 @@ import { style } from '@vanilla-extract/css';
 
 import * as tooltipStyles from '#/components/Tooltip.css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
+import { staticColors } from '#/styles/static';
+
+// support-button green kept dark across themes for white text
+const SUPPORT_BG = 'light-dark(#04904A, #049F52)';
+const SUPPORT_BG_HOVER = 'light-dark(#036D38, #038142)';
 
 /** compact sizing overrides for a small Button. */
 export const pill = recipe(
@@ -14,7 +18,7 @@ export const pill = recipe(
 			maxWidth: '100%',
 			paddingBlock: 6,
 			paddingLeft: 10,
-			color: colors.text,
+			color: vars.fg.primary,
 		},
 		variants: {
 			end: {
@@ -24,10 +28,10 @@ export const pill = recipe(
 			support: {
 				false: {},
 				true: {
-					backgroundColor: vars.surface.support,
-					color: vars.palette.white,
+					backgroundColor: SUPPORT_BG,
+					color: staticColors.white,
 					selectors: {
-						[hover()]: { backgroundColor: vars.surface.supportHover },
+						[hover()]: { backgroundColor: SUPPORT_BG_HOVER },
 					},
 				},
 			},
@@ -43,7 +47,7 @@ const DASHED_BORDER = 1;
 export const dashedPill = style({
 	borderStyle: 'dashed',
 	borderWidth: DASHED_BORDER,
-	borderColor: vars.palette.contrast_600,
+	borderColor: vars.fg.secondary,
 	paddingBlock: 6 - DASHED_BORDER,
 	paddingRight: 12 - DASHED_BORDER,
 	paddingLeft: 10 - DASHED_BORDER,
@@ -84,8 +88,8 @@ export const grip = recipe(
 		},
 		variants: {
 			support: {
-				false: { color: colors.textContrastLow },
-				true: { opacity: 0.7, color: vars.palette.white },
+				false: { color: vars.fg.subtle },
+				true: { opacity: 0.7, color: staticColors.white },
 			},
 		},
 	},

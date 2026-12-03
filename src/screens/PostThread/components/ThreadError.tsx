@@ -25,7 +25,7 @@ export function ThreadError({ error, onRetry }: { error: Error; onRetry: () => v
 					<Text align="center" size="lg" weight="semiBold">
 						{title}
 					</Text>
-					<Text align="center" size="md_sub" color="textContrastMedium">
+					<Text align="center" size="md_sub" color="secondary">
 						{message}
 					</Text>
 				</div>

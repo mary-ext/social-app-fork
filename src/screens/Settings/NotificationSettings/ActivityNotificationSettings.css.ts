@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const error = style({
@@ -14,7 +14,7 @@ export const empty = style({
 });
 
 export const row = style({
-	borderTop: `1px solid ${colors.borderContrastLow}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 	paddingBlock: space.md,
 	paddingInline: space.lg,
 });

@@ -56,7 +56,7 @@ export function EditImageDialogInner({
 						size="small"
 					>
 						<ButtonText>{m['common.action.save']()}</ButtonText>
-						{pending && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+						{pending && <ButtonSpinner label={m['common.status.saving']()} />}
 					</Button>
 				</Dialog.Header.Actions>
 			</Dialog.Header.Root>

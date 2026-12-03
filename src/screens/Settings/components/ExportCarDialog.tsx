@@ -74,7 +74,7 @@ function DialogInner() {
 			<Text className={styles.title} size="_2xl" weight="bold">
 				{m['screens.settings.export.action.exportProfile']()}
 			</Text>
-			<Text className={styles.body} color="textContrastHigh" size="sm">
+			<Text className={styles.body} color="primary" size="sm">
 				{m['screens.settings.export.repositoryHint']()}
 			</Text>
 
@@ -96,7 +96,7 @@ function DialogInner() {
 			<Text className={styles.heading} size="_2xl" weight="bold">
 				{m['common.chat.action.export']()}
 			</Text>
-			<Text className={styles.body} color="textContrastHigh" size="sm">
+			<Text className={styles.body} color="primary" size="sm">
 				{m['screens.settings.export.chatHint']()}
 			</Text>
 

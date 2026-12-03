@@ -6,7 +6,7 @@ import { components } from '#/styles/layers.css';
 import { iconSize } from '#/styles/tokens.css';
 
 const focusRing = {
-	outline: `2px solid ${vars.palette.primary_500}`,
+	outline: `2px solid ${vars.border.focus}`,
 	outlineOffset: 2,
 } as const;
 
@@ -17,7 +17,7 @@ export const row = style(
 		flexDirection: 'row',
 		gap: 8,
 		alignItems: 'center',
-		backgroundColor: vars.palette.contrast_0,
+		backgroundColor: vars.bg.base,
 		paddingTop: 12,
 		paddingRight: 18,
 		paddingBottom: 12,
@@ -50,8 +50,8 @@ export const iconCircle = style({
 	display: 'inline-flex',
 	alignItems: 'center',
 	justifyContent: 'center',
-	backgroundColor: vars.palette.contrast_25,
-	color: vars.palette.contrast_700,
+	backgroundColor: vars.bg.subtle,
+	color: vars.fg.secondary,
 });
 
 export const name = style({

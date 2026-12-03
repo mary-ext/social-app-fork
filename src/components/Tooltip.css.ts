@@ -15,10 +15,11 @@ export const popup = style({
 	transitionProperty: 'opacity, transform',
 	transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
 	borderRadius: 6,
-	backgroundColor: vars.palette.contrast_100,
+	backgroundColor: vars.tooltip.bg,
 	paddingBlock: 6,
 	paddingInline: 10,
 	whiteSpace: 'nowrap',
+	color: vars.tooltip.fg,
 	selectors: {
 		'&[data-closed]': hidden,
 	},

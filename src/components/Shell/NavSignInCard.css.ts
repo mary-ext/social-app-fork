@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 export const buttonRow = style({
@@ -28,5 +28,5 @@ export const titleWrap = style({
 export const logo = style({
 	width: 32,
 	height: 'auto',
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });

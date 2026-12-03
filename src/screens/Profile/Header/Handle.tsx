@@ -35,25 +35,19 @@ export function ProfileHeaderHandle({
 
 			{profile.viewer?.followedBy && !blockHide ? (
 				<div className={styles.followsYou}>
-					<Text size="sm" color="text">
+					<Text size="sm" color="primary">
 						{m['common.follow.followsYou']()}
 					</Text>
 				</div>
 			) : undefined}
 
 			<div className={styles.handleRow}>
-				<Text numberOfLines={1} size="md" leading="snug" color="textContrastMedium" className={styles.handle}>
+				<Text numberOfLines={1} size="md" leading="snug" color="secondary" className={styles.handle}>
 					{profile.handle}
 				</Text>
 				{showPronouns && (
 					// the handle truncates first so the pronouns stay whole
-					<Text
-						numberOfLines={1}
-						size="md"
-						leading="snug"
-						color="textContrastMedium"
-						className={styles.pronouns}
-					>
+					<Text numberOfLines={1} size="md" leading="snug" color="secondary" className={styles.pronouns}>
 						{pronouns}
 					</Text>
 				)}

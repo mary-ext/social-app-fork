@@ -1,10 +1,10 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, monoFontFamily, space } from '#/styles/tokens.css';
 
 export const row = style({
-	borderTop: `1px solid ${colors.borderContrastLow}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 });
 
 export const rowBody = style({
@@ -39,9 +39,9 @@ export const issues = style({
 });
 
 export const issuePill = style({
-	border: `1px solid ${colors.borderContrastLow}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingBlock: space._2xs,
 	paddingInline: space.sm,
 });

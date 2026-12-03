@@ -117,14 +117,14 @@ function InviterHeader({
 						inputs={{ name: profile.handle }}
 						markup={{
 							t0: ({ children }) => (
-								<Text color="text" numberOfLines={1} size="md" weight="semiBold">
+								<Text color="primary" numberOfLines={1} size="md" weight="semiBold">
 									{children}
 								</Text>
 							),
 							t1: ({ children }) => <span className={styles.badgePad}>{children}</span>,
 							t2: () => <ProfileBadges profile={profile} size="sm" />,
 							t3: ({ children }) => (
-								<Text color="text" numberOfLines={1} size="md" weight="semiBold">
+								<Text color="primary" numberOfLines={1} size="md" weight="semiBold">
 									{children}
 								</Text>
 							),
@@ -133,7 +133,7 @@ function InviterHeader({
 					/>
 				</Text>
 				{displayName ? (
-					<Text className={styles.handle} color="textContrastHigh" size="sm">
+					<Text className={styles.handle} color="primary" size="sm">
 						{displayName}
 					</Text>
 				) : null}

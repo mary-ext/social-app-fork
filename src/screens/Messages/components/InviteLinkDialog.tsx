@@ -268,7 +268,7 @@ function DialogInner({ convo, handle, isOwner, owner }: DialogInnerProps) {
 						</ButtonText>
 						{linkHasChanged ? (
 							isSaving ? (
-								<ButtonSpinner color="white" label={m['common.status.saving']()} />
+								<ButtonSpinner label={m['common.status.saving']()} />
 							) : (
 								<ButtonIcon icon={ArrowRightIcon} />
 							)
@@ -305,7 +305,7 @@ function DialogInner({ convo, handle, isOwner, owner }: DialogInnerProps) {
 						/>
 
 						{createdAt ? (
-							<Text color="textContrastMedium" size="sm">
+							<Text color="secondary" size="sm">
 								{m['screens.messages.inviteLink.created']({
 									date: createdAt,
 								})}
@@ -376,7 +376,7 @@ function DialogInner({ convo, handle, isOwner, owner }: DialogInnerProps) {
 								variant="solid"
 							>
 								<ButtonText>{m['screens.messages.inviteLink.enable.short']()}</ButtonText>
-								{isEnabling ? <ButtonSpinner color="white" label={m['common.status.saving']()} /> : null}
+								{isEnabling ? <ButtonSpinner label={m['common.status.saving']()} /> : null}
 							</Button>
 							<Button
 								disabled={isEnabling || isDisabling}
@@ -404,7 +404,7 @@ function DialogInner({ convo, handle, isOwner, owner }: DialogInnerProps) {
 							{m['screens.messages.inviteLink.disable.title']()}
 						</Dialog.Title>
 
-						<Text align="center" className={css.confirmMessage} color="textContrastMedium">
+						<Text align="center" className={css.confirmMessage} color="secondary">
 							{m['screens.messages.inviteLink.disable.message']()}
 						</Text>
 					</div>
@@ -457,7 +457,7 @@ function StepLayout({
 					<Dialog.Close />
 				</Dialog.TitleRow>
 
-				{subtitle ? <Text color="textContrastMedium">{subtitle}</Text> : null}
+				{subtitle ? <Text color="secondary">{subtitle}</Text> : null}
 			</Stack>
 
 			{children}

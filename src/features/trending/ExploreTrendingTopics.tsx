@@ -66,7 +66,7 @@ function TrendRow({ rank, trend }: { rank: number; trend: TrendingTopic }) {
 
 	return (
 		<Link className={css.row} label={trend.label} to={trend.target}>
-			<Text className={css.rank} color="textContrastLow" size="md" weight="medium">
+			<Text className={css.rank} color="subtle" size="md" weight="medium">
 				{m['screens.search.trending.rank']({ rank })}
 			</Text>
 			<div className={css.main}>
@@ -76,7 +76,7 @@ function TrendRow({ rank, trend }: { rank: number; trend: TrendingTopic }) {
 
 				{trend.description && (
 					<RichText
-						color="textContrastMedium"
+						color="secondary"
 						disableLinks
 						numberOfLines={2}
 						size="md_sub"
@@ -86,7 +86,7 @@ function TrendRow({ rank, trend }: { rank: number; trend: TrendingTopic }) {
 
 				<div className={css.metaRow}>
 					{actors.length > 0 && <AvatarStack moderationOpts={moderationOpts} profiles={actors} size={20} />}
-					<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+					<Text color="secondary" numberOfLines={1} size="md_sub">
 						{m['screens.search.trending.postCount']({
 							count: trend.postCount,
 							formatted: formatCount(trend.postCount),

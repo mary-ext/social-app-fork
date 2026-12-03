@@ -24,7 +24,7 @@ export function ThreadItemShowOtherReplies({ onPress }: { onPress: () => void })
 					</div>
 				</PostLayout.AvatarColumn>
 				<PostLayout.ContentColumn className={css.contentColumn}>
-					<Text className={css.label} color="textContrastMedium" numberOfLines={1}>
+					<Text className={css.label} color="secondary" numberOfLines={1}>
 						{label}
 					</Text>
 				</PostLayout.ContentColumn>

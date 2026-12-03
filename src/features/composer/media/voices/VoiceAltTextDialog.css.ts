@@ -6,5 +6,5 @@ import { borderRadius, space } from '#/styles/tokens.css';
 export const player = style({
 	borderRadius: borderRadius.sm,
 	padding: space.sm,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 });

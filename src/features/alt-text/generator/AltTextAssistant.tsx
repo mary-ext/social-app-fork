@@ -112,14 +112,14 @@ export const AltTextAssistant = ({ generator }: Props): ReactNode => {
 				)}
 			</div>
 			{phase === 'idle' && (
-				<Text color="textContrastMedium" size="md_sub">
+				<Text color="secondary" size="md_sub">
 					{m['features.composer.altText.generate.intro']()}
 				</Text>
 			)}
 			{isThinking && (
 				<div className={styles.row} role="status">
 					<Spinner color="default" label={null} size="md" />
-					<Text className={styles.rowText} color="textContrastMedium" size="md_sub">
+					<Text className={styles.rowText} color="secondary" size="md_sub">
 						{draft === null
 							? m['features.composer.altText.generate.status.starting']()
 							: m['features.composer.altText.generate.status.refining']()}
@@ -128,11 +128,11 @@ export const AltTextAssistant = ({ generator }: Props): ReactNode => {
 			)}
 			{phase === 'error' && (
 				<div className={styles.errorBox}>
-					<Text color="negative_600" size="md_sub" weight="semiBold">
+					<Text color="negative" size="md_sub" weight="semiBold">
 						{m['features.composer.altText.generate.error.title']()}
 					</Text>
 					{error !== null && (
-						<Text color="negative_600" size="md_sub">
+						<Text color="negative" size="md_sub">
 							{error}
 						</Text>
 					)}
@@ -159,12 +159,12 @@ export const AltTextAssistant = ({ generator }: Props): ReactNode => {
 				</div>
 			)}
 			{hasEdits && !isThinking && (
-				<Text color="textContrastMedium" size="md_sub">
+				<Text color="secondary" size="md_sub">
 					{m['features.composer.altText.generate.editsKept']()}
 				</Text>
 			)}
 			{draft !== null && (
-				<Text color="textContrastLow" size="sm">
+				<Text color="subtle" size="sm">
 					{m['features.composer.altText.generate.caution']()}
 				</Text>
 			)}

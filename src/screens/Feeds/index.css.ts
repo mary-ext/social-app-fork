@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
 import { iconSize, space } from '#/styles/tokens.css';
@@ -9,18 +9,18 @@ export const savedFeedRow = style({
 	flex: 1,
 	borderBottomWidth: 1,
 	borderBottomStyle: 'solid',
-	borderBottomColor: colors.borderContrastLow,
+	borderBottomColor: vars.border.subtle,
 	paddingBlock: space.md,
 	paddingInline: space.lg,
 	selectors: {
-		[hover()]: { backgroundColor: colors.contrast_25 },
+		[hover()]: { backgroundColor: vars.bg.subtle },
 	},
 });
 
 export const plainRow = style({
 	borderBottomWidth: 1,
 	borderBottomStyle: 'solid',
-	borderBottomColor: colors.borderContrastLow,
+	borderBottomColor: vars.border.subtle,
 	paddingBlock: space.md,
 	paddingInline: space.lg,
 });
@@ -28,7 +28,7 @@ export const plainRow = style({
 export const borderedSection = style({
 	borderBottomWidth: 1,
 	borderBottomStyle: 'solid',
-	borderBottomColor: colors.borderContrastLow,
+	borderBottomColor: vars.border.subtle,
 });
 
 export const sectionHeader = recipe(
@@ -45,7 +45,7 @@ export const sectionHeader = recipe(
 		defaultVariants: { bottomBorder: false, first: false },
 		variants: {
 			bottomBorder: {
-				true: { borderBottom: `1px solid ${colors.borderContrastLow}` },
+				true: { borderBottom: `1px solid ${vars.border.subtle}` },
 			},
 			first: {
 				true: { paddingTop: space.lg },
@@ -58,7 +58,7 @@ export const sectionHeader = recipe(
 export const sectionHeaderIcon = style({
 	flexShrink: 0,
 	marginLeft: -2,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 	width: iconSize.lg,
 	height: iconSize.lg,
 });
@@ -74,7 +74,7 @@ export const followingIcon = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: 3,
-	backgroundColor: colors.primary_500,
+	backgroundColor: vars.accent.solid,
 	width: 28,
 	height: 28,
 });
@@ -94,13 +94,13 @@ export const noResults = style({
 export const filterTimelineIcon = style({
 	width: iconSize.md,
 	height: iconSize.md,
-	color: colors.white,
+	color: vars.accent.onSolid,
 });
 
 export const chevronRightIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 });
 
 export const error = style({ margin: space.lg });

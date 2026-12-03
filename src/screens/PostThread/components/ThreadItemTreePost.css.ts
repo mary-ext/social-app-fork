@@ -4,9 +4,7 @@ import { TREE_AVI_WIDTH } from '#/screens/PostThread/const';
 
 import { OUTER_SPACE } from '#/components/PostLayout.const';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
-import { withAlpha } from '#/styles/functions';
 import { hover } from '#/styles/interaction';
 import { borderRadius, space } from '#/styles/tokens.css';
 
@@ -22,7 +20,7 @@ export const outerRow = style({
 export const outerRowBorder = style({
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
+	borderTopColor: vars.border.subtle,
 });
 
 export const hiderIcon = style({
@@ -62,7 +60,7 @@ export const hoverable = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: withAlpha(colors.contrast_50, vars.opacity.hover),
+			backgroundColor: vars.bg.hover,
 		},
 	},
 });
@@ -112,11 +110,11 @@ export const deletedRow = style({
 	gap: 6,
 	alignItems: 'center',
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingRight: OUTER_SPACE / 2,
 	paddingLeft: OUTER_SPACE / 2,
 	height: TREE_AVI_WIDTH,
-	color: colors.text,
+	color: vars.fg.primary,
 });
 
 export const deletedText = style({
@@ -133,7 +131,7 @@ export const skeleton = style({
 	flexDirection: 'column',
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
+	borderTopColor: vars.border.subtle,
 	paddingTop: PADDING_LOOSE,
 	paddingInline: OUTER_SPACE,
 });

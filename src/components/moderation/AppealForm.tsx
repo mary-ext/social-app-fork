@@ -108,7 +108,7 @@ export function AppealForm({ handle, label, onPressBack }: AppealFormProps) {
 
 				<Button color="primary" label={m['common.action.submit']()} onClick={onSubmit} variant="solid">
 					<ButtonText>{m['common.action.submit']()}</ButtonText>
-					{isPending && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+					{isPending && <ButtonSpinner label={m['common.status.saving']()} />}
 				</Button>
 			</Dialog.Actions>
 		</Stack>

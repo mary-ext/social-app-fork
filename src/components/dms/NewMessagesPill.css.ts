@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space, zIndex } from '#/styles/tokens.css';
 
@@ -20,9 +19,9 @@ export const button = style({
 	justifyContent: 'center',
 	width: 40,
 	height: 40,
-	border: `1px solid ${colors.borderContrastLow}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.full,
-	background: colors.bg,
+	background: vars.bg.base,
 	boxShadow: vars.shadow.sm,
 	cursor: 'pointer',
 	pointerEvents: 'auto',
@@ -31,5 +30,5 @@ export const button = style({
 export const arrowDownIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.text,
+	color: vars.fg.primary,
 });

@@ -90,7 +90,7 @@ export function EditLiveDialogBody({
 				</Dialog.TitleRow>
 				<div className={styles.expiryRow}>
 					<ClockIcon className={styles.clockIcon} />
-					<Text color="textContrastHigh" size="md">
+					<Text color="primary" size="md">
 						{typeof record?.durationMinutes === 'number'
 							? m['features.liveNow.expiry.value']({
 									duration: displayDuration(minutesUntilExpiry),
@@ -144,7 +144,7 @@ export function EditLiveDialogBody({
 					variant="solid"
 				>
 					<ButtonText>{m['features.liveNow.goLive.remove']()}</ButtonText>
-					{isRemovingLiveStatus && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+					{isRemovingLiveStatus && <ButtonSpinner label={m['common.status.saving']()} />}
 				</Button>
 				{isDirty ? (
 					<Button
@@ -156,7 +156,7 @@ export function EditLiveDialogBody({
 						variant="solid"
 					>
 						<ButtonText>{m['common.action.save']()}</ButtonText>
-						{isGoingLive && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+						{isGoingLive && <ButtonSpinner label={m['common.status.saving']()} />}
 					</Button>
 				) : (
 					<Button

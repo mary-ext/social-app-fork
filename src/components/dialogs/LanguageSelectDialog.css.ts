@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { ROW_LABEL_INSET, ROW_PADDING_BLOCK } from '#/components/Settings.css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { space } from '#/styles/tokens.css';
 
@@ -45,7 +45,7 @@ export const itemBorder = style({
 		right: DIALOG_PADDING,
 		bottom: 0,
 		left: ROW_LABEL_INSET,
-		borderBottom: `1px solid ${colors.borderContrastLow}`,
+		borderBottom: `1px solid ${vars.border.subtle}`,
 		content: '""',
 	},
 });

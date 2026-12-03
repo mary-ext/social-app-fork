@@ -20,7 +20,7 @@ export const outer = recipe(
 				},
 				true: {
 					paddingBottom: space.lg,
-					borderBottom: `1px solid ${vars.palette.contrast_100}`,
+					borderBottom: `1px solid ${vars.border.subtle}`,
 				},
 			},
 		},

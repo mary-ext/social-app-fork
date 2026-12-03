@@ -355,7 +355,7 @@ function Header({
 									onClick={() => void onFollowAll()}
 								>
 									<ButtonText>{m['screens.starterPack.follow.action']()}</ButtonText>
-									{isProcessing && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+									{isProcessing && <ButtonSpinner label={m['common.status.saving']()} />}
 								</Button>
 							)}
 							<OverflowMenu
@@ -417,7 +417,7 @@ function InvalidStarterPack({ rkey }: { rkey: string }) {
 					<Text weight="semiBold" size="_3xl">
 						{m['screens.starterPack.error.invalid']()}
 					</Text>
-					<Text size="md" align="center" color="textContrastHigh" className={css.invalidBody}>
+					<Text size="md" align="center" color="primary" className={css.invalidBody}>
 						{m['screens.starterPack.error.invalidLong']()}
 					</Text>
 				</div>
@@ -436,7 +436,7 @@ function InvalidStarterPack({ rkey }: { rkey: string }) {
 						}}
 					>
 						<ButtonText>{m['common.action.delete']()}</ButtonText>
-						{isProcessing && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+						{isProcessing && <ButtonSpinner label={m['common.status.saving']()} />}
 					</Button>
 					<Button
 						variant="solid"

@@ -34,7 +34,7 @@ function SuggestedFollowPlaceholder() {
 				<div className={css.identity}>
 					<Skeleton.Text size="md" width="60%" />
 					<div className={css.description}>
-						<Skeleton.Lines color="contrast_50" count={2} lastWidth={60} size="sm" />
+						<Skeleton.Lines color="muted" count={2} lastWidth={60} size="sm" />
 					</div>
 				</div>
 			</div>
@@ -78,7 +78,7 @@ function SuggestedFollowCard({
 						<div className={css.description}>
 							<ProfileCard.Description
 								align="center"
-								color="textContrastMedium"
+								color="secondary"
 								numberOfLines={2}
 								profile={profile}
 								size="sm"
@@ -213,7 +213,7 @@ export function ProfileGrid({
 					className={css.seeMoreTrigger}
 					handle={followDialogHandle}
 				>
-					<Text className={css.seeMoreText} color="primary_600" weight="semiBold" size="md_sub">
+					<Text className={css.seeMoreText} color="accent" weight="semiBold" size="md_sub">
 						{m['components.feedInterstitials.action.seeMore']()}
 					</Text>
 				</Dialog.Trigger>

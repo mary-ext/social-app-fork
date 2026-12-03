@@ -75,7 +75,7 @@ export function TitleText({ children, size = 'xl' }: { children: ReactNode; size
 
 export function SubtitleText({ children }: { children: ReactNode }) {
 	return (
-		<Text className={css.subtitleText} color="textContrastMedium" size="md_sub">
+		<Text className={css.subtitleText} color="secondary" size="md_sub">
 			{children}
 		</Text>
 	);
@@ -121,7 +121,7 @@ function PinButtonInner({ feed }: { feed: AppBskyFeedDefs.GeneratorView }) {
 				variant="ghost"
 			>
 				{isPending ? (
-					<ButtonSpinner color="default" label={m['common.status.saving']()} />
+					<ButtonSpinner label={m['common.status.saving']()} />
 				) : (
 					<ButtonIcon icon={isSaved ? TrashIcon : PinIcon} size="lg" />
 				)}

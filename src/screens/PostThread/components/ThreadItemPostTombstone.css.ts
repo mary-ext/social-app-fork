@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { LINEAR_AVI_WIDTH, OUTER_SPACE } from '#/screens/PostThread/const';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 export const outer = style({
@@ -19,10 +19,10 @@ export const row = style({
 	flexDirection: 'row',
 	alignItems: 'center',
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingTop: OUTER_SPACE / 1.2,
 	paddingBottom: OUTER_SPACE / 1.2,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const iconCell = style({

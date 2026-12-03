@@ -1,14 +1,14 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, space } from '#/styles/tokens.css';
 
 export const button = style({
 	gap: space.sm,
 	justifyContent: 'space-between',
-	border: `1px solid ${colors.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.bg,
+	backgroundColor: vars.bg.base,
 	paddingBlock: space.sm,
 	paddingInlineStart: space.lg,
 	paddingInlineEnd: space.sm,
@@ -18,7 +18,7 @@ export const button = style({
 
 export const editLabel = style({
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.contrast_50,
+	backgroundColor: vars.bg.muted,
 	paddingBlock: 6,
 	paddingInline: 10,
 });

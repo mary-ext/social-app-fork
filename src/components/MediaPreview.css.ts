@@ -18,7 +18,7 @@ export const tile = style([
 		maxWidth: 100,
 		aspectRatio: '1',
 		borderRadius: borderRadius.xs,
-		backgroundColor: vars.palette.contrast_25,
+		backgroundColor: vars.bg.subtle,
 		overflow: 'hidden',
 	},
 ]);

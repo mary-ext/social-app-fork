@@ -87,7 +87,7 @@ function PronounsForm({ initial, onDone }: { initial: string; onDone: (pronouns:
 					</Dialog.Title>
 					<Dialog.Close />
 				</Dialog.TitleRow>
-				<Text color="textContrastHigh" leading="snug" size="md">
+				<Text color="primary" leading="snug" size="md">
 					{m['screens.profile.editProfile.pronouns.hint']()}
 				</Text>
 			</Stack>
@@ -125,7 +125,7 @@ function PronounsForm({ initial, onDone }: { initial: string; onDone: (pronouns:
 										length,
 										max: MAX_PRONOUNS,
 									})}
-									color={tooLong ? 'negative_400' : 'textContrastLow'}
+									color={tooLong ? 'negative' : 'subtle'}
 									size="sm"
 								>
 									{length}/{MAX_PRONOUNS}
@@ -145,7 +145,7 @@ function PronounsForm({ initial, onDone }: { initial: string; onDone: (pronouns:
 						value={pronouns}
 					/>
 					{tooLong && (
-						<Text className={styles.errorText} color="negative_400" size="sm" weight="semiBold">
+						<Text className={styles.errorText} color="negative" size="sm" weight="semiBold">
 							{m['screens.profile.editProfile.pronouns.tooLong']({ max: MAX_PRONOUNS })}
 						</Text>
 					)}

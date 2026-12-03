@@ -71,7 +71,7 @@ export function GermSelfDialogBody({ did, handle }: { did: Did; handle: Dialog.D
 					label={m['screens.profile.germDm.action.disconnect']()}
 					onClick={() => deleteDeclaration()}
 				>
-					{isPending && <ButtonSpinner color="default" label={m['common.status.saving']()} />}
+					{isPending && <ButtonSpinner label={m['common.status.saving']()} />}
 					<ButtonText>{m['screens.profile.germDm.action.disconnect']()}</ButtonText>
 				</Button>
 

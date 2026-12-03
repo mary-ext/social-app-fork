@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -28,7 +28,7 @@ export const row = style({
 	color: 'inherit',
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: colors.contrast_25 },
+		[hover()]: { backgroundColor: vars.bg.subtle },
 	},
 });
 
@@ -50,10 +50,10 @@ export const iconSlot = style({
 export const supportIcon = style([
 	iconSlot,
 	{
-		border: `1px solid ${colors.positive_100}`,
+		border: `1px solid ${vars.positive.border}`,
 		borderRadius: borderRadius.full,
-		backgroundColor: colors.positive_25,
-		color: colors.positive_700,
+		backgroundColor: vars.positive.subtle,
+		color: vars.positive.fg,
 	},
 ]);
 
@@ -65,12 +65,12 @@ export const supportLogo = style({
 export const globe = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const chevron = style({
 	flexShrink: 0,
 	width: iconSize.md,
 	height: iconSize.md,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 });

@@ -2,7 +2,6 @@ import { style, styleVariants } from '@vanilla-extract/css';
 
 import { CARD_ASPECT_RATIO } from '#/lib/constants/post';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
@@ -26,7 +25,7 @@ export const xlTop = styleVariants({
 
 export const media = style({
 	position: 'relative',
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	aspectRatio: String(CARD_ASPECT_RATIO),
 	width: '100%',
 	overflow: 'hidden',
@@ -64,7 +63,7 @@ export const watchButton = style({
 });
 
 export const divider = style({
-	borderTop: `1px solid ${vars.palette.contrast_100}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 	width: '100%',
 });
 
@@ -90,17 +89,17 @@ export const reportButton = style({
 	background: 'none',
 	padding: 0,
 	textDecoration: 'underline',
-	textDecorationColor: vars.palette.contrast_700,
+	textDecorationColor: vars.fg.secondary,
 });
 
 export const globeIcon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const circleInfoIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 });

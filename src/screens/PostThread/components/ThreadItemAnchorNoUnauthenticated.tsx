@@ -18,7 +18,7 @@ export function ThreadItemAnchorNoUnauthenticated() {
 
 				<Skele.Text size="lg" width="20%" />
 			</Skele.Row>
-			<Text className={css.text} color="textContrastMedium" size="lg">
+			<Text className={css.text} color="secondary" size="lg">
 				{m['screens.postThread.visibility.signedInOnly']()}
 			</Text>
 		</Skele.Col>

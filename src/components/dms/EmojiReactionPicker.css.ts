@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { emojiFontFamily, iconSize } from '#/styles/tokens.css';
@@ -18,7 +17,7 @@ export const trigger = style({
 	padding: 4,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.palette.contrast_25 },
+		[hover()]: { backgroundColor: vars.bg.subtle },
 	},
 });
 
@@ -43,10 +42,10 @@ export const quickRow = style({
 	display: 'flex',
 	gap: 4,
 	alignItems: 'center',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 999,
 	boxShadow: vars.shadow.lg,
-	backgroundColor: vars.palette.contrast_0,
+	backgroundColor: vars.bg.elevated,
 	padding: 6,
 });
 
@@ -65,12 +64,12 @@ export const reaction = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: { transform: 'scale(1.1)' },
-		'&:focus-visible': { outline: 'none', borderColor: vars.palette.contrast_1000 },
+		'&:focus-visible': { outline: 'none', borderColor: vars.fg.primary },
 	},
 });
 
 export const reactionSelected = style({
-	backgroundColor: vars.palette.contrast_100,
+	backgroundColor: vars.bg.mutedHover,
 });
 
 export const reactionDisabled = style({
@@ -93,14 +92,14 @@ export const expandButton = style({
 	justifyContent: 'center',
 	border: '1px solid transparent',
 	borderRadius: 999,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	width: 34,
 	height: 34,
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.palette.contrast_100 },
-		'&:focus-visible': { outline: 'none', borderColor: vars.palette.contrast_1000 },
+		[hover()]: { backgroundColor: vars.bg.mutedHover },
+		'&:focus-visible': { outline: 'none', borderColor: vars.fg.primary },
 	},
 });
 
@@ -112,5 +111,5 @@ export const plusIcon = style({
 export const triggerIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

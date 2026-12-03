@@ -14,7 +14,7 @@ import { m } from '#/paraglide/messages';
 export function GifPickerEmptyState({ message, onGoBack }: { message: string; onGoBack?: () => void }) {
 	return (
 		<div className={styles.center}>
-			<Text size="sm" color="textContrastMedium">
+			<Text size="sm" color="secondary">
 				{message}
 			</Text>
 			{onGoBack && (
@@ -37,7 +37,7 @@ export function GifPickerErrorState({ onRetry }: { onRetry: () => void }) {
 			<Text size="lg" weight="semiBold">
 				{m['features.gifPicker.load.error.title']()}
 			</Text>
-			<Text size="sm" color="textContrastMedium">
+			<Text size="sm" color="secondary">
 				{m['features.gifPicker.load.error.message']()}
 			</Text>
 			<Button label={m['common.action.tryAgain']()} size="small" color="secondary" onClick={onRetry}>

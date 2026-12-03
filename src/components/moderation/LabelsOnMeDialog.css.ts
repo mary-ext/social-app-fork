@@ -6,7 +6,7 @@ export const card = style({
 	boxSizing: 'border-box',
 	display: 'flex',
 	flexDirection: 'column',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 8,
 	overflow: 'hidden',
 });
@@ -29,7 +29,7 @@ export const cardInfo = style({
 
 export const band = style({
 	boxSizing: 'border-box',
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingBlock: 8,
 	paddingInline: 12,
 });

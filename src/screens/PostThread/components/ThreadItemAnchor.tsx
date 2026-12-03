@@ -105,7 +105,7 @@ function ThreadItemAnchorDeleted({ isRoot }: { isRoot: boolean }) {
 					<div className={css.deletedIcon}>
 						<TrashIcon className={css.trashIcon} />
 					</div>
-					<Text size="md" weight="semiBold" color="textContrastMedium">
+					<Text size="md" weight="semiBold" color="secondary">
 						{m['screens.postThread.post.error.deleted']()}
 					</Text>
 				</div>
@@ -246,7 +246,7 @@ function ThreadItemAnchorInner({
 								<ProfileHoverCard profile={post.author}>
 									<InlineLinkText
 										className={css.handle}
-										color="textContrastHigh"
+										color="primary"
 										label={m['common.profile.action.view']()}
 										numberOfLines={1}
 										onPress={onOpenAuthor}
@@ -326,7 +326,7 @@ function ThreadItemAnchorInner({
 							<div className={css.statsRow}>
 								{post.repostCount != null && post.repostCount !== 0 ? (
 									<InlineLinkText
-										color="textContrastMedium"
+										color="secondary"
 										data-testid="repostCount-expanded"
 										label={m['screens.postThread.engagement.repost.title']()}
 										size="md"
@@ -340,7 +340,7 @@ function ThreadItemAnchorInner({
 											}}
 											markup={{
 												t0: ({ children }) => (
-													<Text color="text" size="md" weight="semiBold">
+													<Text color="primary" size="md" weight="semiBold">
 														{children}
 													</Text>
 												),
@@ -350,7 +350,7 @@ function ThreadItemAnchorInner({
 								) : null}
 								{post.quoteCount != null && post.quoteCount !== 0 && !post.viewer?.embeddingDisabled ? (
 									<InlineLinkText
-										color="textContrastMedium"
+										color="secondary"
 										data-testid="quoteCount-expanded"
 										label={m['screens.postThread.engagement.quote.title']()}
 										size="md"
@@ -364,7 +364,7 @@ function ThreadItemAnchorInner({
 											}}
 											markup={{
 												t0: ({ children }) => (
-													<Text color="text" size="md" weight="semiBold">
+													<Text color="primary" size="md" weight="semiBold">
 														{children}
 													</Text>
 												),
@@ -374,7 +374,7 @@ function ThreadItemAnchorInner({
 								) : null}
 								{post.likeCount != null && post.likeCount !== 0 ? (
 									<InlineLinkText
-										color="textContrastMedium"
+										color="secondary"
 										data-testid="likeCount-expanded"
 										label={m['screens.postThread.engagement.like.title']()}
 										size="md"
@@ -388,7 +388,7 @@ function ThreadItemAnchorInner({
 											}}
 											markup={{
 												t0: ({ children }) => (
-													<Text color="text" size="md" weight="semiBold">
+													<Text color="primary" size="md" weight="semiBold">
 														{children}
 													</Text>
 												),
@@ -397,7 +397,7 @@ function ThreadItemAnchorInner({
 									</InlineLinkText>
 								) : null}
 								{post.bookmarkCount != null && post.bookmarkCount !== 0 ? (
-									<Text data-testid="bookmarkCount-expanded" size="md" color="textContrastMedium">
+									<Text data-testid="bookmarkCount-expanded" size="md" color="secondary">
 										<Trans
 											message={m['screens.postThread.engagement.save.count']}
 											inputs={{
@@ -406,7 +406,7 @@ function ThreadItemAnchorInner({
 											}}
 											markup={{
 												t0: ({ children }) => (
-													<Text color="text" size="md" weight="semiBold">
+													<Text color="primary" size="md" weight="semiBold">
 														{children}
 													</Text>
 												),
@@ -447,7 +447,7 @@ function ExpandedPostDetails({
 		<div className={css.expandedDetails}>
 			<BackdatedPostIndicator post={post} />
 			<div className={css.expandedDetailsRow}>
-				<Text size="md_sub" color="textContrastMedium">
+				<Text size="md_sub" color="secondary">
 					{niceDate(post.indexedAt, 'dot separated')}
 				</Text>
 				{isRootPost && <WhoCanReply post={post} isThreadAuthor={isThreadAuthor} />}
@@ -479,7 +479,7 @@ function BackdatedPostIndicator({ post }: { post: AppBskyFeedDefs.PostView }) {
 				onClick={() => handle.open()}
 			>
 				<CalendarClockIcon aria-hidden className={css.calendarClockIcon} />
-				<Text size="xs" weight="semiBold" color="textContrastMedium">
+				<Text size="xs" weight="semiBold" color="secondary">
 					{m['screens.postThread.archive.from']({ date: createdAt })}
 				</Text>
 			</button>
@@ -544,7 +544,7 @@ export function ThreadItemAnchorSkeleton() {
 				<Skele.Lines count={lineCount} lastWidth={lastWidth} size="lg" />
 				{embed ? <EmbedSkeleton.Anchor shape={embed} /> : null}
 				<div className={css.expandedDetails}>
-					<Skele.Text color="contrast_25" size="md_sub" width={150} />
+					<Skele.Text color="subtle" size="md_sub" width={150} />
 				</div>
 			</div>
 

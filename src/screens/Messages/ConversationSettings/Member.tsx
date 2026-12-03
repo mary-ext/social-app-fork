@@ -71,7 +71,7 @@ export function Member({
 						<ProfileCard.NameAndHandle profile={profile} moderationOpts={moderationOpts} />
 
 						{!isProfileOwner && (
-							<Text className={css.joinedReason} color="textContrastMedium" numberOfLines={1} size="sm">
+							<Text className={css.joinedReason} color="secondary" numberOfLines={1} size="sm">
 								{joinedReason}
 							</Text>
 						)}

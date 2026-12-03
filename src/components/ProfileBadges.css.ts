@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { space } from '#/styles/tokens.css';
 
@@ -22,4 +22,4 @@ export const container = recipe(
 	{ debugId: 'container' },
 );
 
-export const verificationCheck = style({ color: colors.primary_500 });
+export const verificationCheck = style({ color: vars.accent.solid });

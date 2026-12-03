@@ -1,10 +1,10 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const body = style({
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	overscrollBehaviorX: 'contain',
 });
 
@@ -18,5 +18,5 @@ export const link = style({
 export const linkIcon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textLink,
+	color: vars.fg.link,
 });

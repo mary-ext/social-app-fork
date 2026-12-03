@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const root = style({
@@ -20,7 +20,7 @@ export const root = style({
 export const icon = style({
 	width: iconSize.md,
 	height: iconSize.md,
-	color: colors.primary_600,
+	color: vars.accent.fg,
 	flexShrink: 0,
 });
 

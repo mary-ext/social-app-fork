@@ -163,14 +163,14 @@ export function CustomFeedHeader({ info, isTrending }: { info: FeedSourceFeedInf
 
 							{!isTrending && (
 								<span className={css.infoMeta}>
-									<Text size="sm" color="textContrastHigh" numberOfLines={1} className={css.infoHandle}>
+									<Text size="sm" color="primary" numberOfLines={1} className={css.infoHandle}>
 										{info.creatorHandle}
 									</Text>
 
 									{likeCount > 0 && (
 										<span className={css.infoLikes}>
 											<HeartFilled className={clsx(css.likeIcon, likeUri && css.likeIconLiked)} />
-											<Text size="sm" color="textContrastHigh" numberOfLines={1}>
+											<Text size="sm" color="primary" numberOfLines={1}>
 												{formatCount(likeCount)}
 											</Text>
 										</span>
@@ -338,7 +338,7 @@ function DialogInner({
 					<Text size="_2xl" weight="bold" numberOfLines={2} className={css.dialogTitle}>
 						{info.displayName}
 					</Text>
-					<Text size="sm" color="textContrastMedium" numberOfLines={1}>
+					<Text size="sm" color="secondary" numberOfLines={1}>
 						<Trans
 							message={m['screens.profile.feed.byCreator']}
 							inputs={{ handle: info.creatorHandle }}
@@ -349,7 +349,7 @@ function DialogInner({
 											label={m['screens.profile.avatar.a11y.viewProfile']({ handle: info.creatorHandle })}
 											to={profileTarget(creatorDid)}
 											size="sm"
-											color="textContrastMedium"
+											color="secondary"
 											numberOfLines={1}
 											onPress={closeDialog}
 										>
@@ -381,7 +381,7 @@ function DialogInner({
 						label={m['screens.profile.feed.action.viewLikes']()}
 						to={{ name: 'CustomFeedLikedBy', actor: creatorDid, rkey: feedRkey }}
 						size="md_sub"
-						color="textContrastMedium"
+						color="secondary"
 						onPress={closeDialog}
 					>
 						{m['screens.profile.feed.likes.count']({ count: likeCount })}
@@ -427,7 +427,7 @@ function DialogInner({
 						<Dialog.Divider />
 
 						<div className={css.dialogReportRow}>
-							<Text size="md_sub" color="textContrastMedium" className={css.dialogWrongText}>
+							<Text size="md_sub" color="secondary" className={css.dialogWrongText}>
 								{m['screens.profile.feedback.reportIssue']()}
 							</Text>
 

@@ -20,7 +20,7 @@ export function RecentLabelRow({
 }) {
 	return (
 		<div className={css.row}>
-			<Text className={css.label} color="textContrastMedium">
+			<Text className={css.label} color="secondary">
 				{m['components.web.search.recent.label']()}
 			</Text>
 			{row.clearable ? (

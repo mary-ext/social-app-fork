@@ -33,10 +33,10 @@ export const popup = recipe(
 			transitionDuration: '200ms',
 			transitionProperty: 'opacity, transform',
 			transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-			border: `1px solid ${vars.palette.contrast_200}`,
+			border: `1px solid ${vars.border.default}`,
 			borderRadius: 20,
 			boxShadow: vars.shadow.lg,
-			backgroundColor: vars.palette.contrast_0,
+			backgroundColor: vars.bg.elevated,
 			padding: 24,
 			width: '100%',
 			selectors: {
@@ -86,7 +86,7 @@ export const rowIcon = style({
 	flexShrink: 0,
 	width: 22,
 	height: 22,
-	color: vars.palette.contrast_500,
+	color: vars.fg.muted,
 });
 
 export const rowText = style({

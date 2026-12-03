@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const body = style({
@@ -11,7 +11,7 @@ export const body = style({
 export const icon = style({
 	width: iconSize._4xl,
 	height: iconSize._4xl,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	alignSelf: 'center',
 	paddingBottom: space.md,
 });

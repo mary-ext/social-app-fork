@@ -239,7 +239,7 @@ function SuggestionRow({ item }: { item: AutocompleteItem }) {
 							{item.profile.handle}
 						</Text>
 						{item.profile.displayName ? (
-							<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+							<Text color="secondary" numberOfLines={1} size="md_sub">
 								{item.profile.displayName}
 							</Text>
 						) : null}

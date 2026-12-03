@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 
 const GAP = 8;
@@ -33,7 +33,7 @@ export const indicator = recipe(
 			insetBlock: 0,
 			zIndex: 1,
 			borderRadius: 1,
-			backgroundColor: colors.primary_500,
+			backgroundColor: vars.accent.solid,
 			width: 2,
 			pointerEvents: 'none',
 		},

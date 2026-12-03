@@ -56,7 +56,7 @@ export function OutgoingRequestListItem({
 						{convoView.viewer?.requestedAt ? (
 							<TimeElapsed timestamp={convoView.viewer.requestedAt}>
 								{({ timeElapsed }) => (
-									<Text className={css.timestamp} size="md" color="textContrastMedium" numberOfLines={1}>
+									<Text className={css.timestamp} size="md" color="secondary" numberOfLines={1}>
 										{timeElapsed}
 									</Text>
 								)}
@@ -64,7 +64,7 @@ export function OutgoingRequestListItem({
 						) : null}
 					</div>
 
-					<Text size="md_sub" color="textContrastMedium" numberOfLines={1}>
+					<Text size="md_sub" color="secondary" numberOfLines={1}>
 						{m['screens.messages.requests.requested']()}
 					</Text>
 				</div>

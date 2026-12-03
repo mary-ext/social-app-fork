@@ -193,7 +193,7 @@ export function InviteBody({
 					<Text
 						align="center"
 						className={css.noLongerAvailableText}
-						color="textContrastHigh"
+						color="primary"
 						size="lg"
 						weight="medium"
 					>
@@ -252,7 +252,7 @@ export function InviteBody({
 				/>
 				<div className={css.metaSection}>
 					<div className={css.titleGroup}>
-						<Text align="center" color="textContrastHigh" size="sm" weight="medium">
+						<Text align="center" color="primary" size="sm" weight="medium">
 							{m['common.chat.group']()}
 						</Text>
 						<Text align="center" size="_3xl" weight="bold">
@@ -266,7 +266,7 @@ export function InviteBody({
 							numberOfLines={1}
 							size="md_sub"
 							weight="semiBold"
-							color="textContrastMedium"
+							color="secondary"
 						>
 							<Trans
 								message={m['common.chat.byOwner']}
@@ -274,7 +274,7 @@ export function InviteBody({
 								markup={{
 									t0: ({ children }) => (
 										<InlineLinkText
-											color="textContrastMedium"
+											color="secondary"
 											label={ownerHandle}
 											size="sm"
 											to={profileTarget(joinLinkPreview.owner.did)}
@@ -291,14 +291,14 @@ export function InviteBody({
 						</div>
 					</div>
 					<div className={css.infoRow}>
-						<Text align="center" size="sm" weight="medium" color="textContrastMedium">
+						<Text align="center" size="sm" weight="medium" color="secondary">
 							{m['common.chat.membersCount']({
 								count: joinLinkPreview.memberCount,
 								limit: joinLinkPreview.memberLimit,
 							})}
 						</Text>
 						<PersonGroupIcon className={css.personGroupIcon} />
-						<Text align="center" size="sm" weight="medium" color="textContrastMedium">
+						<Text align="center" size="sm" weight="medium" color="secondary">
 							{joinLinkPreview.joinRule === 'followedByOwner'
 								? m['components.intents.permission.followers']()
 								: m['components.intents.permission.anyone']()}
@@ -335,7 +335,7 @@ export function InviteBody({
 					size="large"
 				>
 					{isJoinPending || isWithdrawPending ? (
-						<ButtonSpinner color={isJoinPending ? 'white' : 'default'} label={m['common.status.saving']()} />
+						<ButtonSpinner label={m['common.status.saving']()} />
 					) : (
 						<ButtonIcon icon={ButtonIconImage} />
 					)}

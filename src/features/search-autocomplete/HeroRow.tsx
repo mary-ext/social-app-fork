@@ -10,7 +10,7 @@ export function HeroRow() {
 	return (
 		<div className={styles.hero}>
 			<MagnifyingGlassIcon className={styles.icon} />
-			<Text className={styles.text} color="textContrastMedium">
+			<Text className={styles.text} color="secondary">
 				{m['components.web.search.placeholder']()}
 			</Text>
 		</div>

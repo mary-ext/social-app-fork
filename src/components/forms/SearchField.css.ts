@@ -22,16 +22,16 @@ export const field = style({
 	alignItems: 'center',
 	border: `${BORDER_WIDTH}px solid transparent`,
 	borderRadius: 10,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	paddingInline: 12,
 	width: '100%',
 	cursor: 'text',
 	selectors: {
 		// hover must not override focus styles.
-		[hover(':not(:has(input:focus), :focus-visible)')]: { borderColor: vars.palette.contrast_100 },
+		[hover(':not(:has(input:focus), :focus-visible)')]: { borderColor: vars.bg.mutedHover },
 		'&:has(input:focus), &:focus-visible': {
-			borderColor: vars.palette.primary_500,
-			backgroundColor: vars.palette.primary_25,
+			borderColor: vars.accent.solid,
+			backgroundColor: vars.accent.subtle,
 		},
 	},
 });
@@ -50,11 +50,11 @@ export const icon = style({
 	width: fallbackVar(iconSizeVar, `${iconSize.lg}px`),
 	height: fallbackVar(iconSizeVar, `${iconSize.lg}px`),
 	flexShrink: 0,
-	color: vars.palette.contrast_500,
+	color: vars.fg.muted,
 	pointerEvents: 'none',
 	selectors: {
-		[hoverWithin(field, ':not(:has(input:focus), :focus-visible)')]: { color: vars.palette.contrast_800 },
-		[`${field}:has(input:focus) &, ${field}:focus-visible &`]: { color: vars.palette.primary_500 },
+		[hoverWithin(field, ':not(:has(input:focus), :focus-visible)')]: { color: vars.fg.primary },
+		[`${field}:has(input:focus) &, ${field}:focus-visible &`]: { color: vars.accent.solid },
 	},
 });
 
@@ -63,7 +63,7 @@ const text = style({
 	paddingBlock: fallbackVar(inputPaddingVar, `${INPUT_PADDING}px`),
 	minWidth: 0,
 	lineHeight: LINE_HEIGHT,
-	color: vars.palette.contrast_1000,
+	color: vars.fg.primary,
 	fontSize: fontSize.md,
 });
 
@@ -78,7 +78,7 @@ export const input = style([
 		paddingInline: 0,
 		fontFamily: 'inherit',
 		selectors: {
-			'&::placeholder': { color: vars.palette.contrast_500, userSelect: 'none' },
+			'&::placeholder': { color: vars.fg.muted, userSelect: 'none' },
 		},
 	},
 ]);
@@ -103,7 +103,7 @@ export const value = style([
 ]);
 
 export const placeholder = style({
-	color: vars.palette.contrast_500,
+	color: vars.fg.muted,
 });
 
 export const clear = style({

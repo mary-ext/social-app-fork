@@ -33,7 +33,7 @@ export const row = style({
 });
 
 globalStyle(`${row} [${ITEM_ATTRIBUTE}]:focus-visible`, {
-	outline: `2px solid ${vars.palette.primary_500}`,
+	outline: `2px solid ${vars.border.focus}`,
 	outlineOffset: -2,
 });
 

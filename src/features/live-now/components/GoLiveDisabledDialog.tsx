@@ -86,7 +86,7 @@ function DialogInner({
 					variant="solid"
 				>
 					<ButtonText>{m['common.action.submit']()}</ButtonText>
-					{isPending && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+					{isPending && <ButtonSpinner label={m['common.status.saving']()} />}
 				</Button>
 			</Stack>
 		</Stack>

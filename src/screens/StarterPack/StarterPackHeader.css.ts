@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const outer = style({
@@ -46,5 +46,5 @@ export const starterPackIcon = style({
 export const trendingIcon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

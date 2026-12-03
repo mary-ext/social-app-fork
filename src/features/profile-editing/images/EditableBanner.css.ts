@@ -7,13 +7,13 @@ export const trigger = style({
 	position: 'relative',
 	outline: 0,
 	border: 0,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	padding: 0,
 	width: '100%',
 	height: 150,
 	cursor: 'pointer',
 	selectors: {
-		'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: -2 },
+		'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -2 },
 	},
 });
 
@@ -32,12 +32,12 @@ export const editBadge = style({
 	bottom: 8,
 	alignItems: 'center',
 	justifyContent: 'center',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 12,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: 24,
 	height: 24,
-	color: vars.palette.contrast_1000,
+	color: vars.fg.primary,
 });
 
 export const cameraFilledIcon = style({

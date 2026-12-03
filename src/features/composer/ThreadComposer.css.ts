@@ -11,7 +11,7 @@ export const root = style({
 	padding: 0,
 	minInlineSize: 0,
 	// the editor draws its own caret in `currentColor`.
-	color: vars.palette.contrast_1000,
+	color: vars.fg.primary,
 });
 
 // Gboard's space bar swipe can select text outside the thread and dismiss the keyboard.

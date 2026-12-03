@@ -86,7 +86,7 @@ function TopicLink({ topic }: { topic: TrendingTopic }) {
 			label={topic.label}
 			size="sm"
 			weight="semiBold"
-			color="textContrastMedium"
+			color="secondary"
 			className={css.topic}
 		>
 			{topic.displayName}

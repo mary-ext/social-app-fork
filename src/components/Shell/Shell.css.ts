@@ -67,8 +67,8 @@ export const main = style({
 	minWidth: 0,
 	'@media': {
 		'screen and (min-width: 800px)': {
-			borderRight: `1px solid ${vars.palette.contrast_100}`,
-			borderLeft: `1px solid ${vars.palette.contrast_100}`,
+			borderRight: `1px solid ${vars.border.subtle}`,
+			borderLeft: `1px solid ${vars.border.subtle}`,
 		},
 	},
 });

@@ -10,13 +10,13 @@ const box = style({
 	justifyContent: 'center',
 	transitionDuration: '100ms',
 	transitionProperty: 'background-color, border-color',
-	border: `2px solid ${vars.palette.contrast_300}`,
+	border: `2px solid ${vars.border.strong}`,
 	width: 22,
 	height: 22,
 	selectors: {
 		':is([data-checked], [data-indeterminate]) > &': {
-			borderColor: vars.palette.primary_500,
-			backgroundColor: vars.palette.primary_500,
+			borderColor: vars.accent.solid,
+			backgroundColor: vars.accent.solid,
 		},
 	},
 });
@@ -25,7 +25,7 @@ export const radio = style([box, { borderRadius: 999 }]);
 
 export const radioDot = style({
 	borderRadius: 999,
-	backgroundColor: vars.palette.white,
+	backgroundColor: vars.accent.onSolid,
 	width: 8,
 	height: 8,
 });
@@ -38,7 +38,7 @@ export const checkbox = style([
 		selectors: {
 			'[data-indeterminate] > &::after': {
 				position: 'absolute',
-				backgroundColor: vars.palette.white,
+				backgroundColor: vars.accent.onSolid,
 				width: 10,
 				height: 2,
 				content: '""',
@@ -54,9 +54,9 @@ export const checkboxIndicator = style({
 	},
 });
 
-// keep the tick white when the container overrides its text color
+// keep the tick legible on the accent fill even when the container overrides text color
 export const checkIcon = style({
 	width: 14,
 	height: 14,
-	color: vars.palette.white,
+	color: vars.accent.onSolid,
 });

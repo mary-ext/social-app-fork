@@ -243,7 +243,7 @@ function SavedFeedsInner({ preferences }: { preferences: UsePreferencesQueryResp
 						disabled={isOverwritePending || !hasUnsavedChanges}
 					>
 						{isOverwritePending ? (
-							<ButtonSpinner color="default" label={m['common.status.saving']()} />
+							<ButtonSpinner label={m['common.status.saving']()} />
 						) : (
 							<ButtonIcon icon={SaveIcon} />
 						)}
@@ -298,7 +298,7 @@ function EmptyDropZone({
 function AboutSection() {
 	return (
 		<div className={css.about}>
-			<Text size="md_sub" color="textContrastMedium">
+			<Text size="md_sub" color="secondary">
 				<Trans
 					message={m['screens.savedFeeds.about.description']}
 					markup={{

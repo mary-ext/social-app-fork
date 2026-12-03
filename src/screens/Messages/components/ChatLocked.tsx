@@ -66,7 +66,7 @@ export function ChatLocked({ convo }: { convo: Extract<ConvoWithDetails, { kind:
 			{isOwner ? (
 				isModerationLock ? null : (
 					<button className={css.action} onClick={() => lockConvo({ lock: false })} type="button">
-						<Text color="textContrastHigh" numberOfLines={1} size="sm" weight="semiBold">
+						<Text color="primary" numberOfLines={1} size="sm" weight="semiBold">
 							{m['screens.messages.lock.action.unlockChat']()}
 						</Text>
 					</button>
@@ -74,7 +74,7 @@ export function ChatLocked({ convo }: { convo: Extract<ConvoWithDetails, { kind:
 			) : (
 				<>
 					<button className={css.action} onClick={() => leaveChatPrompt.open()} type="button">
-						<Text color="negative_500" numberOfLines={1} size="sm" weight="semiBold">
+						<Text color="negative" numberOfLines={1} size="sm" weight="semiBold">
 							{m['common.chat.action.leave']()}
 						</Text>
 					</button>

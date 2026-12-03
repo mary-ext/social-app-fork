@@ -62,7 +62,7 @@ export function PostRepliedTo({
 	return (
 		<div className={clsx(css.row, className)}>
 			<ArrowCornerDownRightIcon className={css.icon} />
-			<Text className={css.label} color="textContrastMedium" numberOfLines={1} size="sm">
+			<Text className={css.label} color="secondary" numberOfLines={1} size="sm">
 				{label}
 			</Text>
 		</div>
@@ -79,7 +79,7 @@ function ParentAuthorName({ did }: { did: Did }) {
 
 	if (isError) {
 		return (
-			<Text color="textContrastMedium" size="sm">
+			<Text color="secondary" size="sm">
 				user
 			</Text>
 		);
@@ -93,7 +93,7 @@ function ParentAuthorName({ did }: { did: Did }) {
 					size="sm"
 					label={name}
 					weight="medium"
-					color="textContrastMedium"
+					color="secondary"
 					to={profileTarget(profile.did)}
 				>
 					{name}

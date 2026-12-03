@@ -149,10 +149,10 @@ export function Pending({ label }: { label: string }) {
 export function Empty({ message }: { message: string }) {
 	return (
 		<div className={styles.empty}>
-			<Text className={styles.emptyMessage} color="textContrastHigh" size="sm">
+			<Text className={styles.emptyMessage} color="primary" size="sm">
 				{message}
 			</Text>
-			<Text color="textContrastLow" size="xs">
+			<Text color="subtle" size="xs">
 				(╯°□°)╯︵ ┻━┻
 			</Text>
 		</div>

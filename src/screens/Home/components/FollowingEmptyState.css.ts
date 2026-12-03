@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize } from '#/styles/tokens.css';
 
 export const buttonWrap = style({
@@ -41,5 +41,5 @@ export const sectionText = style({
 export const magnifyingGlassIcon = style({
 	width: iconSize._3xl,
 	height: iconSize._3xl,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 });

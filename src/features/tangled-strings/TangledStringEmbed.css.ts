@@ -1,20 +1,20 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover, hoverWithin } from '#/styles/interaction';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 import { previewHeight } from './metrics';
 
 export const card = style({
-	backgroundColor: colors.bg,
+	backgroundColor: vars.bg.base,
 	boxSizing: 'border-box',
 	display: 'flex',
 	flexDirection: 'column',
 	borderWidth: 1,
 	borderStyle: 'solid',
 	borderRadius: borderRadius.md,
-	borderColor: colors.borderContrastLow,
+	borderColor: vars.border.subtle,
 	width: '100%',
 	overflow: 'hidden',
 });
@@ -26,14 +26,14 @@ export const header = style({
 	alignItems: 'center',
 	height: 36,
 	paddingInline: space.md,
-	borderBottom: `1px solid ${colors.borderContrastLow}`,
+	borderBottom: `1px solid ${vars.border.subtle}`,
 });
 
 export const headerIcon = style({
 	flexShrink: 0,
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const filenameLink = style({
@@ -60,13 +60,13 @@ export const domainLink = style({
 	selectors: {
 		[hover()]: {
 			textDecoration: 'underline',
-			textDecorationColor: colors.textContrastMedium,
+			textDecorationColor: vars.fg.secondary,
 		},
 	},
 });
 
 export const codeArea = style({
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	height: previewHeight,
 });
 
@@ -89,7 +89,7 @@ export const footer = style({
 	justifyContent: 'space-between',
 	paddingInline: space.md,
 	height: 36,
-	borderTop: `1px solid ${colors.borderContrastLow}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 });
 
 export const footerRight = style({
@@ -118,7 +118,7 @@ export const bylineHandle = style({
 	selectors: {
 		[hoverWithin(bylineInteractive)]: {
 			textDecoration: 'underline',
-			textDecorationColor: colors.textContrastMedium,
+			textDecorationColor: vars.fg.secondary,
 		},
 	},
 });

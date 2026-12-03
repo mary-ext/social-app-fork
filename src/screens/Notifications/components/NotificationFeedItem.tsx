@@ -72,7 +72,7 @@ import StarterPackSky from '#/icons/original/StarterPackSky.svg';
 import VerifiedCheck from '#/icons/original/VerifiedCheck.svg';
 import { m } from '#/paraglide/messages';
 import { type RouteTarget, useRouter } from '#/router';
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 import * as css from './NotificationFeedItem.css';
 
@@ -106,7 +106,7 @@ let NotificationFeedItem = ({
 				<Post
 					post={item.post}
 					style={
-						isHighlighted ? { backgroundColor: colors.bgUnread, borderColor: colors.primary_100 } : undefined
+						isHighlighted ? { backgroundColor: vars.bg.unread, borderColor: vars.accent.border } : undefined
 					}
 					hideTopBorder={hideTopBorder}
 				/>
@@ -146,7 +146,7 @@ function ActivityRow({
 			<InlineLinkText
 				to={profileTarget(firstAuthor.profile.did)}
 				label={m['view.notifications.a11y.goToProfile']({ name: firstAuthor.profile.handle })}
-				color="text"
+				color="primary"
 				weight="semiBold"
 				size="md"
 			>
@@ -189,9 +189,9 @@ function ActivityRow({
 					<TimeElapsed timestamp={item.indexedAt}>
 						{({ timeElapsed }) => (
 							<>
-								<Text color="textContrastMedium"> &middot; </Text>
+								<Text color="secondary"> &middot; </Text>
 								<Tooltip label={niceTimestamp}>
-									<Text color="textContrastMedium">{timeElapsed}</Text>
+									<Text color="secondary">{timeElapsed}</Text>
 								</Tooltip>
 							</>
 						)}
@@ -717,7 +717,7 @@ function AuthorsList({
 						<div className={css.authorChevron}>
 							<ChevronUpIcon className={css.chevronUpIcon} />
 						</div>
-						<Text color="textContrastHigh" weight="semiBold">
+						<Text color="primary" weight="semiBold">
 							{m['common.action.hide']()}
 						</Text>
 					</>
@@ -734,7 +734,7 @@ function AuthorsList({
 						))}
 
 						{totalCount > shownAuthors.length ? (
-							<Text weight="semiBold" color="textContrastMedium" className={css.moreCount}>
+							<Text weight="semiBold" color="secondary" className={css.moreCount}>
 								+{totalCount - shownAuthors.length}
 							</Text>
 						) : null}
@@ -790,7 +790,7 @@ function LoadedAuthors({
 					onClick={() => void fetchNextPage()}
 				>
 					<ButtonText>{m['view.notifications.authors.showMore']()}</ButtonText>
-					{isFetching ? <ButtonSpinner color="default" label={m['common.status.loading']()} /> : null}
+					{isFetching ? <ButtonSpinner label={m['common.status.loading']()} /> : null}
 				</Button>
 			) : null}
 		</>
@@ -829,7 +829,7 @@ function FollowedViaStarterPack({ name, starterPack }: { name: string; starterPa
 	const link = useStarterPackLink({ view: starterPack });
 
 	return (
-		<Text className={css.viaStarterPack} size="sm" color="textContrastMedium">
+		<Text className={css.viaStarterPack} size="sm" color="secondary">
 			<Trans
 				message={m['view.notifications.follow.viaStarterPack.link']}
 				inputs={{ name }}
@@ -840,7 +840,7 @@ function FollowedViaStarterPack({ name, starterPack }: { name: string; starterPa
 							label={link.label}
 							onPress={link.precache}
 							onPointerEnter={link.precache}
-							color="text"
+							color="primary"
 							weight="semiBold"
 							size="sm"
 						>
@@ -992,7 +992,7 @@ function AdditionalPost({
 	return (
 		<div className={css.additionalWrap}>
 			{text?.length > 0 && (
-				<Text size="md_sub" color="textContrastMedium" numberOfLines={MAX_POST_LINES}>
+				<Text size="md_sub" color="secondary" numberOfLines={MAX_POST_LINES}>
 					{text}
 				</Text>
 			)}

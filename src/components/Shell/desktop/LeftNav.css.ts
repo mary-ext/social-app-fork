@@ -2,7 +2,6 @@ import { createVar, style } from '@vanilla-extract/css';
 
 import * as navBadge from '#/components/Shell/nav-badge.css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover, HOVER, MOUSE, PRESSED, PRESSING } from '#/styles/interaction';
 import { iconSize, space } from '#/styles/tokens.css';
@@ -54,7 +53,7 @@ export const profileCardFull = style({
 
 export const avatarPlaceholder = style({
 	borderRadius: 999,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	width: LARGE_ELEMENT_SIZE,
 	height: LARGE_ELEMENT_SIZE,
 });
@@ -87,7 +86,7 @@ export const profileTrigger = style({
 	selectors: {
 		[`${MOUSE} &${HOVER}, &:focus-visible, &[data-popup-open], ${PRESSING}`]: {
 			transitionDelay: '0ms',
-			backgroundColor: vars.palette.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 	},
 });
@@ -137,7 +136,7 @@ export const identity = style({
 export const ellipsisIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	flexShrink: 0,
 	transitionDuration: '100ms',
 	transitionProperty: 'opacity',
@@ -162,8 +161,8 @@ export const navItem = style({
 	padding: space.md,
 	textDecoration: 'none',
 	selectors: {
-		[hover()]: { backgroundColor: vars.palette.contrast_25 },
-		'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: -1 },
+		[hover()]: { backgroundColor: vars.bg.subtle },
+		'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -1 },
 	},
 });
 
@@ -206,7 +205,7 @@ export const composeButtonMinimal = style({
 export const navIcon = style({
 	width: NAV_ICON_WIDTH,
 	height: NAV_ICON_WIDTH,
-	color: vars.palette.contrast_1000,
+	color: vars.fg.primary,
 	strokeWidth: 2,
 });
 

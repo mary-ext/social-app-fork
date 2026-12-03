@@ -15,7 +15,7 @@ export const root = style(
 		minHeight: 36,
 		cursor: 'pointer',
 		selectors: {
-			'&:has(> input:focus-visible)': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: 2 },
+			'&:has(> input:focus-visible)': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 			'&[data-disabled]': { cursor: 'default', opacity: 0.5 },
 		},
 	}),

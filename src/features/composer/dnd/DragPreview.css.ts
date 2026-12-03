@@ -10,10 +10,10 @@ export const frame = style({
 
 const card = style({
 	boxSizing: 'border-box',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	boxShadow: vars.shadow.md,
-	backgroundColor: vars.palette.contrast_0,
-	color: vars.palette.contrast_1000,
+	backgroundColor: vars.bg.elevated,
+	color: vars.fg.primary,
 });
 
 export const chip = style([
@@ -38,8 +38,8 @@ export const chipIcon = style({
 	width: 28,
 	height: 28,
 	objectFit: 'cover',
-	backgroundColor: vars.palette.contrast_50,
-	color: vars.palette.contrast_700,
+	backgroundColor: vars.bg.muted,
+	color: vars.fg.secondary,
 });
 
 export const chipText = style({

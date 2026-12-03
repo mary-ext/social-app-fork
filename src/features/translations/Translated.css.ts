@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 export const link = style({
@@ -23,7 +23,7 @@ export const box = style({
 	flexDirection: 'column',
 	gap: space.xs,
 	marginBlock: space.sm,
-	border: `1px solid ${colors.borderContrastLow}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.sm,
 	padding: space.md,
 });
@@ -51,12 +51,12 @@ export const dismiss = style({
 export const arrowIcon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const warningIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
 	flexShrink: 0,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

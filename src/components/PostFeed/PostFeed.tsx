@@ -495,7 +495,7 @@ export function PostFeed({
 			case 'description': {
 				return (
 					<div className={css.description}>
-						<RichText color="textContrastHigh" size="md" value={row.value} />
+						<RichText color="primary" size="md" value={row.value} />
 					</div>
 				);
 			}

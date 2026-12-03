@@ -1,7 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
 import { vars } from '#/styles/contract.css';
-import { withAlpha } from '#/styles/functions';
 
 const hairline = style({
 	boxSizing: 'border-box',
@@ -12,19 +11,9 @@ const hairline = style({
 	},
 });
 
-export const mediaBorder = style([
-	hairline,
-	{
-		borderColor: vars.palette.contrast_100,
-		selectors: {
-			'.theme--dark &, .theme--dim &': {
-				borderColor: withAlpha(vars.palette.contrast_300, '60%'),
-			},
-		},
-	},
-]);
+export const mediaBorder = style([hairline, { borderColor: vars.border.media }]);
 
-export const mediaBorderOpaque = style([hairline, { borderColor: vars.palette.contrast_100 }]);
+export const mediaBorderOpaque = style([hairline, { borderColor: vars.border.subtle }]);
 
 export const mediaOverlay = style({
 	position: 'absolute',

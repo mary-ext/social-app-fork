@@ -13,12 +13,12 @@ export const trigger = style({
 	background: 'none',
 	padding: 0,
 	paddingRight: 2,
-	color: vars.palette.yellow,
+	color: vars.warning.solid,
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: { opacity: 0.5 },
 		'&:disabled': { cursor: 'default' },
-		'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: 2 },
+		'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 	},
 });
 
@@ -32,13 +32,13 @@ export const icon = style({
 	width: 64,
 	height: 60,
 	overflow: 'hidden',
-	color: vars.palette.yellow,
+	color: vars.warning.solid,
 });
 
 export const starterPack = style({
 	boxSizing: 'border-box',
 	marginTop: 8,
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 8,
 	padding: 16,
 	width: '100%',

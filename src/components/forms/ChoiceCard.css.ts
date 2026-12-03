@@ -19,9 +19,9 @@ export const card = style({
 	alignItems: 'center',
 	transitionDuration: '100ms',
 	transitionProperty: 'background-color, border-color, box-shadow',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 14,
-	backgroundColor: vars.palette.contrast_0,
+	backgroundColor: vars.bg.base,
 	paddingBlock: 10,
 	paddingRight: 14,
 	paddingLeft: 10,
@@ -29,16 +29,16 @@ export const card = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover(':not([data-checked], [data-disabled])')]: {
-			borderColor: vars.palette.contrast_200,
-			backgroundColor: vars.palette.contrast_25,
+			borderColor: vars.border.default,
+			backgroundColor: vars.bg.subtle,
 		},
 		[checked]: {
-			borderColor: vars.palette.primary_500,
-			boxShadow: `inset 0 0 0 1px ${vars.palette.primary_500}`,
-			backgroundColor: vars.palette.primary_25,
+			borderColor: vars.accent.solid,
+			boxShadow: `inset 0 0 0 1px ${vars.accent.solid}`,
+			backgroundColor: vars.accent.subtle,
 		},
 		'&:has(> input:focus-visible)': {
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: 2,
 		},
 		'&[data-disabled]': {
@@ -57,15 +57,15 @@ export const icon = style({
 	transitionDuration: '100ms',
 	transitionProperty: 'background-color, color',
 	borderRadius: 10,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	padding: (36 - iconSize.lg) / 2,
 	width: 36,
 	height: 36,
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 	selectors: {
 		[`${card}[data-checked] &`]: {
-			backgroundColor: vars.palette.primary_100,
-			color: vars.palette.primary_600,
+			backgroundColor: vars.accent.subtleHover,
+			color: vars.accent.onSubtle,
 		},
 	},
 });
@@ -75,7 +75,7 @@ export const title = style({
 	minWidth: 0,
 	selectors: {
 		[`${card}:not([data-checked]) &`]: {
-			color: vars.palette.contrast_700,
+			color: vars.fg.secondary,
 		},
 		[`${card}[data-checked] &`]: {
 			fontWeight: 600,

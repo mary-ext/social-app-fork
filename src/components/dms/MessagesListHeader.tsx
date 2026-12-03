@@ -58,8 +58,8 @@ export function MessagesListHeader({
 				)
 			) : (
 				<Skeleton.Row align="center" gap="sm">
-					<Skeleton.Circle color="contrast_25" size={PFP_SIZE} />
-					<Skeleton.Text color="contrast_25" size="lg" width={150} />
+					<Skeleton.Circle color="subtle" size={PFP_SIZE} />
+					<Skeleton.Text color="subtle" size="lg" width={150} />
 				</Skeleton.Row>
 			)}
 		</Layout.Header.Outer>
@@ -204,7 +204,7 @@ function GroupHeaderReady({ convo }: { convo: Extract<ConvoWithDetails, { kind: 
 function MuteStatus({ muted }: { muted: boolean }) {
 	return muted ? (
 		<>
-			<Text color="textContrastMedium"> &middot; </Text>
+			<Text color="secondary"> &middot; </Text>
 			<BellOffIcon className={css.bellOffIcon} />
 		</>
 	) : undefined;

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hoverWithin, PRESSING } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
 import { space } from '#/styles/tokens.css';
@@ -36,7 +36,7 @@ export const text = style({
 	flexShrink: 1,
 	selectors: {
 		[hoverWithin(linkBase)]: {
-			textDecorationColor: colors.textContrastMedium,
+			textDecorationColor: vars.fg.secondary,
 			textDecorationLine: 'underline',
 		},
 	},

@@ -2,10 +2,11 @@ import { createVar, fallbackVar, style, styleVariants } from '@vanilla-extract/c
 
 import { typedKeys } from '#/lib/utils/objects';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { components } from '#/styles/layers.css';
 import { recipe } from '#/styles/recipe';
 import { roundToPx } from '#/styles/round';
+import { staticColors } from '#/styles/static';
 import { fontLeading, fontSize, fontWeight, lineHeight } from '#/styles/tokens.css';
 
 const variantsFor = <Scale extends Record<string, number | string>, Property extends string>(
@@ -21,20 +22,18 @@ const variantsFor = <Scale extends Record<string, number | string>, Property ext
 };
 
 const textColors = {
-	text: colors.text,
-	textContrastHigh: colors.textContrastHigh,
-	textContrastLow: colors.textContrastLow,
-	textContrastMedium: colors.textContrastMedium,
-	textLink: colors.textLink,
-
-	white: colors.white,
-	contrast_400: colors.contrast_400,
-	primary_500: colors.primary_500,
-	primary_600: colors.primary_600,
-	primary_900: colors.primary_900,
-	negative_400: colors.negative_400,
-	negative_500: colors.negative_500,
-	negative_600: colors.negative_600,
+	accent: vars.accent.fg,
+	inherit: 'inherit',
+	link: vars.fg.link,
+	muted: vars.fg.muted,
+	negative: vars.negative.fg,
+	onAccent: vars.accent.onSolid,
+	onAccentSubtle: vars.accent.onSubtle,
+	onNegative: vars.negative.onSolid,
+	primary: vars.fg.primary,
+	secondary: vars.fg.secondary,
+	staticWhite: staticColors.white,
+	subtle: vars.fg.subtle,
 };
 
 export const fontSizeVar = createVar();
@@ -65,7 +64,7 @@ export const text = recipe(
 			fontFamily: 'inherit',
 			fontSize: fontSizeScale,
 		},
-		defaultVariants: { color: 'text', leading: 'snug', size: 'md' },
+		defaultVariants: { color: 'primary', leading: 'snug', size: 'md' },
 		variants: {
 			align: { center: { textAlign: 'center' }, left: { textAlign: 'left' }, right: { textAlign: 'right' } },
 			color: variantsFor(textColors, 'color'),

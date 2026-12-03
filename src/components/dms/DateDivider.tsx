@@ -41,7 +41,7 @@ let DateDivider = ({ date: dateStr }: { date: string }): ReactNode => {
 
 	return (
 		<div className={css.root}>
-			<Text color="textContrastMedium" size="xs">
+			<Text color="secondary" size="xs">
 				{m['components.dms.time.dateAtTime']({ date, time })}
 			</Text>
 		</div>

@@ -68,7 +68,7 @@ export function GifPickerFeed({
 	} else if (error && items.length > 0) {
 		footer = (
 			<div className={styles.footer}>
-				<Text size="sm" color="textContrastMedium" align="center">
+				<Text size="sm" color="secondary" align="center">
 					{cleanError(error)}
 				</Text>
 				<Button

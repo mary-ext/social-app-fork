@@ -139,7 +139,7 @@ export function EmojiGrid({
 				{visible.map((row) =>
 					row.type === 'header' ? (
 						<div className={styles.header} key={row.key} style={{ height: row.height, top: row.top }}>
-							<Text size="md_sub" weight="semiBold" color="textContrastMedium">
+							<Text size="md_sub" weight="semiBold" color="secondary">
 								{CATEGORY_LABELS[row.key]!()}
 							</Text>
 						</div>

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 export const root = style({
@@ -12,7 +12,7 @@ export const root = style({
 	marginTop: space.sm,
 	marginInline: space.sm,
 	padding: space.sm,
-	border: `1px solid ${colors.borderContrastHigh}`,
+	border: `1px solid ${vars.border.strong}`,
 	borderRadius: borderRadius.md,
 });
 
@@ -39,5 +39,5 @@ export const cancel = style({
 export const xIcon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textContrastHigh,
+	color: vars.fg.primary,
 });

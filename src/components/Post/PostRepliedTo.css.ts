@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
@@ -14,7 +13,7 @@ export const row = style({
 export const icon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	position: 'relative',
 	top: -1,
 	flexShrink: 0,
@@ -31,7 +30,7 @@ export const loadingName = style({
 	top: 1,
 	left: 2,
 	borderRadius: 6,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	width: 80,
 	height: 8,
 });

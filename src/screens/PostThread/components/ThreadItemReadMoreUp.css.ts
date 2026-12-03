@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { LINEAR_AVI_WIDTH, OUTER_SPACE, REPLY_LINE_WIDTH } from '#/screens/PostThread/const';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hoverWithin } from '#/styles/interaction';
 import { iconSize, space } from '#/styles/tokens.css';
 
@@ -15,7 +15,7 @@ export const iconColumn = style({
 });
 
 export const lineStub = style({
-	backgroundColor: colors.borderContrastMedium,
+	backgroundColor: vars.border.default,
 	width: REPLY_LINE_WIDTH,
 	height: OUTER_SPACE / 2,
 });
@@ -33,13 +33,13 @@ export const link = style({
 export const icon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	selectors: {
 		[hoverWithin(link)]: {
-			color: colors.textContrastHigh,
+			color: vars.fg.primary,
 		},
 		[`${link}:focus-visible &`]: {
-			color: colors.textContrastHigh,
+			color: vars.fg.primary,
 		},
 	},
 });

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space, zIndex } from '#/styles/tokens.css';
 
 const HEADER_HEIGHT = 52;
@@ -10,8 +10,8 @@ export const searchBar = style({
 	position: 'sticky',
 	top: HEADER_HEIGHT,
 	zIndex: zIndex.raised,
-	borderBottom: `1px solid ${colors.borderContrastMedium}`,
-	backgroundColor: colors.bg,
+	borderBottom: `1px solid ${vars.border.default}`,
+	backgroundColor: vars.bg.base,
 	paddingBlock: space.sm,
 	paddingInline: space.md,
 	height: 60,
@@ -71,8 +71,8 @@ export const footer = style({
 	alignItems: 'center',
 	zIndex: zIndex.raised,
 	marginTop: 'auto',
-	borderTop: `1px solid ${colors.borderContrastMedium}`,
-	backgroundColor: colors.bg,
+	borderTop: `1px solid ${vars.border.default}`,
+	backgroundColor: vars.bg.base,
 	paddingTop: space.xl,
 	paddingBottom: `calc(${space.lg}px + env(safe-area-inset-bottom, 0px))`,
 	paddingInline: space.lg,
@@ -93,7 +93,7 @@ export const avatarRing = style({
 	borderWidth: 0.5,
 	borderStyle: 'solid',
 	borderRadius: '50%',
-	borderColor: colors.bg,
+	borderColor: vars.bg.base,
 });
 
 export const helperText = style({

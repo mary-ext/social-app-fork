@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover, hoverWithin } from '#/styles/interaction';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -15,7 +15,7 @@ export const row = style({
 	width: '100%',
 	textAlign: 'start',
 	selectors: {
-		'&:not(:last-child)': { borderBottom: `1px solid ${colors.borderContrastLow}` },
+		'&:not(:last-child)': { borderBottom: `1px solid ${vars.border.subtle}` },
 	},
 });
 
@@ -23,11 +23,11 @@ export const rowInteractive = style({
 	appearance: 'none',
 	border: 'none',
 	background: 'none',
-	color: colors.text,
+	color: vars.fg.primary,
 	font: 'inherit',
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: colors.contrast_25 },
+		[hover()]: { backgroundColor: vars.bg.subtle },
 	},
 });
 
@@ -37,13 +37,13 @@ export const addAvatar = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: avatarSize,
 	height: avatarSize,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 	selectors: {
 		[hoverWithin(rowInteractive)]: {
-			backgroundColor: colors.contrast_50,
+			backgroundColor: vars.bg.muted,
 		},
 	},
 });
@@ -59,29 +59,29 @@ export const check = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.positive_500,
+	backgroundColor: vars.positive.solid,
 	width: 20,
 	height: 20,
-	color: colors.white,
+	color: vars.positive.onSolid,
 });
 
 export const chevron = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 	flexShrink: 0,
 });
 
 export const container = style({
 	display: 'flex',
 	flexDirection: 'column',
-	border: `1px solid ${colors.borderContrastLow}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.lg,
 	overflow: 'hidden',
 });
 
 export const rowActive = style({
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 });
 
 export const addIcon = style({

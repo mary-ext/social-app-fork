@@ -252,7 +252,7 @@ function StarterPackItem({
 							size={24}
 						/>
 						{listItemCount > 4 && (
-							<Text className={css.moreCount} color="textContrastMedium" size="sm">
+							<Text className={css.moreCount} color="secondary" size="sm">
 								{m['components.dialogs.list.moreCount']({ count: listItemCount - 4 })}
 							</Text>
 						)}
@@ -266,7 +266,7 @@ function StarterPackItem({
 				onClick={handleToggleMembership}
 				size="small"
 			>
-				{isPending && <ButtonSpinner color="default" label={m['common.status.saving']()} />}
+				{isPending && <ButtonSpinner label={m['common.status.saving']()} />}
 				<ButtonText>
 					{isSelf
 						? m['components.dialogs.list.owner']()

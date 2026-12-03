@@ -4,7 +4,7 @@ import { vars } from '#/styles/contract.css';
 
 export const error = style({
 	borderRadius: 8,
-	backgroundColor: vars.palette.negative_400,
+	backgroundColor: vars.negative.solid,
 	padding: 12,
 });
 

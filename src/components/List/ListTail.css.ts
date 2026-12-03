@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { borderRadius, space } from '#/styles/tokens.css';
 
@@ -23,7 +23,7 @@ export const frame = recipe(
 				true: {
 					borderTopWidth: 1,
 					borderTopStyle: 'solid',
-					borderTopColor: colors.borderContrastLow,
+					borderTopColor: vars.border.subtle,
 				},
 			},
 		},
@@ -44,7 +44,7 @@ export const errorRow = style({
 	gap: space.md,
 	alignItems: 'center',
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	padding: space.md,
 });
 

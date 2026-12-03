@@ -15,7 +15,7 @@ export const root = style([
 		cursor: 'text',
 		selectors: {
 			'&:disabled': {
-				color: vars.palette.contrast_400,
+				color: vars.fg.subtle,
 				cursor: 'default',
 			},
 		},

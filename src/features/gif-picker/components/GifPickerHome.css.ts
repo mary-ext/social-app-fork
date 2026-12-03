@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -55,16 +55,16 @@ export const category = style({
 	margin: 0,
 	border: 'none',
 	borderRadius: borderRadius.md,
-	backgroundColor: colors.contrast_50,
+	backgroundColor: vars.bg.muted,
 	paddingInline: space.md,
 	minWidth: 0,
 	height: 44,
-	color: colors.textContrastHigh,
+	color: vars.fg.primary,
 	textAlign: 'start',
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: colors.contrast_100 },
-		'&:focus-visible': { outline: `2px solid ${colors.primary_500}`, outlineOffset: 2 },
+		[hover()]: { backgroundColor: vars.bg.mutedHover },
+		'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 	},
 });
 

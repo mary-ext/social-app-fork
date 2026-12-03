@@ -57,7 +57,7 @@ export function LabelsOnMeDialogBody({ handle, labels, type }: LabelsOnMeDialogP
 					</Dialog.Title>
 					<Dialog.Close />
 				</Dialog.TitleRow>
-				<Text color="textContrastMedium">
+				<Text color="secondary">
 					{containsSelfLabel
 						? m['components.moderation.appeal.nonSelfHint']()
 						: m['components.moderation.appeal.theseLabelsHint']()}
@@ -101,7 +101,7 @@ function Label({
 					<Text size="md" weight="semiBold">
 						{strings.name}
 					</Text>
-					<Text color="textContrastMedium">{strings.description}</Text>
+					<Text color="secondary">{strings.description}</Text>
 				</div>
 				{!isSelfLabel && (
 					<Button
@@ -120,10 +120,10 @@ function Label({
 
 			<div className={styles.band}>
 				{isSelfLabel ? (
-					<Text color="textContrastMedium">{m['components.moderation.label.appliedByYou']()}</Text>
+					<Text color="secondary">{m['components.moderation.label.appliedByYou']()}</Text>
 				) : (
 					<div className={styles.sourceRow}>
-						<Text className={styles.sourceText} color="textContrastMedium" numberOfLines={1}>
+						<Text className={styles.sourceText} color="secondary" numberOfLines={1}>
 							<Trans
 								message={m['common.moderation.source']}
 								inputs={{ source: sourceName }}
@@ -141,7 +141,7 @@ function Label({
 							/>
 						</Text>
 						{label.exp && (
-							<Text className={styles.expires} color="textContrastMedium" size="sm">
+							<Text className={styles.expires} color="secondary" size="sm">
 								{m['common.mutedWord.expires'](relativeMessageParts(label.exp, now))}
 							</Text>
 						)}

@@ -25,7 +25,7 @@ export const root = style(
 export const imageClip = style({
 	display: 'block',
 	borderRadius: 'inherit',
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: '100%',
 	height: '100%',
 	overflow: 'hidden',
@@ -62,7 +62,7 @@ export const liveBorder = style({
 	borderWidth: borderWidthVar,
 	borderStyle: 'solid',
 	borderRadius: 'inherit',
-	borderColor: vars.palette.negative_500,
+	borderColor: vars.negative.solid,
 	pointerEvents: 'none',
 });
 
@@ -75,7 +75,7 @@ export const alert = style({
 	justifyContent: 'center',
 	transform: `scale(${alertScaleVar})`,
 	borderRadius: 999,
-	backgroundColor: vars.palette.pink,
+	backgroundColor: vars.negative.solid,
 	width: 16,
 	height: 16,
 });
@@ -94,7 +94,7 @@ export const preview = style({
 	cursor: 'pointer',
 	selectors: {
 		'&:focus-visible': {
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: 2,
 		},
 	},

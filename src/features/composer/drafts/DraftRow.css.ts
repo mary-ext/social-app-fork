@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { mediaBorder } from '#/styles/media-border.css';
 import { recipe } from '#/styles/recipe';
@@ -16,7 +16,7 @@ export const row = recipe(
 		variants: {
 			topBorder: {
 				false: {},
-				true: { borderTop: `1px solid ${colors.borderContrastLow}` },
+				true: { borderTop: `1px solid ${vars.border.subtle}` },
 			},
 		},
 	},
@@ -36,13 +36,13 @@ export const select = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 		'&:disabled': {
 			cursor: 'default',
 		},
 		'&:focus-visible': {
-			outline: `2px solid ${colors.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: -2,
 		},
 	},
@@ -66,7 +66,7 @@ export const line = style({
 	flexGrow: 1,
 	// a one-line post leaves little room under the avatar.
 	minHeight: space.md,
-	backgroundColor: colors.contrast_100,
+	backgroundColor: vars.bg.mutedHover,
 	width: 2,
 });
 
@@ -114,7 +114,7 @@ export const warning = style({
 	flexShrink: 0,
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.negative_500,
+	color: vars.negative.fg,
 });
 
 export const thumbnails = style({
@@ -131,11 +131,11 @@ export const thumbnail = style([
 		flexShrink: 0,
 		placeItems: 'center',
 		borderRadius: borderRadius.sm,
-		backgroundColor: colors.contrast_25,
+		backgroundColor: vars.bg.subtle,
 		width: 64,
 		height: 64,
 		overflow: 'hidden',
-		color: colors.textContrastMedium,
+		color: vars.fg.secondary,
 	},
 ]);
 

@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { iconSize } from '#/styles/tokens.css';
@@ -15,14 +14,14 @@ export const button = style({
 	marginTop: 1,
 	border: 'none',
 	borderRadius: 0,
-	backgroundColor: vars.palette.contrast_0,
+	backgroundColor: vars.bg.base,
 	padding: '12px 20px',
 	width: '100%',
 	textAlign: 'left',
 	color: 'inherit',
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.palette.contrast_50 },
+		[hover()]: { backgroundColor: vars.bg.muted },
 	},
 });
 
@@ -34,5 +33,5 @@ export const label = style({
 export const arrowRotateCounterClockwiseIcon = style({
 	width: iconSize.md,
 	height: iconSize.md,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

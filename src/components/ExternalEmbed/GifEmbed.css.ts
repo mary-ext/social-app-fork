@@ -4,6 +4,7 @@ import { MAX_MEDIA_HEIGHT } from '#/components/Post/Embed/media-constants';
 
 import { vars } from '#/styles/contract.css';
 import { mediaBorder } from '#/styles/media-border.css';
+import { staticColors } from '#/styles/static';
 import { borderRadius } from '#/styles/tokens.css';
 
 export const ratioVar = createVar();
@@ -40,7 +41,7 @@ export const box = style([
 		overflow: 'hidden',
 		selectors: {
 			[`&:has(${playButton}:focus-visible)`]: {
-				outline: `2px solid ${vars.palette.primary_500}`,
+				outline: `2px solid ${vars.border.focus}`,
 				outlineOffset: -2,
 			},
 		},
@@ -68,10 +69,7 @@ const dimBase = style({
 	bottom: 0,
 	left: 0,
 	zIndex: 1,
-	selectors: {
-		'.theme--light &': { backgroundColor: vars.palette.contrast_975 },
-		'.theme--dark &, .theme--dim &': { backgroundColor: vars.palette.contrast_0 },
-	},
+	backgroundColor: staticColors.black,
 });
 
 export const dimInner = style([dimBase, { opacity: 0.2 }]);
@@ -101,7 +99,7 @@ export const altBadge = style([
 		border: 0,
 		cursor: 'pointer',
 		selectors: {
-			'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: -2 },
+			'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -2 },
 		},
 	},
 ]);

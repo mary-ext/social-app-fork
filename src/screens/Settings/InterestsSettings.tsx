@@ -50,7 +50,7 @@ export function InterestsSettingsScreen() {
 			</Layout.Header.Outer>
 			<Layout.Content>
 				<div className={styles.body}>
-					<Text color="textContrastMedium" size="md_sub">
+					<Text color="secondary" size="md_sub">
 						{m['screens.settings.interests.helpHint']()}
 					</Text>
 

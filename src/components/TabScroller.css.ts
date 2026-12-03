@@ -1,6 +1,5 @@
 import { createVar, style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { withAlpha } from '#/styles/functions';
 import { hover } from '#/styles/interaction';
@@ -34,9 +33,9 @@ export const scroller = style({
 });
 
 const activeColors = {
-	borderColor: vars.palette.primary_500,
-	backgroundColor: vars.palette.primary_500,
-	color: vars.palette.white,
+	borderColor: vars.accent.solid,
+	backgroundColor: vars.accent.solid,
+	color: vars.accent.onSolid,
 };
 
 export const tab = recipe(
@@ -49,21 +48,21 @@ export const tab = recipe(
 			gap: space.sm,
 			alignItems: 'center',
 			margin: 0,
-			border: `1px solid ${colors.borderContrastMedium}`,
+			border: `1px solid ${vars.border.default}`,
 			borderRadius: borderRadius.full,
-			backgroundColor: colors.bg,
+			backgroundColor: vars.bg.base,
 			paddingBlock: 0,
 			paddingInline: space.lg,
 			height: 33,
 			whiteSpace: 'nowrap',
-			color: colors.textContrastMedium,
+			color: vars.fg.secondary,
 			cursor: 'pointer',
 			selectors: {
 				'&:focus-visible': {
-					outline: `2px solid ${colors.primary_500}`,
+					outline: `2px solid ${vars.border.focus}`,
 					outlineOffset: -2,
 				},
-				[hover(':not(:disabled):not([data-active])')]: { backgroundColor: colors.contrast_50 },
+				[hover(':not(:disabled):not([data-active])')]: { backgroundColor: vars.bg.muted },
 				'&:disabled': { cursor: 'default', opacity: 0.5 },
 			},
 		},
@@ -99,14 +98,14 @@ export const edge = style({
 		'&[data-side="left"]': {
 			left: 0,
 			justifyContent: 'flex-start',
-			background: `linear-gradient(to right, ${colors.bg} 0%, ${colors.bg} 70%, ${withAlpha(colors.bg, '0%')} 100%)`,
+			background: `linear-gradient(to right, ${vars.bg.base} 0%, ${vars.bg.base} 70%, ${withAlpha(vars.bg.base, '0%')} 100%)`,
 			paddingRight: space.md,
 			paddingLeft: gutterVar,
 		},
 		'&[data-side="right"]': {
 			right: 0,
 			justifyContent: 'flex-end',
-			background: `linear-gradient(to left, ${colors.bg} 0%, ${colors.bg} 70%, ${withAlpha(colors.bg, '0%')} 100%)`,
+			background: `linear-gradient(to left, ${vars.bg.base} 0%, ${vars.bg.base} 70%, ${withAlpha(vars.bg.base, '0%')} 100%)`,
 			paddingRight: gutterVar,
 			paddingLeft: space.md,
 		},
@@ -119,7 +118,7 @@ export const edge = style({
 });
 
 export const arrow = style({
-	borderColor: colors.borderContrastLow,
+	borderColor: vars.border.subtle,
 	selectors: {
 		[`${edge}[data-visible] &`]: { pointerEvents: 'auto' },
 	},

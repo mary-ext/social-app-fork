@@ -149,7 +149,7 @@ const DialogInner = ({ close, payload }: { close: () => void; payload: AiProvide
 						value={draft}
 					/>
 				</TextField.Root>
-				<Text color="textContrastMedium" size="sm">
+				<Text color="secondary" size="sm">
 					{m['screens.settings.ai.apiKey.dialogHint']()}
 				</Text>
 			</Stack>

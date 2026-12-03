@@ -7,7 +7,7 @@ import { vars } from '#/styles/contract.css';
 // rather than scrolling the toolbar out of reach — which only starts below roughly 700px of window height.
 export const viewport = style({
 	flex: '0 1 auto',
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	aspectRatio: '1',
 	width: '100%',
 	minHeight: 0,

@@ -49,7 +49,7 @@ export const dropLine = style({
 	position: 'absolute',
 	zIndex: 1,
 	borderRadius: DROP_LINE_THICKNESS,
-	backgroundColor: vars.palette.primary_500,
+	backgroundColor: vars.accent.solid,
 	pointerEvents: 'none',
 });
 

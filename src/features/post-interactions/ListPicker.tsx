@@ -78,7 +78,7 @@ export function ListPicker({
 			<Picker.List
 				header={
 					<>
-						<Text className={styles.hint} color="textContrastMedium" size="md_sub">
+						<Text className={styles.hint} color="secondary" size="md_sub">
 							{m['components.dialogs.reply.listsDescription']()}
 						</Text>
 						{status}

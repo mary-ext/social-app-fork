@@ -1,6 +1,6 @@
 import { createVar, globalStyle, style, styleVariants } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { HOVER, MOUSE, PRESSED, TOUCH } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
@@ -10,13 +10,13 @@ const AVATAR_COLUMN = 48;
 export const rowBg = createVar();
 
 export const root = style({
-	vars: { [rowBg]: colors.contrast_0 },
+	vars: { [rowBg]: vars.bg.base },
 	position: 'relative',
 	backgroundColor: rowBg,
 	selectors: {
 		[`&:has(a${PRESSED}), &:has(a:focus-visible), ${MOUSE} &${HOVER}`]: {
 			vars: {
-				[rowBg]: colors.contrast_25,
+				[rowBg]: vars.bg.subtle,
 			},
 		},
 	},
@@ -26,19 +26,19 @@ export const tone = styleVariants({
 	default: {},
 	selected: {
 		vars: {
-			[rowBg]: colors.contrast_50,
+			[rowBg]: vars.bg.muted,
 		},
 		selectors: {
 			[`&:has(a${PRESSED}), &:has(a:focus-visible), ${MOUSE} &${HOVER}`]: {
 				vars: {
-					[rowBg]: colors.contrast_50,
+					[rowBg]: vars.bg.muted,
 				},
 			},
 		},
 	},
 	unread: {
 		vars: {
-			[rowBg]: colors.primary_25,
+			[rowBg]: vars.bg.unread,
 		},
 	},
 });
@@ -48,7 +48,7 @@ export const link = style({
 	inset: 0,
 	zIndex: 1,
 	':focus-visible': {
-		outline: `2px solid ${colors.primary_500}`,
+		outline: `2px solid ${vars.border.focus}`,
 		outlineOffset: -2,
 	},
 });
@@ -100,7 +100,7 @@ export const timestamp = style({
 export const mutedIcon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	flexShrink: 0,
 	marginLeft: space.sm,
 });
@@ -111,12 +111,12 @@ export const unreadDot = recipe(
 			flexShrink: 0,
 			marginLeft: 6,
 			borderRadius: borderRadius.full,
-			backgroundColor: colors.primary_500,
+			backgroundColor: vars.accent.solid,
 			width: 8,
 			height: 8,
 		},
 		variants: {
-			dim: { true: { backgroundColor: colors.contrast_200 } },
+			dim: { true: { backgroundColor: vars.border.default } },
 		},
 	},
 	{ debugId: 'unreadDot' },
@@ -131,10 +131,10 @@ export const lastMessageIcon = style({
 	marginRight: 2,
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.contrast_700,
+	color: vars.fg.secondary,
 });
 
-export const lastMessageIconUnread = style({ color: colors.contrast_900 });
+export const lastMessageIconUnread = style({ color: vars.fg.primary });
 
 export const postAlerts = style({
 	paddingBottom: space._2xs,

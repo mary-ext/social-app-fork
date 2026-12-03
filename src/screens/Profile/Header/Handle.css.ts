@@ -18,7 +18,7 @@ export const followsYou = style({
 	display: 'flex',
 	flexShrink: 0,
 	borderRadius: 4,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	paddingBlock: 4,
 	paddingInline: 8,
 });

@@ -103,7 +103,7 @@ function Heading({ children }: { children?: ReactNode }) {
 				<Dialog.Title>{m['components.dms.report.submitted']()}</Dialog.Title>
 				<Dialog.Close />
 			</Dialog.TitleRow>
-			<Text color="textContrastMedium" size="md">
+			<Text color="secondary" size="md">
 				{m['components.dms.report.received']()}
 			</Text>
 			{children}
@@ -179,7 +179,7 @@ function DoneStep({
 		<Stack gap="_2xl">
 			<Heading>
 				{isGroupOwner(convo, profile.did) && (
-					<Text color="textContrastMedium" size="md">
+					<Text color="secondary" size="md">
 						{m['components.dms.afterReport.ownerNote']({ handle: handleText })}
 					</Text>
 				)}

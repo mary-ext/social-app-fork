@@ -47,7 +47,7 @@ function KeybindSection({
 	return (
 		<section>
 			<h3 className={styles.sectionHeader({ topBorder })}>
-				<Text color="textContrastMedium" size="md_sub" weight="medium">
+				<Text color="secondary" size="md_sub" weight="medium">
 					{titleText}
 				</Text>
 			</h3>
@@ -65,7 +65,7 @@ function KeybindSection({
 									// sequence prefixes distinguish repeated keys
 									<Fragment key={keybind.keys.slice(0, idx + 1).join(' ')}>
 										{idx > 0 && (
-											<Text color="textContrastMedium" size="sm">
+											<Text color="secondary" size="sm">
 												{m['components.dialogs.keybinds.then']()}
 											</Text>
 										)}

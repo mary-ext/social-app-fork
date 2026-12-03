@@ -1,11 +1,11 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, space } from '#/styles/tokens.css';
 
 export const frame = style({
 	position: 'relative',
-	backgroundColor: colors.bg,
+	backgroundColor: vars.bg.base,
 });
 
 export const avatarAnchor = style({
@@ -22,8 +22,8 @@ export const avatarRing = style({
 	borderWidth: 2,
 	borderStyle: 'solid',
 	borderRadius: borderRadius.full,
-	borderColor: colors.bg,
-	backgroundColor: colors.bg,
+	borderColor: vars.bg.base,
+	backgroundColor: vars.bg.base,
 	width: 94,
 	height: 94,
 });
@@ -47,7 +47,7 @@ export const buttonRow = style({
 export const actionPill = style({
 	flexShrink: 0,
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.contrast_50,
+	backgroundColor: vars.bg.muted,
 	width: 132,
 	height: 33,
 });

@@ -21,11 +21,9 @@ export const backdrop = style(
 		transitionProperty: 'opacity',
 		transitionTimingFunction: swipeEase,
 		opacity: `calc(1 - var(${swipeProgress}))`,
+		backgroundColor: vars.bg.drawerBackdrop,
 		minHeight: '100dvh',
 		selectors: {
-			'.theme--light &': { backgroundColor: 'rgba(0, 57, 117, 0.1)' },
-			'.theme--dark &': { backgroundColor: 'rgba(1, 82, 168, 0.1)' },
-			'.theme--dim &': { backgroundColor: 'rgba(10, 13, 16, 0.8)' },
 			'&[data-swiping]': { transitionDuration: '0ms' },
 			'&[data-closed]': { opacity: 0, transitionDuration: exitDuration },
 		},
@@ -53,8 +51,8 @@ export const popup = style(
 		transition: `transform 450ms ${swipeEase}`,
 		marginLeft: `calc(-1 * ${bleed})`,
 		outline: 0,
-		borderRight: `1px solid ${vars.palette.contrast_100}`,
-		backgroundColor: vars.palette.contrast_0,
+		borderRight: `1px solid ${vars.border.subtle}`,
+		backgroundColor: vars.bg.elevated,
 		paddingLeft: bleed,
 		width: `calc(330px + ${bleed})`,
 		maxWidth: `calc(80% + ${bleed})`,
@@ -124,7 +122,7 @@ export const dividerTop = style({
 	marginTop: space.xl,
 	marginBottom: space.sm,
 	marginInline: space.xl,
-	backgroundColor: vars.palette.contrast_100,
+	backgroundColor: vars.bg.mutedHover,
 	height: 1,
 });
 
@@ -140,11 +138,11 @@ export const menuItem = style(
 		paddingInline: space.xl,
 		width: '100%',
 		textAlign: 'left',
-		color: vars.palette.contrast_1000,
+		color: vars.fg.primary,
 		cursor: 'pointer',
 		selectors: {
 			[`${MOUSE} &${HOVER}, &:focus-visible, ${PRESSING}`]: {
-				backgroundColor: vars.palette.contrast_25,
+				backgroundColor: vars.bg.subtle,
 			},
 			'&:focus-visible': { outline: 'none' },
 		},

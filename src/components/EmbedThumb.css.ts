@@ -33,8 +33,8 @@ export const fallback = style({
 	inset: 0,
 	alignItems: 'center',
 	justifyContent: 'center',
-	backgroundColor: vars.palette.contrast_25,
-	color: vars.palette.contrast_400,
+	backgroundColor: vars.bg.subtle,
+	color: vars.fg.subtle,
 });
 
 export const imageIcon = style({

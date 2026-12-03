@@ -25,7 +25,7 @@ export function PostHeader({ postId }: { postId: string }) {
 
 	return (
 		<div className={css.root}>
-			<Text color="textContrastHigh" size="md" weight="semiBold" numberOfLines={1}>
+			<Text color="primary" size="md" weight="semiBold" numberOfLines={1}>
 				{profile?.handle}
 			</Text>
 			{profile && <ProfileBadges className={css.badges} profile={profile} size="sm" />}

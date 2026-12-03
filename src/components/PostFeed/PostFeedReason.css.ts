@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 export const includeReason = style({
 	display: 'flex',
@@ -9,7 +9,7 @@ export const includeReason = style({
 	alignItems: 'center',
 	marginBottom: 2,
 	marginLeft: (13 + 4) * -1,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const reasonIcon = style({
@@ -17,4 +17,4 @@ export const reasonIcon = style({
 	height: 13,
 });
 
-export const reasonIconPlaceholder = style([reasonIcon, { color: colors.contrast_50 }]);
+export const reasonIconPlaceholder = style([reasonIcon, { color: vars.bg.muted }]);

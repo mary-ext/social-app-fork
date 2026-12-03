@@ -146,7 +146,7 @@ function MessageInputPostEmbed({ uri, onRemove }: { uri: ResourceUri; onRemove: 
 		case 'error': {
 			return (
 				<SimpleContainer onRemove={onRemove}>
-					<Text align="center" className={css.italic} color="textContrastMedium">
+					<Text align="center" className={css.italic} color="secondary">
 						{m['screens.messages.composer.embed.fetchError']()}
 					</Text>
 				</SimpleContainer>
@@ -184,7 +184,7 @@ function MessageInputPostEmbed({ uri, onRemove }: { uri: ResourceUri; onRemove: 
 							<RichText
 								enableTags
 								value={rt}
-								color="textContrastHigh"
+								color="primary"
 								size="sm"
 								authorHandle={post.author.handle}
 								numberOfLines={3}

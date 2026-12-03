@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 import { row } from './MemberPicker.css';
@@ -33,7 +33,7 @@ export const newGroupChatIcon = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.contrast_50,
+	backgroundColor: vars.bg.muted,
 	width: 40,
 	height: 40,
 });
@@ -56,17 +56,17 @@ export const groupNameSection = style({
 });
 
 export const error = style({
-	color: colors.negative_400,
+	color: vars.negative.fg,
 });
 
 export const personGroupIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const chevronRightIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

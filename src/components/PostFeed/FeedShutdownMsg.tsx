@@ -96,7 +96,7 @@ export function FeedShutdownMsg({ feedUri, topBorder = false }: { feedUri: strin
 						variant="outline"
 					>
 						<ButtonText>{m['view.posts.feed.remove.label']()}</ButtonText>
-						{isRemovePending && <ButtonSpinner color="default" label={m['common.status.saving']()} />}
+						{isRemovePending && <ButtonSpinner label={m['common.status.saving']()} />}
 					</Button>
 					{!hasDiscoverPinned && (
 						<Button
@@ -107,7 +107,7 @@ export function FeedShutdownMsg({ feedUri, topBorder = false }: { feedUri: strin
 							variant="solid"
 						>
 							<ButtonText>{m['view.posts.feed.replace.label']()}</ButtonText>
-							{isReplacePending && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+							{isReplacePending && <ButtonSpinner label={m['common.status.saving']()} />}
 						</Button>
 					)}
 				</div>

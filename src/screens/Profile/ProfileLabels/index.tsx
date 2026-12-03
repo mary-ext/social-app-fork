@@ -130,7 +130,7 @@ function LabelerActions({ labeler }: { labeler: AppBskyLabelerDefs.LabelerViewDe
 					onClick={() => onRequestToggle(true)}
 					size="small"
 				>
-					{isPending && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+					{isPending && <ButtonSpinner label={m['common.status.saving']()} />}
 					<ButtonText>{m['screens.profile.labeler.action.subscribe']()}</ButtonText>
 				</Button>
 			)}
@@ -223,7 +223,7 @@ function LabelerDetails({ labeler }: { labeler: AppBskyLabelerDefs.LabelerViewDe
 						<Text numberOfLines={2} size="xl" weight="semiBold">
 							{profileDisplayName(creator)}
 						</Text>
-						<Text color="textContrastMedium" numberOfLines={1}>
+						<Text color="secondary" numberOfLines={1}>
 							{`@${creator.handle}`}
 						</Text>
 					</div>
@@ -238,7 +238,7 @@ function LabelerDetails({ labeler }: { labeler: AppBskyLabelerDefs.LabelerViewDe
 				{creator.viewer?.blocking ? (
 					<div className={css.blockHint}>
 						<CircleInfo className={css.circleInfoIcon} />
-						<Text size="md_sub" color="textContrastMedium">
+						<Text size="md_sub" color="secondary">
 							{m['screens.profile.labeler.blockHint']()}
 						</Text>
 					</div>
@@ -246,11 +246,11 @@ function LabelerDetails({ labeler }: { labeler: AppBskyLabelerDefs.LabelerViewDe
 			</div>
 			<div className={css.settingsSection}>
 				{!hasValues ? (
-					<Text size="md_sub" color="textContrastMedium">
+					<Text size="md_sub" color="secondary">
 						{m['screens.profile.labeler.noLabelsDeclared']()}
 					</Text>
 				) : !isSubscribed ? (
-					<Text size="md_sub" color="textContrastMedium">
+					<Text size="md_sub" color="secondary">
 						{m['screens.profile.labeler.subscribePrompt']({ handle: creator.handle })}
 					</Text>
 				) : null}
@@ -317,7 +317,7 @@ function LikeRow({ labeler }: { labeler: AppBskyLabelerDefs.LabelerViewDetailed 
 				{likeUri ? <HeartFilled className={css.heartFilledIcon} /> : <Heart className={css.heartIcon} />}
 			</Button>
 			<InlineLinkText
-				color="textContrastMedium"
+				color="secondary"
 				label={m['screens.profile.feed.likes.count']({ count: likeCount })}
 				size="sm"
 				to={{ name: 'ProfileLabelerLikedBy', actor: labeler.creator.did }}

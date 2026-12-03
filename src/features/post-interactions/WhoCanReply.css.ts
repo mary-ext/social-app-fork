@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { HOVER, MOUSE, PRESSED } from '#/styles/interaction';
 import { iconSize, space } from '#/styles/tokens.css';
 
@@ -14,13 +14,13 @@ export const trigger = style({
 	border: 'none',
 	background: 'none',
 	padding: 0,
-	color: colors.contrast_400,
+	color: vars.fg.subtle,
 	font: 'inherit',
 	cursor: 'pointer',
 });
 
 export const triggerAuthor = style({
-	color: colors.textLink,
+	color: vars.fg.link,
 });
 
 export const label = style({

@@ -46,7 +46,7 @@ function ShareDialogInner({ handle, link, starterPack }: Props) {
 					<Dialog.Close />
 				</Dialog.TitleRow>
 
-				<Text color="textContrastMedium">{m['components.starterPack.share.message']()}</Text>
+				<Text color="secondary">{m['components.starterPack.share.message']()}</Text>
 			</Stack>
 
 			<EmbedThumb frameClassName={styles.card} src={imageUrl} />

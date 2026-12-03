@@ -28,11 +28,11 @@ export const row = style({
 	paddingInline: rowInsetPadding,
 	width: '100%',
 	textAlign: 'start',
-	color: vars.palette.contrast_1000,
+	color: vars.fg.primary,
 	cursor: 'default',
 	userSelect: 'none',
 	selectors: {
-		'&[data-highlighted]': { backgroundColor: vars.palette.contrast_25 },
+		'&[data-highlighted]': { backgroundColor: vars.bg.subtle },
 	},
 });
 
@@ -45,7 +45,7 @@ export const icon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
 	paddingBlock: (20 - 16) / 2,
-	color: vars.palette.contrast_500,
+	color: vars.fg.muted,
 });
 
 export const label = style({

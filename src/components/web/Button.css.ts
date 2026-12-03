@@ -5,6 +5,7 @@ import { hover } from '#/styles/interaction';
 import { components } from '#/styles/layers.css';
 import { recipe } from '#/styles/recipe';
 import { roundToPx } from '#/styles/round';
+import { staticColors } from '#/styles/static';
 import { fontSize, fontWeight, iconSize, lineHeight } from '#/styles/tokens.css';
 
 const HOVER = hover(':not(:disabled)');
@@ -13,6 +14,15 @@ export const SCRIM_BACKGROUND = 'rgba(0, 0, 0, 0.5)';
 
 /** round button dimensions in pixels, by size. */
 export const ROUND_SIZE = { large: 44, small: 33, tiny: 25 };
+
+/** per-button override for `secondary_inverted` idle background. */
+export const invertedBgVar = createVar();
+
+/** per-button override for `secondary_inverted` hover background. */
+export const invertedHoverBgVar = createVar();
+
+/** per-button override for `secondary_inverted` foreground. */
+export const invertedFgVar = createVar();
 
 const fontSizeVar = createVar();
 const fontSizeScale = fallbackVar(fontSizeVar, fontSize.md_sub);
@@ -41,7 +51,7 @@ export const button = recipe(
 			cursor: 'pointer',
 			selectors: {
 				'&:disabled': { opacity: 0.5, cursor: 'default' },
-				'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: 2 },
+				'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 			},
 		},
 		defaultVariants: { color: 'primary', shape: 'default', size: 'small', variant: 'solid' },
@@ -67,7 +77,7 @@ export const button = recipe(
 				// translucent dark treatment for buttons floating over media (banners, images)
 				scrim: {
 					backgroundColor: SCRIM_BACKGROUND,
-					color: vars.palette.white,
+					color: staticColors.white,
 					selectors: { [HOVER]: { backgroundColor: 'rgba(0, 0, 0, 0.75)' } },
 				},
 				solid: {},
@@ -78,15 +88,10 @@ export const button = recipe(
 				color: 'negative',
 				variant: 'solid',
 				style: {
-					backgroundColor: vars.palette.negative_500,
-					color: vars.palette.white,
+					backgroundColor: vars.negative.solid,
+					color: vars.negative.onSolid,
 					selectors: {
-						[HOVER]: { backgroundColor: vars.palette.negative_600 },
-						'&:disabled': {
-							opacity: 1,
-							backgroundColor: vars.palette.negative_700,
-							color: vars.palette.negative_300,
-						},
+						[HOVER]: { backgroundColor: vars.negative.solidHover },
 					},
 				},
 			},
@@ -94,15 +99,10 @@ export const button = recipe(
 				color: 'primary',
 				variant: 'solid',
 				style: {
-					backgroundColor: vars.palette.primary_500,
-					color: vars.palette.white,
+					backgroundColor: vars.accent.solid,
+					color: vars.accent.onSolid,
 					selectors: {
-						[HOVER]: { backgroundColor: vars.palette.primary_600 },
-						'&:disabled': {
-							opacity: 1,
-							backgroundColor: vars.palette.primary_200,
-							color: vars.palette.contrast_0,
-						},
+						[HOVER]: { backgroundColor: vars.accent.solidHover },
 					},
 				},
 			},
@@ -110,11 +110,10 @@ export const button = recipe(
 				color: 'secondary',
 				variant: 'solid',
 				style: {
-					backgroundColor: vars.palette.contrast_50,
-					color: vars.palette.contrast_700,
+					backgroundColor: vars.bg.muted,
+					color: vars.fg.secondary,
 					selectors: {
-						[HOVER]: { backgroundColor: vars.palette.contrast_100 },
-						'&:disabled': { opacity: 1, color: vars.palette.contrast_300 },
+						[HOVER]: { backgroundColor: vars.bg.mutedHover },
 					},
 				},
 			},
@@ -122,15 +121,10 @@ export const button = recipe(
 				color: 'secondary_inverted',
 				variant: 'solid',
 				style: {
-					backgroundColor: vars.palette.contrast_900,
-					color: vars.palette.contrast_0,
+					backgroundColor: fallbackVar(invertedBgVar, vars.inverted.solid),
+					color: fallbackVar(invertedFgVar, vars.inverted.onSolid),
 					selectors: {
-						[HOVER]: { backgroundColor: vars.palette.contrast_975 },
-						'&:disabled': {
-							opacity: 1,
-							backgroundColor: vars.palette.contrast_600,
-							color: vars.palette.contrast_300,
-						},
+						[HOVER]: { backgroundColor: fallbackVar(invertedHoverBgVar, vars.inverted.solidHover) },
 					},
 				},
 			},
@@ -138,11 +132,10 @@ export const button = recipe(
 				color: 'negative_subtle',
 				variant: 'solid',
 				style: {
-					backgroundColor: vars.palette.negative_50,
-					color: vars.palette.negative_600,
+					backgroundColor: vars.negative.subtle,
+					color: vars.negative.onSubtle,
 					selectors: {
-						[HOVER]: { backgroundColor: vars.palette.negative_100 },
-						'&:disabled': { opacity: 1, color: vars.palette.negative_200 },
+						[HOVER]: { backgroundColor: vars.negative.subtleHover },
 					},
 				},
 			},
@@ -150,11 +143,10 @@ export const button = recipe(
 				color: 'primary_subtle',
 				variant: 'solid',
 				style: {
-					backgroundColor: vars.palette.primary_50,
-					color: vars.palette.primary_600,
+					backgroundColor: vars.accent.subtle,
+					color: vars.accent.onSubtle,
 					selectors: {
-						[HOVER]: { backgroundColor: vars.palette.primary_100 },
-						'&:disabled': { opacity: 1, color: vars.palette.primary_200 },
+						[HOVER]: { backgroundColor: vars.accent.subtleHover },
 					},
 				},
 			},
@@ -163,8 +155,8 @@ export const button = recipe(
 				variant: 'ghost',
 				style: {
 					backgroundColor: 'transparent',
-					color: vars.palette.negative_600,
-					selectors: { [HOVER]: { backgroundColor: vars.palette.negative_100 } },
+					color: vars.negative.fg,
+					selectors: { [HOVER]: { backgroundColor: vars.negative.subtleHover } },
 				},
 			},
 			{
@@ -172,8 +164,8 @@ export const button = recipe(
 				variant: 'ghost',
 				style: {
 					backgroundColor: 'transparent',
-					color: vars.palette.primary_600,
-					selectors: { [HOVER]: { backgroundColor: vars.palette.primary_100 } },
+					color: vars.accent.fg,
+					selectors: { [HOVER]: { backgroundColor: vars.accent.subtleHover } },
 				},
 			},
 			{
@@ -181,68 +173,68 @@ export const button = recipe(
 				variant: 'ghost',
 				style: {
 					backgroundColor: 'transparent',
-					color: vars.palette.contrast_600,
-					selectors: { [HOVER]: { backgroundColor: vars.palette.contrast_50 } },
+					color: vars.fg.secondary,
+					selectors: { [HOVER]: { backgroundColor: vars.bg.muted } },
 				},
 			},
 			{
 				color: 'negative',
 				variant: 'outline',
 				style: {
-					border: `1px solid ${vars.palette.negative_500}`,
-					backgroundColor: vars.palette.contrast_0,
-					color: vars.palette.negative_600,
-					selectors: { [HOVER]: { backgroundColor: vars.palette.negative_50 } },
+					border: `1px solid ${vars.negative.solid}`,
+					backgroundColor: vars.bg.base,
+					color: vars.negative.fg,
+					selectors: { [HOVER]: { backgroundColor: vars.negative.subtle } },
 				},
 			},
 			{
 				color: 'negative_subtle',
 				variant: 'outline',
 				style: {
-					border: `1px solid ${vars.palette.negative_500}`,
-					backgroundColor: vars.palette.contrast_0,
-					color: vars.palette.negative_600,
-					selectors: { [HOVER]: { backgroundColor: vars.palette.negative_50 } },
+					border: `1px solid ${vars.negative.solid}`,
+					backgroundColor: vars.bg.base,
+					color: vars.negative.fg,
+					selectors: { [HOVER]: { backgroundColor: vars.negative.subtle } },
 				},
 			},
 			{
 				color: 'primary',
 				variant: 'outline',
 				style: {
-					border: `1px solid ${vars.palette.primary_500}`,
-					backgroundColor: vars.palette.contrast_0,
-					color: vars.palette.primary_600,
-					selectors: { [HOVER]: { backgroundColor: vars.palette.primary_50 } },
+					border: `1px solid ${vars.accent.solid}`,
+					backgroundColor: vars.bg.base,
+					color: vars.accent.fg,
+					selectors: { [HOVER]: { backgroundColor: vars.accent.subtle } },
 				},
 			},
 			{
 				color: 'primary_subtle',
 				variant: 'outline',
 				style: {
-					border: `1px solid ${vars.palette.primary_500}`,
-					backgroundColor: vars.palette.contrast_0,
-					color: vars.palette.primary_600,
-					selectors: { [HOVER]: { backgroundColor: vars.palette.primary_50 } },
+					border: `1px solid ${vars.accent.solid}`,
+					backgroundColor: vars.bg.base,
+					color: vars.accent.fg,
+					selectors: { [HOVER]: { backgroundColor: vars.accent.subtle } },
 				},
 			},
 			{
 				color: 'secondary',
 				variant: 'outline',
 				style: {
-					border: `1px solid ${vars.palette.contrast_300}`,
-					backgroundColor: vars.palette.contrast_0,
-					color: vars.palette.contrast_600,
-					selectors: { [HOVER]: { backgroundColor: vars.palette.contrast_50 } },
+					border: `1px solid ${vars.border.strong}`,
+					backgroundColor: vars.bg.base,
+					color: vars.fg.secondary,
+					selectors: { [HOVER]: { backgroundColor: vars.bg.muted } },
 				},
 			},
 			{
 				color: 'secondary_inverted',
 				variant: 'outline',
 				style: {
-					border: `1px solid ${vars.palette.contrast_300}`,
-					backgroundColor: vars.palette.contrast_0,
-					color: vars.palette.contrast_600,
-					selectors: { [HOVER]: { backgroundColor: vars.palette.contrast_50 } },
+					border: `1px solid ${vars.border.strong}`,
+					backgroundColor: vars.bg.base,
+					color: vars.fg.secondary,
+					selectors: { [HOVER]: { backgroundColor: vars.bg.muted } },
 				},
 			},
 			{

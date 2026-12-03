@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius } from '#/styles/tokens.css';
 
 export const logo = style({
@@ -15,7 +15,7 @@ const pill = style({
 	maxWidth: '100%',
 	paddingBlock: 6,
 	paddingLeft: 10,
-	color: colors.text,
+	color: vars.fg.primary,
 });
 
 export const linkPill = style([pill, { paddingRight: 10 }]);

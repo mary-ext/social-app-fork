@@ -75,7 +75,7 @@ export function MessagesListGroupInfoPanel({
 			<div className={css.root}>
 				<AvatarBubbles animate={true} profiles={convo.members} />
 				{convo.details.name ? (
-					<Text className={css.name} color="text" size="_2xl" weight="bold">
+					<Text className={css.name} color="primary" size="_2xl" weight="bold">
 						{convo.details.name}
 					</Text>
 				) : null}
@@ -83,7 +83,7 @@ export function MessagesListGroupInfoPanel({
 					<Text
 						align="center"
 						className={clsx(css.names, !showButtons && css.namesBottom)}
-						color="textContrastHigh"
+						color="primary"
 						size="sm"
 					>
 						{names}

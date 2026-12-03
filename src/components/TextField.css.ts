@@ -42,30 +42,30 @@ export const input = style(
 		outline: 'none',
 		border: `${borderWidth}px solid transparent`,
 		borderRadius: 10,
-		backgroundColor: vars.palette.contrast_50,
+		backgroundColor: vars.bg.muted,
 		paddingBlock,
 		paddingInline: 15,
 		width: '100%',
 		lineHeight,
-		color: vars.palette.contrast_1000,
+		color: vars.fg.primary,
 		fontFamily: 'inherit',
 		fontSize: fontSize.md,
 		selectors: {
-			'&::placeholder': { color: vars.palette.contrast_500 },
+			'&::placeholder': { color: vars.fg.muted },
 			'&:disabled': { opacity: 0.5, cursor: 'default' },
-			[hover(':not(:focus)')]: { borderColor: vars.palette.contrast_100 },
-			'&:focus': { borderColor: vars.palette.primary_500, backgroundColor: vars.palette.primary_25 },
+			[hover(':not(:focus)')]: { borderColor: vars.border.subtle },
+			'&:focus': { borderColor: vars.border.focus, backgroundColor: vars.accent.subtle },
 		},
 	}),
 );
 
 export const invalid = style(
 	layered(components, {
-		borderColor: vars.palette.negative_300,
-		backgroundColor: vars.palette.negative_25,
+		borderColor: vars.negative.border,
+		backgroundColor: vars.negative.subtle,
 		selectors: {
-			[hover(':not(:focus)')]: { borderColor: vars.palette.negative_500 },
-			'&:focus': { borderColor: vars.palette.negative_500, backgroundColor: vars.palette.negative_25 },
+			[hover(':not(:focus)')]: { borderColor: vars.negative.solid },
+			'&:focus': { borderColor: vars.negative.solid, backgroundColor: vars.negative.subtle },
 		},
 	}),
 );
@@ -92,7 +92,7 @@ export const passwordToggle = style({
 	marginBlock: 'auto',
 	selectors: {
 		// the default ghost hover blends into the field; tint its current background instead.
-		[hover()]: { backgroundColor: `color-mix(in srgb, ${vars.palette.contrast_1000} 8%, transparent)` },
+		[hover()]: { backgroundColor: `color-mix(in srgb, ${vars.fg.primary} 8%, transparent)` },
 	},
 });
 

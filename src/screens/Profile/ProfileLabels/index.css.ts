@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
@@ -8,7 +7,7 @@ export const aboutSection = style({
 	display: 'flex',
 	flexDirection: 'column',
 	gap: space.lg,
-	borderBottom: `1px solid ${vars.palette.contrast_100}`,
+	borderBottom: `1px solid ${vars.border.subtle}`,
 	padding: space.lg,
 	paddingTop: 0,
 });
@@ -52,17 +51,17 @@ export const blockHint = style({
 export const circleInfoIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const heartFilledIcon = style({
 	width: iconSize.md,
 	height: iconSize.md,
-	color: colors.negative_400,
+	color: vars.negative.fg,
 });
 
 export const heartIcon = style({
 	width: iconSize.md,
 	height: iconSize.md,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

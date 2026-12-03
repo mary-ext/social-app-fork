@@ -3,10 +3,7 @@ import { style } from '@vanilla-extract/css';
 // GitHub's syntax palette.
 const token = (light: string, dark: string) =>
 	style({
-		color: light,
-		selectors: {
-			'.theme--dark &, .theme--dim &': { color: dark },
-		},
+		color: `light-dark(${light}, ${dark})`,
 	});
 
 const added = token('#116329', '#aff5b4');

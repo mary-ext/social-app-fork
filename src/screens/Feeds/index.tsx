@@ -314,7 +314,7 @@ export function FeedsScreen() {
 			case 'popularFeedsNoResults': {
 				return (
 					<div className={css.noResults}>
-						<Text color="textContrastMedium" size="lg">
+						<Text color="secondary" size="lg">
 							{m['view.feeds.discover.empty']({ query })}
 						</Text>
 					</div>

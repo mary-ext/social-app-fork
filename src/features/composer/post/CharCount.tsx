@@ -3,7 +3,7 @@ import { MAX_POST_GRAPHEME_LENGTH } from '#/lib/constants/composer';
 import { ProgressCircle } from '#/components/ProgressCircle';
 import { Text } from '#/components/Text';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 import { usePostState } from '../context';
 import { getPostInfo } from '../model/post-info';
@@ -24,7 +24,7 @@ export function CharCount({ postId }: { postId: string }) {
 
 	if (remaining < 0) {
 		return (
-			<Text className={css.count} color="negative_500" size="md_sub" weight="semiBold">
+			<Text className={css.count} color="negative" size="md_sub" weight="semiBold">
 				{remaining}
 			</Text>
 		);
@@ -33,15 +33,15 @@ export function CharCount({ postId }: { postId: string }) {
 	return (
 		<div className={css.root}>
 			{remaining <= COUNTDOWN_AT && (
-				<Text className={css.count} color="textContrastMedium" size="md_sub">
+				<Text className={css.count} color="secondary" size="md_sub">
 					{remaining}
 				</Text>
 			)}
 			<ProgressCircle
-				color={colors.primary_500}
+				color={vars.accent.solid}
 				progress={count / MAX_POST_GRAPHEME_LENGTH}
 				size={20}
-				trackColor={colors.borderContrastLow}
+				trackColor={vars.border.subtle}
 			/>
 		</div>
 	);

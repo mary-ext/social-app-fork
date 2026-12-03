@@ -8,7 +8,7 @@ export function LoadMoreRetryBtn({ label, onPress }: { label: string; onPress: (
 	return (
 		<button aria-label={label} className={css.button} onClick={onPress} type="button">
 			<ArrowRotateCounterClockwiseIcon className={css.arrowRotateCounterClockwiseIcon} />
-			<Text className={css.label} color="textContrastMedium">
+			<Text className={css.label} color="secondary">
 				{label}
 			</Text>
 		</button>

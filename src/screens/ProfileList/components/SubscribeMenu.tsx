@@ -54,7 +54,7 @@ export function SubscribeMenu({ list }: { list: AppBskyGraphDefs.ListView }) {
 							color="primary_subtle"
 							disabled={isPending}
 						>
-							{isPending && <ButtonSpinner color="default" label={m['common.status.saving']()} />}
+							{isPending && <ButtonSpinner label={m['common.status.saving']()} />}
 							<ButtonText>{m['screens.profileList.subscribe.action.subscribe']()}</ButtonText>
 						</Button>
 					}

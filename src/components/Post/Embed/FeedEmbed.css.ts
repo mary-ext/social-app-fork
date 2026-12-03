@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
@@ -12,15 +11,15 @@ export const card = recipe(
 			borderWidth: 1,
 			borderStyle: 'solid',
 			borderRadius: borderRadius.md,
-			borderColor: colors.borderContrastLow,
-			backgroundColor: colors.bg,
+			borderColor: vars.border.subtle,
+			backgroundColor: vars.bg.base,
 			padding: space.md,
 		},
 		variants: {
 			interactive: {
 				true: {
 					selectors: {
-						[hover()]: { borderColor: vars.palette.contrast_300 },
+						[hover()]: { borderColor: vars.border.strong },
 					},
 				},
 			},

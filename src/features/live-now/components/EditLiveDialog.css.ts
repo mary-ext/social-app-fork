@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize } from '#/styles/tokens.css';
 
 export const expiryRow = style({
@@ -13,5 +13,5 @@ export const expiryRow = style({
 export const clockIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastHigh,
+	color: vars.fg.primary,
 });

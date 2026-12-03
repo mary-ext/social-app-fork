@@ -23,7 +23,7 @@ export function NoSavedFeedsOfAnyType({
 }) {
 	return (
 		<div className={css.container}>
-			<Text className={css.text} color="textContrastMedium" leading="snug">
+			<Text className={css.text} color="secondary" leading="snug">
 				{m['screens.feeds.noSaved']()}
 			</Text>
 			<Button

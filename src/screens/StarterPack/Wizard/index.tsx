@@ -556,7 +556,7 @@ function Footer({ onNext, nextBtnText }: { onNext: () => void; nextBtnText: stri
 			}
 			<div className={css.cta}>
 				{state.currentStep === 'Profiles' && items.length < 8 && (
-					<Text weight="semiBold" size="md" color="textContrastMedium">
+					<Text weight="semiBold" size="md" color="secondary">
 						{m['screens.starterPack.people.addMore']({ count: 8 - items.length })}
 					</Text>
 				)}
@@ -571,7 +571,7 @@ function Footer({ onNext, nextBtnText }: { onNext: () => void; nextBtnText: stri
 					}
 				>
 					<ButtonText>{nextBtnText}</ButtonText>
-					{state.processing && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+					{state.processing && <ButtonSpinner label={m['common.status.saving']()} />}
 				</Button>
 			</div>
 		</div>

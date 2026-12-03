@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -9,7 +8,7 @@ export const panel = style({
 	display: 'flex',
 	flexDirection: 'column',
 	gap: space.md,
-	borderTop: `1px solid ${vars.palette.contrast_100}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 	paddingTop: space.lg,
 });
 
@@ -56,12 +55,12 @@ export const errorBox = style({
 	flexDirection: 'column',
 	gap: space._2xs,
 	borderRadius: borderRadius.sm,
-	backgroundColor: vars.palette.negative_25,
+	backgroundColor: vars.negative.subtle,
 	padding: space.sm,
 });
 
 export const sparkleIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });

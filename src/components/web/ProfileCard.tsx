@@ -181,13 +181,13 @@ export function NameAndHandle({
 }
 
 export function Name({
-	color = 'textContrastMedium',
+	color = 'secondary',
 	moderationOpts,
 	profile,
 	size = 'md_sub',
 	weight = 'normal',
 }: {
-	color?: 'text' | 'textContrastMedium';
+	color?: 'primary' | 'secondary';
 	moderationOpts: ModerationOptions;
 	profile: AnyProfileView;
 	size?: 'md_sub' | 'lg';
@@ -216,7 +216,7 @@ export function Handle({ className, profile }: { className?: string; profile: An
 	const handle = profile.handle;
 	return (
 		<span className={clsx(css.handleRow, className)}>
-			<Text className={css.handleText} color="textContrastHigh" weight="semiBold" numberOfLines={1}>
+			<Text className={css.handleText} color="primary" weight="semiBold" numberOfLines={1}>
 				{handle}
 			</Text>
 

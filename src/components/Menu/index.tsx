@@ -142,7 +142,7 @@ export function ItemCheckbox() {
 
 export function ItemText({ children }: { children: ReactNode }) {
 	return (
-		<Text size="md_sub" color="textContrastHigh" weight="medium" className={styles.itemText}>
+		<Text size="md_sub" color="primary" weight="medium" className={styles.itemText}>
 			{children}
 		</Text>
 	);

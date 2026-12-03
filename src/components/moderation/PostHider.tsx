@@ -100,7 +100,7 @@ export function PostHider({
 					<desc.icon className={styles.icon} />
 				</span>
 			</Dialog.Trigger>
-			<Text className={styles.name} color="textContrastMedium" numberOfLines={1}>
+			<Text className={styles.name} color="secondary" numberOfLines={1}>
 				{desc.name}
 			</Text>
 			{!modui.noOverride && (
@@ -112,7 +112,7 @@ export function PostHider({
 						setOverride(true);
 					}}
 				>
-					<Text color="textLink">{m['common.action.show']()}</Text>
+					<Text color="link">{m['common.action.show']()}</Text>
 				</button>
 			)}
 		</div>

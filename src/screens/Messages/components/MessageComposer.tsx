@@ -225,7 +225,7 @@ function SubmitButton({
 			type="button"
 		>
 			{loading ? (
-				<Spinner className={styles.sendIcon} color="white" label={m['common.status.saving']()} size="lg" />
+				<Spinner className={styles.sendIcon} color="inherit" label={m['common.status.saving']()} size="lg" />
 			) : (
 				<PaperPlaneIcon className={styles.sendIcon} />
 			)}

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { iconSize, space } from '#/styles/tokens.css';
 
@@ -16,7 +16,7 @@ export const card = recipe(
 			flexDirection: 'column',
 			alignItems: 'center',
 			justifyContent: 'center',
-			backgroundColor: colors.contrast_50,
+			backgroundColor: vars.bg.muted,
 			padding: space.lg,
 		},
 		defaultVariants: { shape: 'pill' },
@@ -33,7 +33,7 @@ export const card = recipe(
 export const warningIcon = style({
 	width: iconSize.xl,
 	height: iconSize.xl,
-	color: colors.negative_600,
+	color: vars.negative.fg,
 	marginBottom: space.xs,
 });
 

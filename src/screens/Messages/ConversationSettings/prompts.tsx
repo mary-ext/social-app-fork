@@ -46,7 +46,7 @@ export function EditNamePrompt({
 						}}
 					/>
 					{nameTooLong ? (
-						<Text size="sm" weight="medium" color="negative_600" className={styles.errorText}>
+						<Text size="sm" weight="medium" color="negative" className={styles.errorText}>
 							{m['common.chat.error.groupNameTooLong']({ max: MAX_GROUP_NAME_GRAPHEME_LENGTH })}
 						</Text>
 					) : null}

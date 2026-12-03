@@ -24,10 +24,10 @@ export const popup = style({
 	transitionProperty: 'opacity, transform',
 	transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
 	outline: 0,
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 8,
 	boxShadow: vars.shadow.md,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.elevated,
 	padding: 4,
 	minWidth: fallbackVar(minWidthVar, 'auto'),
 	maxWidth: 320,
@@ -40,7 +40,7 @@ export const popup = style({
 });
 
 export const item = style({
-	vars: { [iconColor]: vars.palette.contrast_700 },
+	vars: { [iconColor]: vars.fg.secondary },
 	boxSizing: 'border-box',
 	display: 'flex',
 	gap: 16,
@@ -52,24 +52,24 @@ export const item = style({
 	minHeight: 32,
 	textDecoration: 'none',
 	lineHeight: 1,
-	color: vars.palette.contrast_900,
+	color: vars.fg.primary,
 	fontSize: fontSize.sm,
 	fontWeight: 600,
 	cursor: 'pointer',
 	userSelect: 'none',
 	selectors: {
-		[`&[data-highlighted], ${PRESSING}`]: { backgroundColor: vars.palette.contrast_100 },
+		[`&[data-highlighted], ${PRESSING}`]: { backgroundColor: vars.bg.muted },
 		'&[data-disabled]': {
-			vars: { [iconColor]: vars.palette.contrast_400 },
-			color: vars.palette.contrast_400,
+			vars: { [iconColor]: vars.fg.subtle },
+			color: vars.fg.subtle,
 			cursor: 'default',
 		},
 	},
 });
 
 export const itemDestructive = style({
-	vars: { [iconColor]: vars.palette.negative_500 },
-	color: vars.palette.negative_500,
+	vars: { [iconColor]: vars.negative.fg },
+	color: vars.negative.fg,
 });
 
 export const itemText = style({
@@ -95,7 +95,7 @@ export const groupLabel = style({
 	paddingInline: 10,
 	maxWidth: fallbackVar(maxWidthVar, 'none'),
 	lineHeight: 1.3,
-	color: vars.palette.contrast_400,
+	color: vars.fg.subtle,
 	fontSize: fontSize.sm,
 	fontWeight: 600,
 });
@@ -104,7 +104,7 @@ export const separator = style({
 	flexShrink: 0,
 	marginBlock: 4,
 	border: 0,
-	backgroundColor: vars.palette.contrast_100,
+	backgroundColor: vars.border.subtle,
 	height: 1,
 });
 
@@ -114,7 +114,7 @@ const indicatorBase = style({
 	flexShrink: 0,
 	alignItems: 'center',
 	justifyContent: 'center',
-	border: `1px solid ${vars.palette.contrast_300}`,
+	border: `1px solid ${vars.border.strong}`,
 	width: 20,
 	height: 20,
 });
@@ -123,7 +123,7 @@ export const itemRadio = style([indicatorBase, { borderRadius: 999 }]);
 
 export const itemRadioDot = style({
 	borderRadius: 999,
-	backgroundColor: vars.palette.primary_500,
+	backgroundColor: vars.accent.solid,
 	width: 14,
 	height: 14,
 });
@@ -132,11 +132,11 @@ export const itemCheckbox = style([
 	indicatorBase,
 	{
 		borderRadius: 4,
-		color: vars.palette.white,
+		color: vars.accent.onSolid,
 		selectors: {
 			[`${item}[data-checked] &`]: {
-				borderColor: vars.palette.primary_500,
-				backgroundColor: vars.palette.primary_500,
+				borderColor: vars.accent.solid,
+				backgroundColor: vars.accent.solid,
 			},
 		},
 	},

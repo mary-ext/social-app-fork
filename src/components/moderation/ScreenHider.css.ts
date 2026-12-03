@@ -1,13 +1,13 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const container = style({
 	display: 'flex',
 	flexDirection: 'column',
 	flexGrow: 1,
-	backgroundColor: colors.bg,
+	backgroundColor: vars.bg.base,
 	paddingBlockStart: 100,
 	paddingBlockEnd: 150,
 	paddingInline: space.lg,
@@ -24,10 +24,10 @@ export const badge = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: 9999,
-	backgroundColor: colors.contrast_975,
+	backgroundColor: vars.inverted.solid,
 	width: 50,
 	height: 50,
-	color: colors.bg,
+	color: vars.inverted.onSolid,
 });
 
 export const title = style({

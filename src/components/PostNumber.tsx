@@ -14,7 +14,7 @@ function Badge({ className, value }: { className: string; value: PostNumbering }
 			role="img"
 			aria-label={m['components.post.number.a11y.position']({ index, count })}
 			className={className}
-			color="textContrastMedium"
+			color="secondary"
 			size="xs"
 			weight="medium"
 		>

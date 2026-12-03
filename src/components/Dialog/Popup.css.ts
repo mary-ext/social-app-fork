@@ -27,7 +27,7 @@ export const search = style(
 	layered(components, {
 		flexShrink: 0,
 		zIndex: zIndex.raised,
-		backgroundImage: `linear-gradient(${vars.palette.contrast_0} 50%, ${withAlpha(vars.palette.contrast_0, '0%')})`,
+		backgroundImage: `linear-gradient(${vars.bg.elevated} 50%, ${withAlpha(vars.bg.elevated, '0%')})`,
 		paddingBottom: SEARCH_FADE,
 		paddingInline: space.lg,
 	}),
@@ -84,7 +84,7 @@ export const backdrop = style(
 		inset: 0,
 		transitionDuration: '150ms',
 		transitionProperty: 'opacity',
-		backgroundColor: 'rgba(0, 0, 0, 0.8)',
+		backgroundColor: vars.bg.backdrop,
 
 		selectors: {
 			'&[data-closed]': { opacity: 0 },
@@ -96,7 +96,7 @@ export const backdrop = style(
 			'(width < 800px)': {
 				selectors: {
 					// cover the gap Chrome's bottom toolbar leaves below the popup when the keyboard opens.
-					[`${viewport}:has(${scrollBody}) &`]: { backgroundColor: vars.palette.contrast_0 },
+					[`${viewport}:has(${scrollBody}) &`]: { backgroundColor: vars.bg.elevated },
 				},
 			},
 		},
@@ -111,10 +111,10 @@ export const popup = recipe(
 			transitionDuration: '200ms',
 			transitionProperty: 'opacity, transform',
 			transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-			border: `1px solid ${vars.palette.contrast_200}`,
+			border: `1px solid ${vars.border.default}`,
 			borderRadius: 12,
 			boxShadow: vars.shadow.dialog,
-			backgroundColor: vars.palette.contrast_0,
+			backgroundColor: vars.bg.elevated,
 			padding: 24,
 			width: '100%',
 			selectors: {
@@ -209,8 +209,8 @@ export const footer = style(
 	layered(components, {
 		boxSizing: 'border-box',
 		flexShrink: 0,
-		borderTop: `1px solid ${vars.palette.contrast_200}`,
-		backgroundColor: vars.palette.contrast_0,
+		borderTop: `1px solid ${vars.border.default}`,
+		backgroundColor: vars.bg.elevated,
 		paddingBlock: 12,
 		paddingInline: 16,
 	}),
@@ -301,7 +301,7 @@ export const actions = recipe(
 
 export const divider = style(
 	layered(components, {
-		borderTop: `1px solid ${vars.palette.contrast_100}`,
+		borderTop: `1px solid ${vars.border.subtle}`,
 		width: '100%',
 	}),
 );
@@ -316,14 +316,14 @@ export const close = recipe(
 			justifyContent: 'center',
 			border: 'none',
 			borderRadius: 999,
-			backgroundColor: vars.palette.contrast_0,
+			backgroundColor: vars.bg.elevated,
 			width: 32,
 			height: 32,
-			color: vars.palette.contrast_600,
+			color: vars.fg.secondary,
 			cursor: 'pointer',
 			selectors: {
-				[hover()]: { backgroundColor: vars.palette.contrast_50 },
-				'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: 2 },
+				[hover()]: { backgroundColor: vars.bg.muted },
+				'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 			},
 		},
 		defaultVariants: { variant: 'default' },

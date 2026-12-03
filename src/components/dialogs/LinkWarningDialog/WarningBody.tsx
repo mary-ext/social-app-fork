@@ -28,7 +28,7 @@ export function WarningBody({ close, link }: { close: () => void; link: LinkWarn
 			<Stack gap="md">
 				<Dialog.Title>{m['components.dialogs.link.title']()}</Dialog.Title>
 
-				<Text color="textContrastHigh">{m['components.dialogs.link.destination']()}</Text>
+				<Text color="primary">{m['components.dialogs.link.destination']()}</Text>
 				<LinkBox href={link.href} />
 			</Stack>
 
@@ -101,7 +101,7 @@ function LinkBox({ href }: { href: string }) {
 
 	return (
 		<div className={css.linkBox}>
-			<Text color="textContrastMedium">
+			<Text color="secondary">
 				{scheme}
 				<Text weight="semiBold">{hostname}</Text>
 				{rest}

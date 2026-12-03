@@ -85,7 +85,7 @@ export function Card({ profile: actorOrPreview }: { profile: ActorIdentifier | A
 				<Text size="md" weight="semiBold">
 					{resolvedDid.error ? m['common.error.oops']() : m['common.error.notFound']()}
 				</Text>
-				<Text color="textContrastMedium" size="sm">
+				<Text color="secondary" size="sm">
 					{cleanError(resolvedDid.error ?? profile.error)}
 				</Text>
 			</div>
@@ -167,7 +167,7 @@ function Inner({
 				<ProfileCard.Name
 					moderationOpts={moderationOpts}
 					profile={profile}
-					color="text"
+					color="primary"
 					size="lg"
 					weight="semiBold"
 				/>
@@ -210,19 +210,19 @@ function StatsRow({ profile }: { profile: AppBskyActorDefs.ProfileViewDetailed }
 	return (
 		<div className={css.statsRow}>
 			<InlineLinkText
-				color="text"
+				color="primary"
 				label={m['common.follow.followersCount']({
 					count: followersCount,
 					formatted: formatCount(followersCount),
 				})}
 				to={{ name: 'ProfileFollowers', actor: did }}
 			>
-				<Text color="textContrastMedium" size="md">
+				<Text color="secondary" size="md">
 					<Trans
 						inputs={{ count: followersCount, formatted: formatCount(followersCount) }}
 						markup={{
 							t0: ({ children }) => (
-								<Text color="text" size="md" weight="semiBold">
+								<Text color="primary" size="md" weight="semiBold">
 									{children}
 								</Text>
 							),
@@ -232,16 +232,16 @@ function StatsRow({ profile }: { profile: AppBskyActorDefs.ProfileViewDetailed }
 				</Text>
 			</InlineLinkText>
 			<InlineLinkText
-				color="text"
+				color="primary"
 				label={m['common.follow.followingCount']({ formatted: formatCount(followsCount) })}
 				to={{ name: 'ProfileFollows', actor: did }}
 			>
-				<Text color="textContrastMedium" size="md">
+				<Text color="secondary" size="md">
 					<Trans
 						inputs={{ count: followsCount, formatted: formatCount(followsCount) }}
 						markup={{
 							t0: ({ children }) => (
-								<Text color="text" size="md" weight="semiBold">
+								<Text color="primary" size="md" weight="semiBold">
 									{children}
 								</Text>
 							),

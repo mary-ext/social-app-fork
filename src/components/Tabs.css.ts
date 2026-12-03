@@ -1,6 +1,5 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { layered } from '#/styles/layers';
@@ -23,8 +22,8 @@ export const bar = style(
 		alignItems: 'stretch',
 		flexDirection: 'row',
 		zIndex: zIndex.raised,
-		borderBottom: `1px solid ${vars.palette.contrast_100}`,
-		backgroundColor: vars.palette.contrast_0,
+		borderBottom: `1px solid ${vars.border.subtle}`,
+		backgroundColor: vars.bg.base,
 	}),
 );
 
@@ -65,14 +64,14 @@ export const tab = style(
 		paddingBlock: tabPaddingBlock,
 		paddingInline: 16,
 		whiteSpace: 'nowrap',
-		color: vars.palette.contrast_700,
+		color: vars.fg.secondary,
 		fontSize: fontSize.md,
 		fontWeight: 600,
 		cursor: 'pointer',
 		selectors: {
-			[hover()]: { backgroundColor: vars.palette.contrast_25 },
-			'&[data-active]': { color: vars.palette.contrast_1000 },
-			'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: -2 },
+			[hover()]: { backgroundColor: vars.bg.subtle },
+			'&[data-active]': { color: vars.fg.primary },
+			'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -2 },
 		},
 	}),
 );
@@ -97,14 +96,14 @@ export const tabContent = style({
 		content: '""',
 	},
 	selectors: {
-		[`${tab}[data-active] &::after`]: { backgroundColor: vars.palette.primary_500 },
+		[`${tab}[data-active] &::after`]: { backgroundColor: vars.accent.solid },
 	},
 });
 
 export const tabLabel = style({
 	selectors: {
-		[`${tab} &`]: { color: colors.textContrastMedium },
-		[`${tab}[data-active] &`]: { color: colors.text },
+		[`${tab} &`]: { color: vars.fg.secondary },
+		[`${tab}[data-active] &`]: { color: vars.fg.primary },
 	},
 });
 

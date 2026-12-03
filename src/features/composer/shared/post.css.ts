@@ -21,6 +21,6 @@ globalStyle(`${post} p[${LINE_PLACEHOLDER_ATTR}]::before`, {
 	position: 'absolute',
 	pointerEvents: 'none',
 	userSelect: 'none',
-	color: vars.palette.contrast_500,
+	color: vars.fg.muted,
 	content: `attr(${LINE_PLACEHOLDER_ATTR})`,
 });

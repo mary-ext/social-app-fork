@@ -27,7 +27,7 @@ export function ThreadComposePrompt({ onPressCompose }: { onPressCompose: () => 
 					avatar={profile?.avatar}
 					type={profile?.associated?.labeler ? 'labeler' : 'user'}
 				/>
-				<Text size="md" color="textContrastMedium">
+				<Text size="md" color="secondary">
 					{m['common.compose.replyPlaceholder']()}
 				</Text>
 			</button>

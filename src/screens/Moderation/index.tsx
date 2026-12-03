@@ -187,7 +187,7 @@ function ModerationScreenInner({ preferences }: { preferences: UsePreferencesQue
 						size="small"
 						variant="ghost"
 					>
-						{isRemovingLabelers && <ButtonSpinner color="default" label={m['common.status.saving']()} />}
+						{isRemovingLabelers && <ButtonSpinner label={m['common.status.saving']()} />}
 						<ButtonText>{m['common.action.remove']()}</ButtonText>
 					</Button>
 				</div>
@@ -252,11 +252,11 @@ function LabelerRow({ labeler }: { labeler: AppBskyLabelerDefs.LabelerViewDetail
 					{title}
 				</Text>
 				{creator.description ? (
-					<Text color="textContrastMedium" numberOfLines={2} size="md_sub">
+					<Text color="secondary" numberOfLines={2} size="md_sub">
 						{creator.description}
 					</Text>
 				) : (
-					<Text color="textContrastMedium" size="md_sub">
+					<Text color="secondary" size="md_sub">
 						{m['screens.moderation.labeler.byCreator']({ handle: creator.handle })}
 					</Text>
 				)}

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { space } from '#/styles/tokens.css';
 
@@ -9,8 +9,8 @@ export const row = style({
 	position: 'relative',
 	flexDirection: 'row',
 	gap: space.lg,
-	borderBottom: `1px solid ${colors.borderContrastLow}`,
-	backgroundColor: colors.bg,
+	borderBottom: `1px solid ${vars.border.subtle}`,
+	backgroundColor: vars.bg.base,
 	paddingBlock: space.md,
 	paddingInline: space.lg,
 });
@@ -18,7 +18,7 @@ export const row = style({
 export const dragOverlay = style({
 	position: 'absolute',
 	inset: 0,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	pointerEvents: 'none',
 });
 
@@ -28,7 +28,7 @@ export const indicator = recipe(
 			position: 'absolute',
 			insetInline: 0,
 			zIndex: 1,
-			backgroundColor: colors.primary_500,
+			backgroundColor: vars.accent.solid,
 			height: 2,
 			pointerEvents: 'none',
 		},

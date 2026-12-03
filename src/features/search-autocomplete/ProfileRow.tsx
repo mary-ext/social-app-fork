@@ -31,7 +31,7 @@ export function ProfileRow({ row }: { row: Extract<ListRow, { kind: 'profile' }>
 					{row.profile.handle}
 				</Text>
 				{row.profile.displayName ? (
-					<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+					<Text color="secondary" numberOfLines={1} size="md_sub">
 						{row.profile.displayName}
 					</Text>
 				) : null}

@@ -23,7 +23,7 @@ const boxBase = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	opacity: 0.8,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 });
 
 export const box = styleVariants({
@@ -35,7 +35,7 @@ export const box = styleVariants({
 
 export const icon = style({
 	display: 'block',
-	color: vars.palette.contrast_900,
+	color: vars.fg.primary,
 });
 
 export const altSmall = style({

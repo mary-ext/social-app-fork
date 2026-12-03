@@ -102,7 +102,7 @@ export function ListHiddenScreen({
 					? m['screens.list.block.title']()
 					: m['screens.list.hidden.title']()}
 			</Text>
-			<Text align="center" className={styles.message} color="textContrastHigh" size="md" weight="medium">
+			<Text align="center" className={styles.message} color="primary" size="md" weight="medium">
 				{list.creator.viewer?.blocking || list.creator.viewer?.blockedBy ? (
 					m['screens.list.block.message']()
 				) : isOwner ? (
@@ -128,7 +128,7 @@ export function ListHiddenScreen({
 						variant="solid"
 					>
 						<ButtonText>{m['screens.list.savedFeeds.remove']()}</ButtonText>
-						{isProcessing && <ButtonSpinner color="default" label={m['common.status.saving']()} />}
+						{isProcessing && <ButtonSpinner label={m['common.status.saving']()} />}
 					</Button>
 				) : null}
 				{isOwner ? (
@@ -158,7 +158,7 @@ export function ListHiddenScreen({
 						variant="solid"
 					>
 						<ButtonText>{m['screens.list.subscription.unsubscribe']()}</ButtonText>
-						{isProcessing && <ButtonSpinner color="default" label={m['common.status.saving']()} />}
+						{isProcessing && <ButtonSpinner label={m['common.status.saving']()} />}
 					</Button>
 				) : null}
 				<Button

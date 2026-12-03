@@ -111,7 +111,7 @@ export function UserAvatar({
 				))}
 			{live && size > 16 && !hideLiveBadge && <LiveIndicator size={size > 32 ? 'small' : 'tiny'} />}
 			{!!moderation?.alerts.length && (
-				<Text aria-hidden className={styles.alert} align="center" color="white" size="sm" weight="bold">
+				<Text aria-hidden className={styles.alert} align="center" color="onNegative" size="sm" weight="bold">
 					!
 				</Text>
 			)}

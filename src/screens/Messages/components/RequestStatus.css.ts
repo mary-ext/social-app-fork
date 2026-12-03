@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 export const root = style({
@@ -15,9 +15,9 @@ export const pill = style({
 	flex: 1,
 	flexDirection: 'row',
 	alignItems: 'center',
-	border: `1px solid ${colors.primary_100}`,
+	border: `1px solid ${vars.accent.border}`,
 	borderRadius: borderRadius.full,
-	background: colors.primary_50,
+	background: vars.accent.subtle,
 });
 
 export const main = style({
@@ -50,5 +50,5 @@ export const close = style({
 export const statusIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });

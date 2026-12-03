@@ -35,7 +35,7 @@ export function Error({ message, onRetry }: { message: string; onRetry: () => vo
 	return (
 		<div className={css.errorOuter}>
 			<div className={css.errorRow}>
-				<Text className={css.errorText} color="textContrastMedium" numberOfLines={2} size="sm">
+				<Text className={css.errorText} color="secondary" numberOfLines={2} size="sm">
 					{message}
 				</Text>
 				<Button label={m['common.a11y.pressToRetry']()} onClick={onRetry} variant="solid">
@@ -54,7 +54,7 @@ export function Error({ message, onRetry }: { message: string; onRetry: () => vo
  */
 export function End({ children }: { children: ReactNode }) {
 	return (
-		<Text color="textContrastLow" size="sm">
+		<Text color="subtle" size="sm">
 			{children}
 		</Text>
 	);

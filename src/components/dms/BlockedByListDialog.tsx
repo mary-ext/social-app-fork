@@ -20,7 +20,7 @@ export function BlockedByListDialog({
 			<Prompt.Content>
 				<Prompt.TitleText>{m['components.dms.block.userBlockedByList']()}</Prompt.TitleText>
 				<Prompt.DescriptionText>{m['components.dms.block.lists.description']()}</Prompt.DescriptionText>
-				<Text color="textContrastHigh" leading="snug" size="md">
+				<Text color="primary" leading="snug" size="md">
 					{m['components.dms.block.lists.heading']()}{' '}
 					{listBlocks.map((block, i) =>
 						block.source ? (

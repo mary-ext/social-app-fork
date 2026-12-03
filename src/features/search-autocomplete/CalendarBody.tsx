@@ -69,7 +69,7 @@ export function CalendarBody({
 
 			<div className={styles.weekdays} role="presentation">
 				{weekdays.map((day) => (
-					<Text className={styles.weekday} color="textContrastMedium" key={day.key}>
+					<Text className={styles.weekday} color="secondary" key={day.key}>
 						{day.date.toLocaleDateString(undefined, { weekday: 'short' })}
 					</Text>
 				))}
@@ -84,7 +84,7 @@ export function CalendarBody({
 							key={day.key}
 							value={day}
 						>
-							<Text color={day.selected ? 'text' : day.disabled || !day.inMonth ? 'textContrastLow' : 'text'}>
+							<Text color={day.selected ? 'onAccent' : day.disabled || !day.inMonth ? 'subtle' : 'primary'}>
 								{day.date.getDate()}
 							</Text>
 						</Autocomplete.Item>

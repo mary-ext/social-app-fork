@@ -33,7 +33,7 @@ export function SystemMessageItem({
 	const row = (
 		<div className={css.row}>
 			<Icon className={css.icon} />
-			<Text align="center" color="textContrastMedium" size="xs">
+			<Text align="center" color="secondary" size="xs">
 				{text}
 			</Text>
 		</div>

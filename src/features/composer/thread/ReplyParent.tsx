@@ -39,7 +39,7 @@ export function ReplyParent({ uri }: { uri: ResourceUri }) {
 				<div className={css.rail}>
 					<div className={css.line} />
 				</div>
-				<Text color="textContrastMedium" size="md">
+				<Text color="secondary" size="md">
 					{m['features.composer.reply.error.load']()}
 				</Text>
 			</div>
@@ -76,13 +76,13 @@ function ParentPost({ post }: { post: AppBskyFeedDefs.PostView }) {
 			</div>
 
 			<div className={css.header}>
-				<Text color="textContrastHigh" size="md" weight="semiBold" numberOfLines={1}>
+				<Text color="primary" size="md" weight="semiBold" numberOfLines={1}>
 					{author.handle}
 				</Text>
 				<ProfileBadges className={css.badges} profile={author} size="sm" />
 				{pronouns && (
 					// the handle truncates first so the pronouns stay whole
-					<Text className={css.pronouns} color="textContrastMedium" numberOfLines={1} size="md">
+					<Text className={css.pronouns} color="secondary" numberOfLines={1} size="md">
 						{pronouns}
 					</Text>
 				)}
@@ -91,13 +91,7 @@ function ParentPost({ post }: { post: AppBskyFeedDefs.PostView }) {
 			<ContentHider modui={bodyModui}>
 				{bodyModui && <PostAlerts className={css.alerts} modui={bodyModui} />}
 				{text.trim() && (
-					<RichText
-						disableLinks
-						numberOfLines={20}
-						size="md"
-						color="textContrastHigh"
-						value={{ text, facets }}
-					/>
+					<RichText disableLinks numberOfLines={20} size="md" color="primary" value={{ text, facets }} />
 				)}
 				{embed && (
 					<NavigationDisabled>

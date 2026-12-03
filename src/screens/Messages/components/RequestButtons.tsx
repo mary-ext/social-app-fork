@@ -221,12 +221,7 @@ export function AcceptChatButton({
 
 	let Icon: ReactNode = null;
 	if (isPending) {
-		Icon = (
-			<WebButtonSpinner
-				color={color === 'secondary' || props.variant === 'outline' ? 'default' : 'white'}
-				label={m['common.status.loading']()}
-			/>
-		);
+		Icon = <WebButtonSpinner label={m['common.status.loading']()} />;
 	} else if (icon) {
 		Icon = <WebButtonIcon icon={CheckIcon} />;
 	}

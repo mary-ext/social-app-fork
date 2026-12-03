@@ -1,6 +1,6 @@
 import { createVar, style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -10,7 +10,7 @@ export const card = style({
 	position: 'relative',
 	flexDirection: 'column',
 	gap: space.md,
-	border: `1px solid ${colors.borderContrastLow}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.sm,
 	padding: space.lg,
 	width: '100%',
@@ -20,7 +20,7 @@ export const card = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 	},
 });
@@ -49,7 +49,7 @@ const item = style({
 export const circle = style([
 	item,
 	{
-		backgroundColor: colors.contrast_25,
+		backgroundColor: vars.bg.subtle,
 	},
 ]);
 
@@ -62,7 +62,7 @@ export const placeholderBorder = style({
 	position: 'absolute',
 	inset: 0,
 	borderRadius: borderRadius.full,
-	boxShadow: `inset 0 0 0 1px ${colors.borderContrastLow}`,
+	boxShadow: `inset 0 0 0 1px ${vars.border.subtle}`,
 });
 
 export const total = style([
@@ -71,7 +71,7 @@ export const total = style([
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',
-		backgroundColor: colors.textContrastLow,
+		backgroundColor: vars.fg.subtle,
 	},
 ]);
 
@@ -97,7 +97,7 @@ export const titleColumn = style({
 export const openPackPlaceholder = style({
 	flexShrink: 0,
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.contrast_50,
+	backgroundColor: vars.bg.muted,
 	width: 100,
 	height: 33,
 });

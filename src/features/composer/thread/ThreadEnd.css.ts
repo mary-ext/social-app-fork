@@ -15,7 +15,7 @@ export const row = style({
 	paddingLeft: RAIL_WIDTH,
 	width: '100%',
 	minHeight: AVATAR_SIZE + POST_GAP_CENTER * 2,
-	color: vars.palette.contrast_600,
+	color: vars.fg.secondary,
 });
 
 /** avatar slot centered on the thread line. */

@@ -30,23 +30,23 @@ export const chip = style({
 	transitionDuration: '100ms',
 	transitionProperty: 'background-color',
 	borderRadius: 999,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	paddingBlock: space.sm,
 	paddingInline: space.xl,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.palette.contrast_100 },
-		'&[data-checked]': { backgroundColor: vars.palette.contrast_900 },
+		[hover()]: { backgroundColor: vars.bg.mutedHover },
+		'&[data-checked]': { backgroundColor: vars.inverted.solid },
 		[`${MOUSE} &[data-checked]${HOVER}, &[data-checked]${PRESSED}`]: {
-			backgroundColor: vars.palette.contrast_975,
+			backgroundColor: vars.inverted.solidHover,
 		},
-		'&:has(> input:focus-visible)': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: 2 },
+		'&:has(> input:focus-visible)': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 	},
 });
 
 export const chipText = style({
-	color: vars.palette.contrast_900,
+	color: vars.fg.primary,
 	selectors: {
-		'[data-checked] &': { color: vars.palette.contrast_25 },
+		'[data-checked] &': { color: vars.inverted.onSolid },
 	},
 });

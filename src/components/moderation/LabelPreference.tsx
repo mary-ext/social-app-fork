@@ -112,13 +112,13 @@ export function LabelerLabelRow({
 			trailing={!disabled && <Settings.Value text={labelOptions[effective]} />}
 		>
 			<div className={styles.details}>
-				<Text color="textContrastMedium" size="md_sub">
+				<Text color="secondary" size="md_sub">
 					{labelStrings.description}
 				</Text>
 				{adultDisabled && (
 					<span className={styles.note}>
 						<CircleInfo className={styles.circleInfoIcon} />
-						<Text color="textContrastMedium" size="sm" weight="medium">
+						<Text color="secondary" size="sm" weight="medium">
 							{m['components.moderation.adultContent.disabled']()}
 						</Text>
 					</span>

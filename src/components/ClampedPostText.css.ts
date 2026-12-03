@@ -22,7 +22,7 @@ export const showMore = style({
 	paddingBottom: 5,
 	textDecoration: 'none',
 	lineHeight: roundToPx(`calc(${fontSize.md} * ${fontLeading.md})`),
-	color: vars.text.link,
+	color: vars.fg.link,
 	fontFamily: 'inherit',
 	fontSize: fontSize.md,
 	cursor: 'pointer',

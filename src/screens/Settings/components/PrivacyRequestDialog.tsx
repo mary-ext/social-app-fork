@@ -43,7 +43,7 @@ function DialogInner({ descriptionText, disabled, handle, isError, onChange, tit
 					<Dialog.Close />
 				</Dialog.TitleRow>
 
-				<Text color="textContrastHigh" size="md">
+				<Text color="primary" size="md">
 					{descriptionText}
 				</Text>
 

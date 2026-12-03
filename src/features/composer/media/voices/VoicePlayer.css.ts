@@ -21,7 +21,7 @@ export const waveform = style({
 	selectors: {
 		'&:has(:focus-visible)': {
 			borderRadius: 2,
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: 2,
 		},
 	},
@@ -40,17 +40,17 @@ export const bars = style({
 });
 
 export const track = style({
-	fill: vars.palette.contrast_300,
+	fill: vars.fg.subtle,
 });
 
 export const played = style({
-	fill: vars.palette.primary_500,
+	fill: vars.accent.solid,
 });
 
 export const time = style({
 	flexShrink: 0,
 	paddingInline: space.xs,
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 	fontSize: 13,
 	fontVariantNumeric: 'tabular-nums',
 	fontWeight: fontWeight.semiBold,

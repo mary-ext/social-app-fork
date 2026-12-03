@@ -120,7 +120,7 @@ export const EditProfileForm = ({
 						size="small"
 					>
 						<ButtonText>{m['common.action.save']()}</ButtonText>
-						{isUpdatingProfile && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+						{isUpdatingProfile && <ButtonSpinner label={m['common.status.saving']()} />}
 					</Button>
 				</Dialog.Header.Actions>
 			</Dialog.Header.Root>

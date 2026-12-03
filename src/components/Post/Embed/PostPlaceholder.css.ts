@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { iconSize } from '#/styles/tokens.css';
 
@@ -10,7 +9,7 @@ export const outer = style({
 	flexDirection: 'row',
 	gap: 8,
 	marginTop: 8,
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 8,
 	padding: 12,
 });
@@ -18,7 +17,7 @@ export const outer = style({
 export const icon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	flexShrink: 0,
 });
 

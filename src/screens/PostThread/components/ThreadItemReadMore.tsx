@@ -27,7 +27,7 @@ export function ThreadItemReadMore({
 			<div className={clsx(css.connectorBase, isTreeView ? css.connectorTree : css.connectorLinear)} />
 			<Link className={css.link} label={m['screens.postThread.reply.action.readMore']()} to={item.target}>
 				<CirclePlus className={css.icon} />
-				<Text className={css.text} color="textContrastMedium" size="sm">
+				<Text className={css.text} color="secondary" size="sm">
 					{m['screens.postThread.reply.action.readMoreCount']({ count: item.moreReplies })}
 				</Text>
 			</Link>

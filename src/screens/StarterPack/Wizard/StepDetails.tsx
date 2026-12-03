@@ -50,7 +50,7 @@ export function StepDetails() {
 								max: NAME_MAX_LENGTH,
 							})}
 							className={css.counter}
-							color="textContrastMedium"
+							color="secondary"
 							id={counterId}
 							size="sm"
 						>

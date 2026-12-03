@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { HOVER, MOUSE, PRESSING } from '#/styles/interaction';
 import { space } from '#/styles/tokens.css';
 
@@ -21,7 +21,7 @@ export const row = style({
 	cursor: 'pointer',
 	selectors: {
 		[`${MOUSE} &${HOVER}, &:focus-visible, ${PRESSING}`]: {
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 	},
 });

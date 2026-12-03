@@ -31,7 +31,7 @@ export function DesktopRightNav({ routeName }: { routeName: string }) {
 
 			<ExternalInlineLinkText
 				href={SOURCE_CODE_URL}
-				color="textContrastMedium"
+				color="secondary"
 				size="sm"
 				label={m['common.sourceCode']()}
 			>

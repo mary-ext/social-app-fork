@@ -276,9 +276,7 @@ function DialogInner({
 						size="small"
 					>
 						<ButtonText>{m['common.action.save']()}</ButtonText>
-						{(isCreatingList || isUpdatingList) && (
-							<ButtonSpinner color="white" label={m['common.status.saving']()} />
-						)}
+						{(isCreatingList || isUpdatingList) && <ButtonSpinner label={m['common.status.saving']()} />}
 					</Button>
 				</Dialog.Header.Actions>
 			</Dialog.Header.Root>
@@ -310,7 +308,7 @@ function DialogInner({
 							placeholder={displayNamePlaceholder}
 						/>
 						{(displayNameTooLong || displayNameTooShort) && (
-							<Text size="sm" weight="bold" color="negative_400" className={styles.errorText}>
+							<Text size="sm" weight="bold" color="negative" className={styles.errorText}>
 								{displayNameTooLong
 									? m['components.dialogs.list.error.nameTooLong']({ max: DISPLAY_NAME_MAX_GRAPHEMES })
 									: m['components.dialogs.list.error.nameRequired']()}
@@ -328,7 +326,7 @@ function DialogInner({
 							placeholder={descriptionPlaceholder}
 						/>
 						{descriptionTooLong && (
-							<Text size="sm" weight="bold" color="negative_400" className={styles.errorText}>
+							<Text size="sm" weight="bold" color="negative" className={styles.errorText}>
 								{m['components.dialogs.list.error.descriptionTooLong']({ max: DESCRIPTION_MAX_GRAPHEMES })}
 							</Text>
 						)}

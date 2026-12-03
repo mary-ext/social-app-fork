@@ -10,7 +10,7 @@ import ArrowShareRightIcon from '#/icons/central/ArrowShareRight_round_outlined_
 import Repost from '#/icons/central/ArrowsRepeatRightLeft_round_outlined_radius1_stroke2.svg';
 import Bubble from '#/icons/central/Bubble2_round_outlined_radius1_stroke2.svg';
 import { m } from '#/paraglide/messages';
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 import { RepostMenu } from '../RepostMenu';
 import { type PostControlsProps, usePostControlsActions } from '../shared';
@@ -127,7 +127,7 @@ function AnchorPostControls({
 						label={m['components.postControls.repost.a11y']()}
 						tooltip={null}
 						active={!!post.viewer?.repost}
-						activeColor={colors.positive_500}
+						activeColor={vars.social.repost}
 					>
 						<AnchorControlButtonIcon icon={Repost} />
 					</AnchorControlButton>
@@ -135,7 +135,7 @@ function AnchorPostControls({
 			/>
 			<AnchorControlButton
 				active={!!post.viewer?.like}
-				activeColor={colors.pink}
+				activeColor={vars.social.like}
 				tooltip={m['common.action.like']()}
 				onClick={() => requireAuth(() => onPressToggleLike())}
 				label={

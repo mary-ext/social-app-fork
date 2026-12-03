@@ -6,7 +6,7 @@ import { iconSize, space } from '#/styles/tokens.css';
 
 export const nav = style({
 	display: 'flex',
-	borderTop: `1px solid ${vars.palette.contrast_100}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 	paddingBlock: space.xs,
 	paddingInline: space.sm,
 	overflowX: 'auto',
@@ -24,13 +24,13 @@ export const navButton = style({
 	background: 'transparent',
 	width: 36,
 	height: 36,
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.palette.contrast_50 },
-		'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}` },
+		[hover()]: { backgroundColor: vars.bg.muted },
+		'&:focus-visible': { outline: `2px solid ${vars.border.focus}` },
 		'&[data-disabled]': { opacity: 0.4, cursor: 'default' },
-		'&[data-pressed]': { color: vars.palette.primary_600 },
+		'&[data-pressed]': { color: vars.accent.fg },
 	},
 });
 

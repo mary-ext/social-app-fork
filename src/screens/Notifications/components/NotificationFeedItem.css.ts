@@ -1,8 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
-import { withAlpha } from '#/styles/functions';
 import { hover } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
 import { iconSize } from '#/styles/tokens.css';
@@ -29,14 +27,14 @@ export const outer = recipe(
 			alignItems: 'flex-start',
 			borderTopWidth: 0,
 			borderTopStyle: 'solid',
-			borderTopColor: colors.borderContrastLow,
+			borderTopColor: vars.border.subtle,
 			paddingBlock: 12,
 			paddingInline: 16,
 			overflow: 'hidden',
 			cursor: 'pointer',
 			selectors: {
 				[rowHover]: {
-					backgroundColor: withAlpha(colors.contrast_50, vars.opacity.hover),
+					backgroundColor: vars.bg.hover,
 				},
 			},
 		},
@@ -44,11 +42,11 @@ export const outer = recipe(
 			topBorder: { true: { borderTopWidth: 1 } },
 			unread: {
 				true: {
-					borderTopColor: colors.primary_100,
-					backgroundColor: colors.bgUnread,
+					borderTopColor: vars.accent.border,
+					backgroundColor: vars.bg.unread,
 					selectors: {
 						[rowHover]: {
-							backgroundColor: `color-mix(in srgb, ${colors.contrast_50} ${vars.opacity.hover}, ${colors.bgUnread})`,
+							backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})`,
 						},
 					},
 				},
@@ -182,7 +180,7 @@ export const viaStarterPack = style({
 export const viaStarterPackIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 	display: 'inline-block',
 	position: 'relative',
 	top: 2,
@@ -194,26 +192,26 @@ export const starterPackBox = style({
 	borderWidth: 1,
 	borderStyle: 'solid',
 	borderRadius: 8,
-	borderColor: colors.borderContrastLow,
+	borderColor: vars.border.subtle,
 	padding: 8,
 });
 
 export const likeIcon = style({
 	width: iconSize.xl,
 	height: iconSize.xl,
-	color: colors.pink,
+	color: vars.social.like,
 });
 
 export const repostIcon = style({
 	width: iconSize.xl,
 	height: iconSize.xl,
-	color: colors.positive_500,
+	color: vars.social.repost,
 });
 
 export const avatarBadgeIcon = style({
 	width: iconSize.xl,
 	height: iconSize.xl,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });
 
 export const starterPackIcon = style({
@@ -224,35 +222,35 @@ export const starterPackIcon = style({
 export const verifiedIcon = style({
 	width: iconSize._2xl,
 	height: iconSize._2xl,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });
 
 export const unverifiedIcon = style({
 	width: iconSize._2xl,
 	height: iconSize._2xl,
-	color: colors.contrast_500,
+	color: vars.fg.muted,
 });
 
 export const repostViaRepostIcon = style({
 	width: iconSize._2xl,
 	height: iconSize._2xl,
-	color: colors.positive_500,
+	color: vars.social.repost,
 });
 
 export const bellRingingIcon = style({
 	width: iconSize._2xl,
 	height: iconSize._2xl,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });
 
 export const chevronUpIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastHigh,
+	color: vars.fg.primary,
 });
 
 export const chevronDownIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

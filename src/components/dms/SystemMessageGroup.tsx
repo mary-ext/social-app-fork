@@ -34,7 +34,7 @@ export function SystemMessageGroup({
 				onClick={() => onToggle(item.key)}
 				type="button"
 			>
-				<Text align="center" color="textContrastMedium" size="xs">
+				<Text align="center" color="secondary" size="xs">
 					{label}
 				</Text>
 				<span className={css.chevron({ expanded })}>

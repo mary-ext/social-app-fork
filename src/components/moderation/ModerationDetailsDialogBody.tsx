@@ -145,7 +145,7 @@ export function ModerationDetailsDialogBody({ handle, modcause }: ModerationDeta
 
 				{canAppeal && (
 					<div className={styles.appealRow}>
-						<Text className={styles.appealHint} color="textContrastMedium" size="md_sub">
+						<Text className={styles.appealHint} color="secondary" size="md_sub">
 							{m['components.moderation.appeal.thisLabelHint']()}
 						</Text>
 						<Button
@@ -173,7 +173,7 @@ export function ModerationDetailsDialogBody({ handle, modcause }: ModerationDeta
 						<Text size="md">{m['common.moderation.appliedByAuthor']()}</Text>
 					) : (
 						<div className={styles.sourceRow}>
-							<Text className={styles.sourceText} color="textContrastMedium" numberOfLines={1}>
+							<Text className={styles.sourceText} color="secondary" numberOfLines={1}>
 								<Trans
 									message={m['common.moderation.source']}
 									inputs={{ source: sourceName }}
@@ -191,7 +191,7 @@ export function ModerationDetailsDialogBody({ handle, modcause }: ModerationDeta
 								/>
 							</Text>
 							{modcause.label.exp && (
-								<Text className={styles.expires} color="textContrastMedium" size="sm">
+								<Text className={styles.expires} color="secondary" size="sm">
 									{m['common.mutedWord.expires'](relativeMessageParts(modcause.label.exp, now))}
 								</Text>
 							)}

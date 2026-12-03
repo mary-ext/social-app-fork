@@ -77,7 +77,7 @@ const TranslatedPostInner = ({ post, onHide, onShow, shown, textSize }: Props): 
 					<div className={css.header}>
 						<WarningIcon className={css.warningIcon} />
 						<div className={css.headerText}>
-							<Text color="textContrastHigh" leading="snug" size="xs">
+							<Text color="primary" leading="snug" size="xs">
 								{state.message}
 							</Text>
 						</div>
@@ -107,7 +107,7 @@ const TranslatedPostInner = ({ post, onHide, onShow, shown, textSize }: Props): 
 		default: {
 			return (
 				<div className={css.status}>
-					<Text color="textContrastMedium" size="sm">
+					<Text color="secondary" size="sm">
 						{m['components.post.translate.status.translating']()}
 					</Text>
 					<Spinner color="default" label={null} size="xs" />
@@ -120,7 +120,7 @@ const TranslatedPostInner = ({ post, onHide, onShow, shown, textSize }: Props): 
 const LanguagePair = ({ source, target }: { source: string | undefined; target: string }): ReactNode => {
 	if (source === undefined) {
 		return (
-			<Text color="textContrastMedium" leading="snug" size="xs">
+			<Text color="secondary" leading="snug" size="xs">
 				{m['components.post.translate.translated']()}
 			</Text>
 		);
@@ -128,11 +128,11 @@ const LanguagePair = ({ source, target }: { source: string | undefined; target: 
 
 	return (
 		<>
-			<Text color="textContrastMedium" leading="snug" size="xs">
+			<Text color="secondary" leading="snug" size="xs">
 				{codeToLanguageName(source, LOCALE)}
 			</Text>
 			<ArrowRightIcon className={css.arrowIcon} />
-			<Text color="textContrastMedium" leading="snug" size="xs">
+			<Text color="secondary" leading="snug" size="xs">
 				{codeToLanguageName(target, LOCALE)}
 			</Text>
 		</>

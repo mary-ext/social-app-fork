@@ -34,7 +34,7 @@ export const pill = recipe(
 		base: {
 			vars: { [sizeLeadingVar]: String(lineHeight.tight) },
 			display: 'inline-block',
-			backgroundColor: vars.palette.negative_500,
+			backgroundColor: vars.negative.solid,
 		},
 		defaultVariants: { size: 'small' },
 		variants: {

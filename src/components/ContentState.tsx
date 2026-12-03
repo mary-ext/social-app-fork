@@ -72,7 +72,7 @@ export function ContentState({
 						{title}
 					</Text>
 				)}
-				<Text align="center" className={css.message} color="textContrastHigh">
+				<Text align="center" className={css.message} color="primary">
 					{message}
 				</Text>
 			</Stack>

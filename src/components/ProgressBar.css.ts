@@ -5,7 +5,7 @@ import { vars } from '#/styles/contract.css';
 export const track = style({
 	overflow: 'hidden',
 	borderRadius: 999,
-	backgroundColor: vars.palette.contrast_100,
+	backgroundColor: vars.bg.mutedHover,
 	width: '100%',
 	height: 6,
 });
@@ -15,6 +15,6 @@ export const fill = style({
 	transitionProperty: 'width',
 	transitionTimingFunction: 'ease-out',
 	borderRadius: 'inherit',
-	backgroundColor: vars.palette.primary_500,
+	backgroundColor: vars.accent.solid,
 	height: '100%',
 });

@@ -96,7 +96,7 @@ function DialogInner({ handle }: { handle: Dialog.DialogHandle }) {
 			<Stack gap="xs">
 				<Dialog.Title>{m['common.mutedWord.action.add']()}</Dialog.Title>
 
-				<Text size="md_sub" color="textContrastMedium">
+				<Text size="md_sub" color="secondary">
 					{m['components.dialogs.mutedWord.description']()}
 				</Text>
 			</Stack>
@@ -147,7 +147,7 @@ function DialogInner({ handle }: { handle: Dialog.DialogHandle }) {
 
 			{error && (
 				<div className={styles.error}>
-					<Text className={styles.errorText} color="white">
+					<Text className={styles.errorText} color="onNegative">
 						{error}
 					</Text>
 				</div>
@@ -170,7 +170,7 @@ function DialogInner({ handle }: { handle: Dialog.DialogHandle }) {
 					size="small"
 				>
 					<ButtonText>{m['common.action.add']()}</ButtonText>
-					{isPending && <ButtonSpinner color="white" label={m['components.dialogs.list.adding']()} />}
+					{isPending && <ButtonSpinner label={m['components.dialogs.list.adding']()} />}
 				</Button>
 			</Dialog.Actions>
 		</Stack>

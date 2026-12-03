@@ -42,13 +42,13 @@ export function MessagesListInfoPanel({ convo }: { convo: Extract<ConvoWithDetai
 		<div className={css.root}>
 			<UserAvatar avatar={profile.avatar} size={88} type={profile.associated?.labeler ? 'labeler' : 'user'} />
 			<div className={css.nameRow}>
-				<Text color="text" size="_2xl" weight="bold">
+				<Text color="primary" size="_2xl" weight="bold">
 					{profile.handle}
 				</Text>
 				<ProfileBadges profile={profile} size="lg" />
 			</div>
 			{displayName ? (
-				<Text className={css.handle} color="textContrastHigh" size="sm">
+				<Text className={css.handle} color="primary" size="sm">
 					{displayName}
 				</Text>
 			) : null}

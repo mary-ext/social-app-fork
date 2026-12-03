@@ -120,7 +120,7 @@ export function SubscribeProfileDialogBody({
 					<Dialog.Title>{m['components.activityNotifications.subscribe']()}</Dialog.Title>
 					<Dialog.Close />
 				</Dialog.TitleRow>
-				<Text color="textContrastMedium" size="md">
+				<Text color="secondary" size="md">
 					{m['components.activityNotifications.activityHint']()}
 				</Text>
 			</Stack>
@@ -160,7 +160,7 @@ export function SubscribeProfileDialogBody({
 			<Dialog.Actions>
 				<Button {...buttonProps} variant="solid">
 					<ButtonText>{buttonProps.label}</ButtonText>
-					{isSaving && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+					{isSaving && <ButtonSpinner label={m['common.status.saving']()} />}
 				</Button>
 			</Dialog.Actions>
 		</Stack>

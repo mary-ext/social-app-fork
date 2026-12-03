@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, space } from '#/styles/tokens.css';
 
 const AVATAR_SIZE = 94;
@@ -11,7 +11,7 @@ export const AVATAR_OVERHANG = AVATAR_SIZE - AVATAR_LIFT;
 
 export const frame = style({
 	position: 'relative',
-	backgroundColor: colors.bg,
+	backgroundColor: vars.bg.base,
 });
 
 export const bannerButton = style({
@@ -54,15 +54,15 @@ export const avatarRing = style({
 	borderWidth: 2,
 	borderStyle: 'solid',
 	borderRadius: borderRadius.full,
-	borderColor: colors.bg,
-	backgroundColor: colors.bg,
+	borderColor: vars.bg.base,
+	backgroundColor: vars.bg.base,
 	width: AVATAR_SIZE,
 	height: AVATAR_SIZE,
 });
 
 export const avatarRingLive = style({
 	borderWidth: 3,
-	borderColor: colors.negative_500,
+	borderColor: vars.negative.solid,
 });
 
 export const avatarRingLabeler = style({

@@ -22,10 +22,10 @@ export const popup = style({
 	boxSizing: 'content-box',
 	blockSize: fallbackVar(contentSizeVars.blockSize, 'auto'),
 	inlineSize: fallbackVar(contentSizeVars.inlineSize, 'auto'),
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.md,
 	boxShadow: vars.shadow.lg,
-	backgroundColor: vars.palette.contrast_0,
+	backgroundColor: vars.bg.elevated,
 	overflow: 'hidden',
 	selectors: {
 		'&[data-closed]': hidden,

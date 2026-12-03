@@ -41,7 +41,7 @@ export function MissingFeed({ error, uri }: { error: unknown; uri: string }) {
 					<Text className={css.italic} numberOfLines={1} weight="medium">
 						{type === 'feed' ? m['view.feeds.feed.unavailable.title']() : m['view.feeds.list.deleted']()}
 					</Text>
-					<Text className={css.italic} color="textContrastMedium" numberOfLines={1} size="md_sub">
+					<Text className={css.italic} color="secondary" numberOfLines={1} size="md_sub">
 						{m['view.feeds.a11y.clickForInfo']()}
 					</Text>
 				</div>
@@ -78,11 +78,11 @@ function DialogInner({
 				</Dialog.Title>
 				<Dialog.Close />
 			</Dialog.TitleRow>
-			<Text color="textContrastHigh">
+			<Text color="primary">
 				{type === 'feed' ? m['view.feeds.feed.unavailable.message']() : m['view.feeds.list.notFound']()}
 			</Text>
 			<Dialog.Divider />
-			<Text color="textContrastHigh" weight="semiBold">
+			<Text color="primary" weight="semiBold">
 				{type === 'feed' ? m['view.feeds.feed.a11y.creator']() : m['view.feeds.list.a11y.creator']()}
 			</Text>
 			{profile && moderationOpts && (
@@ -96,26 +96,26 @@ function DialogInner({
 				</div>
 			)}
 			{isProfileError && (
-				<Text className={css.notice} color="textContrastHigh" align="center">
+				<Text className={css.notice} color="primary" align="center">
 					{m['view.feeds.profile.notFound']()}
 				</Text>
 			)}
 			{type === 'feed' && (
 				<>
-					<Text className={css.labelSpaced} color="textContrastHigh" weight="semiBold">
+					<Text className={css.labelSpaced} color="primary" weight="semiBold">
 						{m['view.feeds.feed.a11y.identifier']()}
 					</Text>
-					<Text className={css.italic} color="textContrastHigh">
+					<Text className={css.italic} color="primary">
 						{atUri.rkey}
 					</Text>
 				</>
 			)}
 			{error instanceof Error && (
 				<>
-					<Text className={css.labelSpaced} color="textContrastHigh" weight="semiBold">
+					<Text className={css.labelSpaced} color="primary" weight="semiBold">
 						{m['view.feeds.a11y.errorMessage']()}
 					</Text>
-					<Text className={css.italic} color="textContrastHigh">
+					<Text className={css.italic} color="primary">
 						{cleanError(error.message)}
 					</Text>
 				</>

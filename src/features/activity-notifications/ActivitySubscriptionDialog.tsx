@@ -38,7 +38,7 @@ function Inner() {
 				<Text size="lg" weight="semiBold">
 					{m['screens.settings.activitySubscription.allowNotifying']()}
 				</Text>
-				<Text color="textContrastMedium" size="sm">
+				<Text color="secondary" size="sm">
 					{m['screens.settings.activitySubscription.prompt']()}
 				</Text>
 			</div>

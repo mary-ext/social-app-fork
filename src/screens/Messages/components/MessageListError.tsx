@@ -27,7 +27,7 @@ export function MessageListError({ item }: { item: ConvoItem & { type: 'error' }
 			<div className={css.inner}>
 				<CircleInfo className={css.circleInfoIcon} />
 
-				<Text color="textContrastMedium">
+				<Text color="secondary">
 					{description}
 					{item.retry && (
 						<>

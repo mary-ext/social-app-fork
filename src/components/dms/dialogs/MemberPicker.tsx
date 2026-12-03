@@ -419,7 +419,7 @@ export function ProfileRowContent({
 				<div className={css.column}>
 					<ProfileCard.Handle profile={profile} />
 
-					<Text color="textContrastHigh" numberOfLines={2} size="md_sub">
+					<Text color="primary" numberOfLines={2} size="md_sub">
 						{disabledMessage}
 					</Text>
 				</div>
@@ -433,7 +433,7 @@ export function ProfileRowContent({
 export function SectionLabel({ message }: { message: string }) {
 	return (
 		<div className={css.label}>
-			<Text color="textContrastHigh" size="md_sub" weight="semiBold">
+			<Text color="primary" size="md_sub" weight="semiBold">
 				{message}
 			</Text>
 		</div>
@@ -443,10 +443,10 @@ export function SectionLabel({ message }: { message: string }) {
 export function Empty({ message }: { message: string }) {
 	return (
 		<div className={css.empty}>
-			<Text className={css.emptyMessage} color="textContrastHigh" size="sm">
+			<Text className={css.emptyMessage} color="primary" size="sm">
 				{message}
 			</Text>
-			<Text color="textContrastLow" size="xs">
+			<Text color="subtle" size="xs">
 				(╯°□°)╯︵ ┻━┻
 			</Text>
 		</div>

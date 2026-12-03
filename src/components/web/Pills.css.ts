@@ -35,18 +35,18 @@ export const pill = recipe(
 			background: 'none',
 			minWidth: 0,
 			maxWidth: '100%',
-			color: vars.palette.contrast_700,
+			color: vars.fg.secondary,
 			cursor: 'pointer',
 			selectors: {
-				'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: 2 },
-				[hover()]: { backgroundColor: vars.palette.contrast_50 },
+				'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
+				[hover()]: { backgroundColor: vars.bg.muted },
 			},
 		},
 		defaultVariants: { bg: true, size: 'sm' },
 		variants: {
 			bg: {
 				false: {},
-				true: { backgroundColor: vars.palette.contrast_25 },
+				true: { backgroundColor: vars.bg.subtle },
 			},
 			size: {
 				lg: { gap: 5, padding: 5 },
@@ -66,7 +66,7 @@ export const followsYou = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: 4,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	paddingBlock: 3,
 	paddingInline: 6,
 });

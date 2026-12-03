@@ -114,7 +114,7 @@ function PostMeta(opts: PostMetaOpts): ReactNode {
 				<ProfileHoverCard profile={author}>
 					<AuthorLink
 						className={css.handle}
-						color="textContrastHigh"
+						color="primary"
 						weight="semiBold"
 						disabled={disabled}
 						label={m['common.profile.action.view']()}
@@ -139,7 +139,7 @@ function PostMeta(opts: PostMetaOpts): ReactNode {
 								<AuthorLink
 									align="right"
 									className={css.timestamp}
-									color="textContrastMedium"
+									color="secondary"
 									disabled={disabled}
 									label={timestampLabel}
 									onPress={onBeforePressPost}

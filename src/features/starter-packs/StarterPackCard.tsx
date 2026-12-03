@@ -96,7 +96,7 @@ function TitleAndByline({ starterPack }: { starterPack: AnyStarterPackView }) {
 			<Text size="md" weight="semiBold" numberOfLines={2}>
 				{record.name}
 			</Text>
-			<Text size="md_sub" color="textContrastMedium" numberOfLines={1}>
+			<Text size="md_sub" color="secondary" numberOfLines={1}>
 				{creator?.did === currentAccount?.did
 					? m['common.starterPack.byYou']()
 					: m['components.starterPack.card.byline']({ handle: creator.handle })}
@@ -123,7 +123,7 @@ function JoinedCount({ starterPack }: { starterPack: AnyStarterPackView }) {
 		return null;
 	}
 	return (
-		<Text size="md_sub" weight="semiBold" color="textContrastMedium">
+		<Text size="md_sub" weight="semiBold" color="secondary">
 			{m['components.starterPack.card.joinedCount']({ count: joinedAllTimeCount })}
 		</Text>
 	);
@@ -209,7 +209,7 @@ function TitleAndBylinePlaceholder() {
 	return (
 		<Skeleton.Col grow>
 			<Skeleton.Text size="md" width="60%" />
-			<Skeleton.Text color="contrast_25" size="md_sub" width="40%" />
+			<Skeleton.Text color="subtle" size="md_sub" width="40%" />
 		</Skeleton.Col>
 	);
 }

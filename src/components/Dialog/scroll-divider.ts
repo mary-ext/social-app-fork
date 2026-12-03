@@ -1,6 +1,6 @@
 import type { GlobalStyleRule } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { zIndex } from '#/styles/tokens.css';
 
 /**
@@ -22,7 +22,7 @@ export const getScrollDivider = (edge: 'bottom' | 'top'): GlobalStyleRule => {
 		transitionDuration: '150ms',
 		transitionProperty: 'opacity',
 		opacity: 0,
-		backgroundColor: colors.contrast_200,
+		backgroundColor: vars.border.default,
 		height: 1,
 		pointerEvents: 'none',
 		content: '""',

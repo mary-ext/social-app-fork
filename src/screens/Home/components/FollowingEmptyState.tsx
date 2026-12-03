@@ -16,7 +16,7 @@ export function FollowingEmptyState() {
 			<div className={css.iconBox}>
 				<MagnifyingGlassIcon className={css.magnifyingGlassIcon} />
 			</div>
-			<Text align="center" className={css.message} color="textContrastHigh" size="md" weight="medium">
+			<Text align="center" className={css.message} color="primary" size="md" weight="medium">
 				{m['view.posts.feed.followingEmpty']()}
 			</Text>
 			<div className={css.buttonWrap}>
@@ -33,7 +33,7 @@ export function FollowingEmptyState() {
 			<Text
 				align="center"
 				className={clsx(css.message, css.sectionText)}
-				color="textContrastHigh"
+				color="primary"
 				size="md"
 				weight="medium"
 			>

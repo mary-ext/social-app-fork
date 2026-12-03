@@ -2,7 +2,7 @@ import { fallbackVar, style } from '@vanilla-extract/css';
 
 import { bottomBarHeightVar } from '#/components/Shell/Shell.css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space, zIndex } from '#/styles/tokens.css';
 
 export const fab = style({
@@ -15,7 +15,7 @@ export const fab = style({
 	zIndex: zIndex.raised,
 	border: 'none',
 	borderRadius: 9999,
-	backgroundColor: colors.primary_500,
+	backgroundColor: vars.accent.solid,
 	padding: 0,
 	width: 56,
 	height: 56,
@@ -31,5 +31,5 @@ export const fab = style({
 export const fabIcon = style({
 	width: iconSize.xl,
 	height: iconSize.xl,
-	color: '#fff',
+	color: vars.accent.onSolid,
 });

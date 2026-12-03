@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 export const outer = style({
@@ -15,7 +15,7 @@ export const pill = style({
 	justifyContent: 'space-between',
 	padding: space.md,
 	borderRadius: borderRadius.full,
-	background: colors.contrast_50,
+	background: vars.bg.muted,
 });
 
 export const inner = style({
@@ -34,7 +34,7 @@ export const textColumn = style({
 export const icon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.contrast_700,
+	color: vars.fg.secondary,
 	marginRight: space.sm,
 });
 

@@ -17,7 +17,7 @@ export function Unavailable({ className }: { className?: string }) {
 	return (
 		<div className={clsx(css.unavailable, className)}>
 			<WarningIcon className={css.warningIcon} />
-			<Text size="md" weight="medium" color="textContrastMedium">
+			<Text size="md" weight="medium" color="secondary">
 				{m['common.chat.error.inviteUnavailable']()}
 			</Text>
 		</div>

@@ -7,7 +7,7 @@ export const box = style({
 	borderWidth: 1,
 	borderStyle: 'solid',
 	borderRadius: 8,
-	borderColor: vars.palette.contrast_100,
+	borderColor: vars.border.subtle,
 	padding: 12,
 });
 

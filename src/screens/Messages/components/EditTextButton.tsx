@@ -28,7 +28,7 @@ export function EditTextButton({
 			{children}
 
 			<span className={css.editLabel}>
-				<Text color="textContrastMedium" size="sm" weight="medium">
+				<Text color="secondary" size="sm" weight="medium">
 					{m['common.action.edit']()}
 				</Text>
 			</span>

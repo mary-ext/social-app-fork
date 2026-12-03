@@ -6,7 +6,7 @@ import * as styles from './SectionLabelRow.css';
 /** an uppercase heading that groups the rows beneath it (e.g. "Recent", "Search options"). */
 export function SectionLabelRow({ row }: { row: Extract<ListRow, { kind: 'sectionLabel' }> }) {
 	return (
-		<Text className={styles.label} color="textContrastMedium">
+		<Text className={styles.label} color="secondary">
 			{row.label}
 		</Text>
 	);

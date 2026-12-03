@@ -39,7 +39,7 @@ function DialogInner({ handle, profile }: { handle: Dialog.DialogHandle; profile
 	return (
 		<div className={css.body}>
 			<RobotIcon className={css.icon} />
-			<Text align="center" className={css.text} color="textContrastHigh" size="md">
+			<Text align="center" className={css.text} color="primary" size="md">
 				{description}
 			</Text>
 			<Dialog.Actions direction="column">

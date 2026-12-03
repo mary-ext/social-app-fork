@@ -4,7 +4,7 @@ import { TREE_AVI_WIDTH, TREE_INDENT } from '#/screens/PostThread/const';
 
 import { OUTER_SPACE, REPLY_LINE_WIDTH } from '#/components/PostLayout.const';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, space } from '#/styles/tokens.css';
 
 export const guide = style({
@@ -14,7 +14,7 @@ export const guide = style({
 	flexShrink: 0,
 	borderRightWidth: REPLY_LINE_WIDTH,
 	borderRightStyle: 'solid',
-	borderRightColor: colors.borderContrastLow,
+	borderRightColor: vars.border.subtle,
 	width: TREE_INDENT + TREE_AVI_WIDTH / 2,
 });
 
@@ -32,8 +32,8 @@ export const connector = style({
 	borderBottomStyle: 'solid',
 	borderLeftStyle: 'solid',
 	borderBottomLeftRadius: borderRadius.sm,
-	borderBottomColor: colors.borderContrastLow,
-	borderLeftColor: colors.borderContrastLow,
+	borderBottomColor: vars.border.subtle,
+	borderLeftColor: vars.border.subtle,
 	width: OUTER_SPACE,
 	height: TREE_AVI_WIDTH / 2 + REPLY_LINE_WIDTH / 2 + OUTER_SPACE / 2,
 });
@@ -55,6 +55,6 @@ export const replyChildLine = style({
 	flex: 1,
 	borderRightWidth: REPLY_LINE_WIDTH,
 	borderRightStyle: 'solid',
-	borderRightColor: colors.borderContrastLow,
+	borderRightColor: vars.border.subtle,
 	width: '50%',
 });

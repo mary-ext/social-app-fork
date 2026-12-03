@@ -28,7 +28,7 @@ import { type RouteParams, useRouter } from '#/router';
 
 import * as css from './StarterPackScreen.css';
 
-const PromptSpinner = () => <Spinner color="white" label={m['common.status.saving']()} size="sm" />;
+const PromptSpinner = () => <Spinner color="inherit" label={m['common.status.saving']()} size="sm" />;
 
 export function OverflowMenu({
 	starterPack,

@@ -1,6 +1,5 @@
 import { generateIdentifier, style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { HOVER, MOUSE, TOUCH } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
@@ -56,7 +55,7 @@ export const flash = style({
 	bottom: -CLUSTERED_MESSAGE_GAP,
 	left: 0,
 	right: 0,
-	background: colors.primary_100,
+	background: vars.accent.subtleHover,
 	opacity: 0,
 	pointerEvents: 'none',
 });
@@ -215,8 +214,8 @@ export const blockedBubble = style({
 	flexShrink: 1,
 	paddingBlock: space.sm,
 	paddingInline: space.md,
-	border: `1px solid ${colors.borderContrastHigh}`,
-	background: colors.bg,
+	border: `1px solid ${vars.border.strong}`,
+	background: vars.bg.base,
 });
 
 export const replyCaption = recipe(
@@ -283,10 +282,10 @@ export const reactionPill = style({
 	flexDirection: 'row',
 	gap: space._2xs,
 	alignItems: 'center',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.lg,
 	boxShadow: vars.shadow.xs,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingBlock: 7,
 	paddingInline: space.sm,
 });
@@ -297,14 +296,14 @@ export const reactionPillButton = style({
 	cursor: 'pointer',
 	selectors: {
 		'&:focus-visible': {
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: 2,
 		},
 	},
 });
 
 export const reactionPillSelected = style({
-	backgroundColor: vars.palette.primary_100,
+	backgroundColor: vars.accent.subtleHover,
 });
 
 export const reactionGlyph = style({
@@ -318,5 +317,5 @@ export const reactionCount = style({
 export const arrowCornerDownRightIcon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

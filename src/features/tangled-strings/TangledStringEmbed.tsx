@@ -91,7 +91,7 @@ export function TangledStringEmbed({ target, className, onOpen }: TangledStringE
 						onPress={onOpen}
 						tabIndex={-1}
 					>
-						<Text color="textContrastMedium" size="xs">
+						<Text color="secondary" size="xs">
 							tangled.org
 						</Text>
 					</ExternalLink>
@@ -108,7 +108,7 @@ export function TangledStringEmbed({ target, className, onOpen }: TangledStringE
 					/>
 				) : error ? (
 					<div className={css.message}>
-						<Text color="textContrastMedium" size="md_sub" weight="medium">
+						<Text color="secondary" size="md_sub" weight="medium">
 							{m['components.post.tangledString.error']()}
 						</Text>
 					</div>
@@ -122,7 +122,7 @@ export function TangledStringEmbed({ target, className, onOpen }: TangledStringE
 
 				<div className={css.footerRight}>
 					{record ? (
-						<Text color="textContrastMedium" size="xs">
+						<Text color="secondary" size="xs">
 							{m['components.post.tangledString.lineCount']({
 								lineCount: countLines(record.contents),
 							})}
@@ -176,13 +176,7 @@ const Byline = ({ actor }: { actor: ActorIdentifier }) => {
 	const content = (
 		<>
 			<UserAvatar avatar={author.avatar} size={20} type="user" />
-			<Text
-				className={css.bylineHandle}
-				color="textContrastMedium"
-				numberOfLines={1}
-				size="sm"
-				weight="medium"
-			>
+			<Text className={css.bylineHandle} color="secondary" numberOfLines={1} size="sm" weight="medium">
 				{author.handle}
 			</Text>
 		</>

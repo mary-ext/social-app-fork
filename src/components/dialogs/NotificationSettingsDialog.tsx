@@ -71,7 +71,7 @@ function Inner({
 					<Dialog.Close />
 				</Dialog.TitleRow>
 
-				<Text color="textContrastMedium" size="md">
+				<Text color="secondary" size="md">
 					{subtitleText}
 				</Text>
 			</Stack>

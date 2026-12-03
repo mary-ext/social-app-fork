@@ -44,7 +44,7 @@ export function MetaRow({
 			node: (
 				<span className={styles.metaItem}>
 					{DomainIcon && <DomainIcon className={styles.publisherIcon} />}
-					<Text size="xs" color="textContrastMedium" numberOfLines={1}>
+					<Text size="xs" color="secondary" numberOfLines={1}>
 						{articleDomain}
 					</Text>
 				</span>
@@ -56,7 +56,7 @@ export function MetaRow({
 		items.push({
 			key: 'author',
 			node: (
-				<Text size="xs" color="textContrastMedium" numberOfLines={1}>
+				<Text size="xs" color="secondary" numberOfLines={1}>
 					{m['components.post.publication.byAuthor']({ handle: authorProfile.handle })}
 				</Text>
 			),
@@ -72,7 +72,7 @@ export function MetaRow({
 			{items.map((item, i) => (
 				<Fragment key={item.key}>
 					{i > 0 && (
-						<Text size="xs" color="textContrastMedium">
+						<Text size="xs" color="secondary">
 							•
 						</Text>
 					)}

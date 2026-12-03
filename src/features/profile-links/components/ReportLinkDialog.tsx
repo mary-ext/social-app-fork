@@ -41,7 +41,7 @@ export function ReportLinkDialog({
 						<Dialog.Header.Title>{m['features.profileLinks.report.title']()}</Dialog.Header.Title>
 					</Dialog.Header.Root>
 					<Dialog.Body>
-						<Text className={css.description} color="textContrastHigh">
+						<Text className={css.description} color="primary">
 							{m['features.profileLinks.report.description']()}
 						</Text>
 						{links.map((link) => {
@@ -63,7 +63,7 @@ export function ReportLinkDialog({
 										<Text numberOfLines={1} weight="semiBold">
 											{label}
 										</Text>
-										<Text color="textContrastMedium" numberOfLines={1} size="sm">
+										<Text color="secondary" numberOfLines={1} size="sm">
 											{formatLinkUrl(link.url)}
 										</Text>
 									</span>

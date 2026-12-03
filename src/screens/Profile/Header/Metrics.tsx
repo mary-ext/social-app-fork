@@ -21,16 +21,16 @@ export function ProfileHeaderMetrics() {
 	return (
 		<div className={css.row}>
 			<InlineLinkText
-				color="text"
+				color="primary"
 				label={m['screens.profile.follow.following.countLabel']({ count: followsCount })}
 				to={{ name: 'ProfileFollows', actor: profile.did }}
 			>
-				<Text color="textContrastMedium" size="md">
+				<Text color="secondary" size="md">
 					<Trans
 						inputs={{ count: followsCount, formatted: formatCount(followsCount) }}
 						markup={{
 							t0: ({ children }) => (
-								<Text color="text" size="md" weight="semiBold">
+								<Text color="primary" size="md" weight="semiBold">
 									{children}
 								</Text>
 							),
@@ -40,19 +40,19 @@ export function ProfileHeaderMetrics() {
 				</Text>
 			</InlineLinkText>
 			<InlineLinkText
-				color="text"
+				color="primary"
 				label={m['common.follow.followersCount']({
 					count: followersCount,
 					formatted: formatCount(followersCount),
 				})}
 				to={{ name: 'ProfileFollowers', actor: profile.did }}
 			>
-				<Text color="textContrastMedium" size="md">
+				<Text color="secondary" size="md">
 					<Trans
 						inputs={{ count: followersCount, formatted: formatCount(followersCount) }}
 						markup={{
 							t0: ({ children }) => (
-								<Text color="text" size="md" weight="semiBold">
+								<Text color="primary" size="md" weight="semiBold">
 									{children}
 								</Text>
 							),

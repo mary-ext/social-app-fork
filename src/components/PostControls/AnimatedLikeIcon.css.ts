@@ -21,8 +21,8 @@ const circle = style({
 	width: sizeVar,
 	height: sizeVar,
 });
-export const circle1 = style([circle, { backgroundColor: vars.palette.pink }]);
-export const circle2 = style([circle, { backgroundColor: vars.palette.contrast_0 }]);
+export const circle1 = style([circle, { backgroundColor: vars.social.like }]);
+export const circle2 = style([circle, { backgroundColor: vars.bg.base }]);
 
 export const heart = style({
 	width: sizeVar,

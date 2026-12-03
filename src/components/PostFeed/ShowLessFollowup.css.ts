@@ -1,19 +1,19 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
 export const root = recipe(
 	{
 		base: {
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 			padding: space.sm,
 		},
 		variants: {
 			topBorder: {
 				true: {
-					borderTop: `1px solid ${colors.borderContrastLow}`,
+					borderTop: `1px solid ${vars.border.subtle}`,
 				},
 			},
 		},
@@ -25,16 +25,16 @@ export const card = style({
 	display: 'flex',
 	flexDirection: 'row',
 	gap: space.sm,
-	border: `1px solid ${colors.borderContrastLow}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.bg,
+	backgroundColor: vars.bg.base,
 	padding: space.md,
 });
 
 export const icon = style({
 	width: iconSize.md,
 	height: iconSize.md,
-	color: colors.contrast_500,
+	color: vars.fg.muted,
 	margin: (20 - 18) / 2,
 });
 

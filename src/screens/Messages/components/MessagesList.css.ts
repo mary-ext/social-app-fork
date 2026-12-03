@@ -23,7 +23,7 @@ export const scroller = style({
 	// RN clips it natively, web would otherwise show a horizontal scrollbar.
 	overflowX: 'hidden',
 	scrollbarWidth: 'thin',
-	scrollbarColor: `${vars.palette.contrast_100} transparent`,
+	scrollbarColor: `${vars.border.subtle} transparent`,
 	scrollbarGutter: 'stable',
 });
 

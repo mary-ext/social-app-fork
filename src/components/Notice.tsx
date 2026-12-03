@@ -49,7 +49,7 @@ export function Notice({
 						{title}
 					</Text>
 				)}
-				<Text color="textContrastHigh" size="md_sub">
+				<Text color="primary" size="md_sub">
 					{children}
 				</Text>
 

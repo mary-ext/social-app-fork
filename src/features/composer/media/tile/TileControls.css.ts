@@ -24,13 +24,13 @@ const badge = style({
 const inlineBadge = style({
 	// prevent grid stretch in voice tiles.
 	width: 'fit-content',
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 });
 
 const inlineControl = style({
 	backgroundColor: 'transparent',
 	selectors: {
-		[hover(':not(:disabled)')]: { backgroundColor: vars.palette.contrast_100 },
+		[hover(':not(:disabled)')]: { backgroundColor: vars.bg.mutedHover },
 		'&:disabled': { opacity: 0.5, cursor: 'default' },
 	},
 });
@@ -71,11 +71,11 @@ export const chip = recipe(
 export const icon = style([overlayIcon]);
 
 export const chipCheck = style({
-	color: vars.palette.positive_500,
+	color: vars.positive.solid,
 });
 
 export const chipWarning = style({
-	color: vars.palette.negative_500,
+	color: vars.negative.fg,
 });
 
 export const uploadBadge = recipe(
@@ -102,7 +102,7 @@ export const button = recipe(
 		},
 		variants: {
 			variant: {
-				inline: [inlineControl, { color: vars.palette.contrast_700 }],
+				inline: [inlineControl, { color: vars.fg.secondary }],
 				overlay: [overlay],
 			},
 		},

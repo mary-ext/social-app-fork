@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const confirm = style({
@@ -27,5 +27,5 @@ export const memberValue = style({
 export const chainLinkBrokenIcon = style({
 	width: iconSize._4xl,
 	height: iconSize._4xl,
-	color: colors.negative_500,
+	color: vars.negative.fg,
 });

@@ -25,7 +25,7 @@ export function Tooltip({ children, label }: TooltipProps) {
 			<BaseTooltip.Trigger render={children} />
 			<BaseTooltip.Positioner side="top" sideOffset={6}>
 				<BaseTooltip.Popup className={styles.popup}>
-					<Text color="text" size="sm" weight="medium">
+					<Text color="inherit" size="sm" weight="medium">
 						{label}
 					</Text>
 				</BaseTooltip.Popup>

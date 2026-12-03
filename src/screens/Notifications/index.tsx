@@ -115,7 +115,7 @@ export function NotificationsScreen() {
 								shape="round"
 							>
 								{isLoading ? (
-									<ButtonSpinner color="default" label={m['common.status.loading']()} />
+									<ButtonSpinner label={m['common.status.loading']()} />
 								) : (
 									<ButtonIcon icon={SettingsIcon} size="lg" />
 								)}

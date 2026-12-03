@@ -13,7 +13,7 @@ export const body = style({
 export const list = style({
 	flexShrink: 0,
 	containerType: 'inline-size',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 10,
 	overflow: 'hidden',
 });
@@ -31,7 +31,7 @@ export const row = style({
 	paddingBlock: 10,
 	paddingInline: '12px 8px',
 	selectors: {
-		'& + &': { borderTop: `1px solid ${vars.palette.contrast_100}` },
+		'& + &': { borderTop: `1px solid ${vars.border.subtle}` },
 	},
 	'@container': {
 		'(min-width: 380px)': {
@@ -45,7 +45,7 @@ export const icon = style({
 	gridArea: 'icon',
 	width: iconSize.md,
 	height: iconSize.md,
-	color: vars.palette.contrast_600,
+	color: vars.fg.secondary,
 });
 
 export const name = style({
@@ -79,7 +79,7 @@ export const messageIcon = style({
 	marginTop: 1,
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: vars.palette.negative_600,
+	color: vars.negative.fg,
 });
 
 export const dropZone = recipe(
@@ -91,7 +91,7 @@ export const dropZone = recipe(
 			gap: 10,
 			alignItems: 'center',
 			justifyContent: 'center',
-			border: `1.5px dashed ${vars.palette.contrast_200}`,
+			border: `1.5px dashed ${vars.border.default}`,
 			borderRadius: 10,
 			padding: 12,
 			minHeight: 60,
@@ -100,8 +100,8 @@ export const dropZone = recipe(
 			active: {
 				false: {},
 				true: {
-					borderColor: vars.palette.primary_500,
-					backgroundColor: vars.palette.primary_25,
+					borderColor: vars.accent.solid,
+					backgroundColor: vars.accent.subtle,
 				},
 			},
 		},

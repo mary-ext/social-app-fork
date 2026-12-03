@@ -10,7 +10,7 @@ import XIcon from '#/icons/central/CrossLarge_round_outlined_radius1_stroke2.svg
 import WarningIcon from '#/icons/central/ExclamationTriangle_round_outlined_radius1_stroke2.svg';
 import PlusIcon from '#/icons/central/PlusSmall_round_outlined_radius1_stroke2.svg';
 import { m } from '#/paraglide/messages';
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 import { useComposer } from '../../context';
 import { keepEditorFocus } from '../../shared/editor-focus';
@@ -202,10 +202,10 @@ const UploadBadge = ({ variant, upload }: { variant?: TileVariant; upload: Pendi
 	return (
 		<div className={css.uploadBadge({ variant })}>
 			<ProgressCircle
-				color={onMedia ? 'white' : colors.primary_500}
+				color={onMedia ? 'white' : vars.accent.solid}
 				progress={upload.progress}
 				size={18}
-				trackColor={onMedia ? 'rgba(255, 255, 255, 0.25)' : colors.borderContrastLow}
+				trackColor={onMedia ? 'rgba(255, 255, 255, 0.25)' : vars.border.subtle}
 			/>
 			{getUploadLabel(upload)}
 		</div>

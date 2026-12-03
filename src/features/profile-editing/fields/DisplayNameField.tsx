@@ -43,7 +43,7 @@ export const DisplayNameField = ({
 					placeholder={m['screens.profile.editProfile.displayName.placeholder']()}
 				/>
 				{tooLong && (
-					<Text size="sm" weight="semiBold" color="negative_400" className={styles.errorText}>
+					<Text size="sm" weight="semiBold" color="negative" className={styles.errorText}>
 						{m['screens.profile.editProfile.displayName.tooLong']({ max: MAX_DISPLAY_NAME })}
 					</Text>
 				)}

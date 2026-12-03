@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, space } from '#/styles/tokens.css';
 
 export const emptyContainer = style({
@@ -17,8 +17,8 @@ export const emptyBox = style({
 	width: '100%',
 	paddingBlock: space.md,
 	paddingInline: space.lg,
-	backgroundColor: colors.contrast_25,
-	border: `1px solid ${colors.borderContrastLow}`,
+	backgroundColor: vars.bg.subtle,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.sm,
 });
 
@@ -28,6 +28,6 @@ export const info = style({
 	width: '100%',
 	paddingBlock: space.md,
 	paddingInline: space.xl,
-	backgroundColor: colors.contrast_25,
-	borderBottom: `1px solid ${colors.borderContrastLow}`,
+	backgroundColor: vars.bg.subtle,
+	borderBottom: `1px solid ${vars.border.subtle}`,
 });

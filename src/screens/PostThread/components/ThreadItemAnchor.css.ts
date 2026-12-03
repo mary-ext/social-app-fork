@@ -4,7 +4,7 @@ import { LINEAR_AVI_WIDTH } from '#/screens/PostThread/const';
 
 import { OUTER_SPACE } from '#/components/PostLayout.const';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { HOVER, MOUSE, PRESSING } from '#/styles/interaction';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -106,8 +106,8 @@ export const statsRow = style({
 	borderBottomWidth: 1,
 	borderTopStyle: 'solid',
 	borderBottomStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
-	borderBottomColor: colors.borderContrastLow,
+	borderTopColor: vars.border.subtle,
+	borderBottomColor: vars.border.subtle,
 	paddingTop: space.md,
 	paddingBottom: space.md,
 });
@@ -135,7 +135,7 @@ export const archivedPill = style({
 	alignItems: 'center',
 	border: 'none',
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingTop: 3,
 	paddingRight: 6,
 	paddingBottom: 3,
@@ -144,7 +144,7 @@ export const archivedPill = style({
 	cursor: 'pointer',
 	selectors: {
 		[`${MOUSE} &${HOVER}, &:focus-visible, ${PRESSING}`]: {
-			backgroundColor: colors.contrast_50,
+			backgroundColor: vars.bg.muted,
 		},
 	},
 });
@@ -166,7 +166,7 @@ export const deletedRow = style({
 	flexDirection: 'row',
 	alignItems: 'center',
 	borderRadius: borderRadius.sm,
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingTop: space.md,
 	paddingBottom: space.md,
 });
@@ -177,13 +177,13 @@ export const deletedIcon = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	width: LINEAR_AVI_WIDTH,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const calendarClockIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.yellow,
+	color: vars.warning.solid,
 });
 
 export const trashIcon = style({

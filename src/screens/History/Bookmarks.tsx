@@ -157,7 +157,7 @@ function BookmarkNotFound({
 			<Skele.Col gap="xs">
 				<Skele.Text size="md" width="25%" />
 
-				<Text className={css.deletedMessage} color="textContrastMedium" size="md">
+				<Text className={css.deletedMessage} color="secondary" size="md">
 					{m['screens.bookmarks.deletedPost']()}
 				</Text>
 			</Skele.Col>

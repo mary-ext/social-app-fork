@@ -17,7 +17,7 @@ export type Color = RecipeVariants<typeof styles.text>['color'];
 
 /** Loading placeholder for a line of {@link Text}: a rounded bar sized to the matching `size`'s line box. */
 export function Text({
-	color = 'contrast_50',
+	color = 'muted',
 	size = 'md',
 	width,
 }: {
@@ -76,7 +76,7 @@ export function Col({
 export function Circle({
 	blend,
 	children,
-	color = 'contrast_50',
+	color = 'muted',
 	size,
 }: {
 	/** When true, lowers the placeholder's opacity so it recedes behind foreground content. */
@@ -101,7 +101,7 @@ export function Circle({
  */
 export function Pill({
 	blend,
-	color = 'contrast_50',
+	color = 'muted',
 	size,
 }: {
 	/** When true, lowers the placeholder's opacity so it recedes behind foreground content. */
@@ -127,7 +127,7 @@ export function Pill({
 export function Square({ radius = borderRadius.xs, size }: { radius?: number; size: number }) {
 	return (
 		<div
-			className={styles.square({ color: 'contrast_50' })}
+			className={styles.square({ color: 'muted' })}
 			style={assignInlineVars({ [styles.boxSizeVar]: `${size}px`, [styles.squareRadiusVar]: `${radius}px` })}
 		/>
 	);
@@ -135,12 +135,12 @@ export function Square({ radius = borderRadius.xs, size }: { radius?: number; si
 
 /** paragraph of text-line placeholders that closes on a shorter final line. renders inside a {@link Col}. */
 export function Lines({
-	color = 'contrast_25',
+	color = 'subtle',
 	count,
 	lastWidth,
 	size = 'md',
 }: {
-	/** The color level of the lines. Defaults to contrast_25. */
+	/** The color level of the lines. Defaults to subtle. */
 	color?: Color;
 	/** Number of lines to render. */
 	count: number;

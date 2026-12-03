@@ -5,10 +5,10 @@ import { borderRadius, emojiFontFamily, fontSize, space } from '#/styles/tokens.
 
 export const popup = style({
 	boxSizing: 'border-box',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.md,
 	boxShadow: vars.shadow.lg,
-	backgroundColor: vars.palette.contrast_0,
+	backgroundColor: vars.bg.elevated,
 	padding: space.xs,
 	width: 320,
 	overflowX: 'hidden',
@@ -27,11 +27,11 @@ export const row = style({
 	paddingInline: space.sm,
 	width: '100%',
 	textAlign: 'start',
-	color: vars.palette.contrast_1000,
+	color: vars.fg.primary,
 	cursor: 'default',
 	userSelect: 'none',
 	selectors: {
-		'&[data-highlighted]': { backgroundColor: vars.palette.contrast_25 },
+		'&[data-highlighted]': { backgroundColor: vars.bg.subtle },
 	},
 });
 

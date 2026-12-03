@@ -1,11 +1,11 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 
 export const icon = style({
 	display: 'inline-block',
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const button = style({
@@ -16,7 +16,7 @@ export const button = style({
 	border: 0,
 	background: 'none',
 	padding: 0,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: { transform: 'scale(1.1)' },

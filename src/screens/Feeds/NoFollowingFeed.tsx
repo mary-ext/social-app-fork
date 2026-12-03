@@ -27,7 +27,7 @@ export function NoFollowingFeed({ onAddFeed }: { onAddFeed?: () => void }) {
 
 	return (
 		<div className={css.container}>
-			<Text color="textContrastMedium" leading="snug">
+			<Text color="secondary" leading="snug">
 				<Trans
 					message={m['screens.feeds.missingFollowing']}
 					markup={{

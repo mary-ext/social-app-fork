@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { borderRadius, fontWeight, iconSize, space } from '#/styles/tokens.css';
 
@@ -29,16 +29,16 @@ export const item = style({
 	paddingInline: space.sm,
 	textAlign: 'left',
 	textDecoration: 'none',
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { color: colors.text },
+		[hover()]: { color: vars.fg.primary },
 		'&[data-pressed]': {
-			backgroundColor: colors.primary_50,
-			color: colors.text,
+			backgroundColor: vars.accent.subtle,
+			color: vars.fg.primary,
 			fontWeight: fontWeight.semiBold,
 		},
-		'&:focus-visible': { outline: `2px solid ${colors.primary_500}`, outlineOffset: 2 },
+		'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 	},
 });
 
@@ -58,7 +58,7 @@ const badge = {
 
 export const followingIcon = style({
 	...badge,
-	backgroundColor: colors.primary_500,
+	backgroundColor: vars.accent.solid,
 });
 
 export const avatar = style({
@@ -67,9 +67,9 @@ export const avatar = style({
 
 export const morePlusBox = style({
 	...badge,
-	backgroundColor: colors.contrast_50,
+	backgroundColor: vars.bg.muted,
 	selectors: {
-		[`${item}[data-pressed] &`]: { backgroundColor: colors.primary_100 },
+		[`${item}[data-pressed] &`]: { backgroundColor: vars.accent.subtleHover },
 	},
 });
 
@@ -92,5 +92,5 @@ export const plusIcon = style({
 export const filterTimelineIcon = style({
 	width: 14,
 	height: 14,
-	color: colors.white,
+	color: vars.accent.onSolid,
 });

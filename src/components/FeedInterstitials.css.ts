@@ -1,6 +1,5 @@
 import { globalStyle, style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover, hoverWithin } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
@@ -14,7 +13,7 @@ const WIDE = 'screen and (min-width: 800px)';
 export const section = recipe(
 	{
 		base: {
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 		defaultVariants: { topBorder: true },
 		variants: {
@@ -22,7 +21,7 @@ export const section = recipe(
 				true: {
 					borderTopWidth: 1,
 					borderTopStyle: 'solid',
-					borderTopColor: colors.borderContrastLow,
+					borderTopColor: vars.border.subtle,
 				},
 			},
 		},
@@ -94,9 +93,9 @@ export const cardBase = style({
 	borderWidth: 1,
 	borderStyle: 'solid',
 	borderRadius: borderRadius.lg,
-	borderColor: colors.borderContrastLow,
+	borderColor: vars.border.subtle,
 	boxShadow: vars.shadow.sm,
-	backgroundColor: colors.bg,
+	backgroundColor: vars.bg.base,
 	padding: space.md,
 	width: MOBILE_CARD_WIDTH,
 	minWidth: 0,
@@ -115,7 +114,7 @@ export const cardLink = style({
 	color: 'inherit',
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { borderColor: colors.borderContrastHigh },
+		[hover()]: { borderColor: vars.border.strong },
 	},
 });
 
@@ -130,10 +129,10 @@ export const dismiss = style({
 	border: 'none',
 	background: 'none',
 	padding: space.xs,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { color: colors.text },
+		[hover()]: { color: vars.fg.primary },
 	},
 });
 
@@ -160,7 +159,7 @@ export const description = style({
 
 export const followPlaceholder = style({
 	borderRadius: borderRadius.sm,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	width: '100%',
 	height: 33,
 });
@@ -177,7 +176,7 @@ export const seeMoreCard = style({
 	padding: space.md,
 	width: FINAL_CARD_WIDTH,
 	scrollSnapAlign: 'start',
-	color: colors.text,
+	color: vars.fg.primary,
 	cursor: 'pointer',
 	'@media': {
 		[WIDE]: { display: 'none' },

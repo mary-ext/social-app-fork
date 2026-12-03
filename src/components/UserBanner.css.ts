@@ -1,12 +1,12 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 export const BANNER_ASPECT_RATIO = 3;
 
 export const banner = style({
 	display: 'block',
-	backgroundColor: colors.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	aspectRatio: `${BANNER_ASPECT_RATIO} / 1`,
 	width: '100%',
 	overflow: 'hidden',

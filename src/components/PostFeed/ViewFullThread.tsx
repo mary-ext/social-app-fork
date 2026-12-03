@@ -30,7 +30,7 @@ export function ViewFullThread({ uri }: { uri: string }) {
 				<div className={css.dash} />
 				<div className={css.segment} />
 			</div>
-			<Text color="textLink" weight="medium">
+			<Text color="link" weight="medium">
 				{m['view.posts.thread.viewFull']()}
 			</Text>
 		</Link>

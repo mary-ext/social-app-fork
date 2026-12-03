@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { space } from '#/styles/tokens.css';
 
@@ -23,7 +23,7 @@ export const groups = style({
 export const groupsBox = style({
 	display: 'flex',
 	flexDirection: 'column',
-	border: `1px solid ${colors.borderContrastLow}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 8,
 	overflow: 'hidden',
 });
@@ -49,7 +49,7 @@ export const previewRow = style({
 	padding: space.md,
 	selectors: {
 		'& + &': {
-			borderTop: `1px solid ${colors.borderContrastLow}`,
+			borderTop: `1px solid ${vars.border.subtle}`,
 		},
 	},
 });
@@ -81,7 +81,7 @@ export const seeMore = style({
 	display: 'flex',
 	justifyContent: 'center',
 	border: 'none',
-	borderTop: `1px solid ${colors.borderContrastLow}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 	borderRadius: 0,
 	backgroundColor: 'transparent',
 	padding: space.md,
@@ -89,7 +89,7 @@ export const seeMore = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 	},
 });

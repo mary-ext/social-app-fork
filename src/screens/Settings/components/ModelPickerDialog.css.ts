@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 const DIALOG_PADDING = space.lg;
@@ -25,13 +25,13 @@ export const item = style({
 	outline: 'none',
 	width: '100%',
 	gap: space.md,
-	color: colors.text,
+	color: vars.fg.primary,
 	cursor: 'pointer',
 	userSelect: 'none',
 	paddingBlock: ROW_BLOCK_PADDING,
 	paddingInline: DIALOG_PADDING,
 	selectors: {
-		'&[data-highlighted]': { backgroundColor: colors.contrast_25 },
+		'&[data-highlighted]': { backgroundColor: vars.bg.subtle },
 	},
 });
 
@@ -42,7 +42,7 @@ export const itemBorder = style({
 		right: DIALOG_PADDING,
 		bottom: 0,
 		left: DIALOG_PADDING,
-		borderBottom: `1px solid ${colors.borderContrastLow}`,
+		borderBottom: `1px solid ${vars.border.subtle}`,
 		content: '""',
 	},
 });
@@ -56,7 +56,7 @@ export const itemText = style({
 });
 
 export const checkIcon = style({
-	color: colors.primary_500,
+	color: vars.accent.solid,
 	width: iconSize.sm,
 	height: iconSize.sm,
 });

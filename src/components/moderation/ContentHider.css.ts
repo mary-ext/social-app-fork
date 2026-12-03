@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover, hoverWithin } from '#/styles/interaction';
 import { iconSize } from '#/styles/tokens.css';
@@ -26,7 +25,7 @@ export const blurButton = style({
 	margin: 0,
 	border: 0,
 	borderRadius: 8,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	padding: 12,
 	paddingInline: 13,
 	width: '100%',
@@ -34,11 +33,11 @@ export const blurButton = style({
 	cursor: 'pointer',
 	selectors: {
 		'&:focus-visible': {
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: -2,
 		},
 		[hover()]: {
-			backgroundColor: vars.palette.contrast_50,
+			backgroundColor: vars.bg.muted,
 		},
 	},
 });
@@ -46,7 +45,7 @@ export const blurButton = style({
 export const iconWrap = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	flexShrink: 0,
 });
 

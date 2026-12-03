@@ -98,7 +98,7 @@ function KnownFollowersInner({
 		>
 			<AvatarStack moderationOpts={moderationOpts} profiles={slice} size={AVI_SIZE[variant]} />
 
-			<Text className={css.text} color="textContrastMedium" numberOfLines={2} size="sm">
+			<Text className={css.text} color="secondary" numberOfLines={2} size="sm">
 				{slice.length >= 2 ? (
 					serverCount > 2 ? (
 						<Trans
@@ -110,12 +110,12 @@ function KnownFollowersInner({
 							}}
 							markup={{
 								t0: ({ children }) => (
-									<Text color="textContrastMedium" size="sm">
+									<Text color="secondary" size="sm">
 										{children}
 									</Text>
 								),
 								t1: ({ children }) => (
-									<Text color="textContrastMedium" size="sm">
+									<Text color="secondary" size="sm">
 										{children}
 									</Text>
 								),
@@ -130,12 +130,12 @@ function KnownFollowersInner({
 							}}
 							markup={{
 								t0: ({ children }) => (
-									<Text color="textContrastMedium" size="sm">
+									<Text color="secondary" size="sm">
 										{children}
 									</Text>
 								),
 								t1: ({ children }) => (
-									<Text color="textContrastMedium" size="sm">
+									<Text color="secondary" size="sm">
 										{children}
 									</Text>
 								),
@@ -148,7 +148,7 @@ function KnownFollowersInner({
 						inputs={{ count: serverCount - 1, name: slice[0]!.handle }}
 						markup={{
 							t0: ({ children }) => (
-								<Text color="textContrastMedium" size="sm">
+								<Text color="secondary" size="sm">
 									{children}
 								</Text>
 							),
@@ -160,7 +160,7 @@ function KnownFollowersInner({
 						inputs={{ name: slice[0]!.handle }}
 						markup={{
 							t0: ({ children }) => (
-								<Text color="textContrastMedium" size="sm">
+								<Text color="secondary" size="sm">
 									{children}
 								</Text>
 							),
@@ -178,7 +178,7 @@ function EmptyFallback({ show }: { show?: boolean }) {
 	}
 
 	return (
-		<Text color="textContrastMedium" size="sm">
+		<Text color="secondary" size="sm">
 			{m['common.follow.knownFollowers.empty']()}
 		</Text>
 	);

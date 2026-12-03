@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { fontSize, space } from '#/styles/tokens.css';
 
@@ -8,7 +8,7 @@ const rowBase = style({
 	display: 'flex',
 	flexDirection: 'row',
 	gap: space.sm,
-	borderBottom: `1px solid ${colors.borderContrastLow}`,
+	borderBottom: `1px solid ${vars.border.subtle}`,
 	paddingBlock: space.md,
 	paddingInline: space.lg,
 });
@@ -23,7 +23,7 @@ export const row = style([
 		cursor: 'pointer',
 		selectors: {
 			[hover()]: {
-				backgroundColor: colors.contrast_25,
+				backgroundColor: vars.bg.subtle,
 			},
 		},
 	},

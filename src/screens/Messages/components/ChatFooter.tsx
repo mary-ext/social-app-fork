@@ -20,11 +20,11 @@ export function ChatFooter({
 				<div className={css.inner}>
 					<Icon className={css.icon} />
 					<div className={css.textColumn}>
-						<Text color="textContrastMedium" numberOfLines={1} size="sm" weight="semiBold">
+						<Text color="secondary" numberOfLines={1} size="sm" weight="semiBold">
 							{heading}
 						</Text>
 						{subheading ? (
-							<Text color="textContrastMedium" numberOfLines={2} size="xs">
+							<Text color="secondary" numberOfLines={2} size="xs">
 								{subheading}
 							</Text>
 						) : null}

@@ -29,7 +29,8 @@ import * as ProfileCard from '#/components/web/ProfileCard';
 
 import ArrowCornerDownRightIcon from '#/icons/central/ArrowCornerDownRight_round_outlined_radius3_stroke2.svg';
 import { m } from '#/paraglide/messages';
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
+import { withAlpha } from '#/styles/functions';
 
 import { DateDivider } from './DateDivider';
 import * as css from './MessageItem.css';
@@ -94,7 +95,7 @@ let MessageItem = ({
 	const visibleReactions = filterBlockedReactions(message.reactions, relatedProfiles);
 	const hasReactions = visibleReactions.length > 0;
 
-	const pendingColor = colors.primary_300;
+	const pendingColor = `color-mix(in srgb, ${vars.accent.solid} 65%, ${vars.bg.base})`;
 
 	const rt = { text: message.text, facets: message.facets ?? [] };
 
@@ -181,7 +182,7 @@ let MessageItem = ({
 			reactions.length > 1 ? (
 				<Text
 					className={css.reactionCount}
-					color={hasSelfReacted ? 'primary_900' : 'textContrastMedium'}
+					color={hasSelfReacted ? 'onAccentSubtle' : 'secondary'}
 					leading="none"
 					size="md"
 					weight="semiBold"
@@ -225,7 +226,7 @@ let MessageItem = ({
 	);
 
 	const isEmojiOnly = isOnlyEmoji(message.text);
-	const bubbleBackground = isFromSelf ? (isPending ? pendingColor : colors.primary_500) : colors.contrast_50;
+	const bubbleBackground = isFromSelf ? (isPending ? pendingColor : vars.accent.solid) : vars.bg.muted;
 	const isBlocked = !!profile && isGroupChat && isBlockedOrBlocking(profile);
 
 	return (
@@ -247,7 +248,7 @@ let MessageItem = ({
 						replyTo={replyTo}
 					/>
 				) : displayName && showDisplayName ? (
-					<Text className={css.displayName} color="textContrastMedium" size="xs">
+					<Text className={css.displayName} color="secondary" size="xs">
 						{displayName}
 					</Text>
 				) : null}
@@ -309,7 +310,7 @@ let MessageItem = ({
 										// emoji-only content is enlarged and gets tight leading to avoid clipping the glyph;
 										// non-self bubbles also pull the bottom up to bottom-align the glyph with the avatar
 										className={isEmojiOnly && !isFromSelf ? css.emojiBaselineNudge : undefined}
-										color={isFromSelf ? 'white' : undefined}
+										color={isFromSelf ? 'onAccent' : undefined}
 										emojiScale="large"
 										enableTags
 										leading={isEmojiOnly ? 'none' : undefined}
@@ -351,15 +352,15 @@ function MessageItemMetadata({
 	switch (item.type) {
 		case 'pendingMessage': {
 			return item.failed ? (
-				<Text align={align} className={css.meta} color="negative_400" size="xs">
-					<Text color="negative_400" size="xs">
+				<Text align={align} className={css.meta} color="negative" size="xs">
+					<Text color="negative" size="xs">
 						{m['components.dms.message.error.sendFailed']()}
 					</Text>
 					{item.retry && (
 						<>
 							{' '}
 							<InlineButton
-								color="negative_400"
+								color="negative"
 								label={m['components.dms.message.action.retry']()}
 								onClick={handleRetry}
 								size="xs"
@@ -410,7 +411,7 @@ function BlockedPlaceholder({
 						}),
 					)}
 				>
-					<Text className={css.italic} color="textContrastMedium" size="sm">
+					<Text className={css.italic} color="secondary" size="sm">
 						{label}
 					</Text>
 				</div>
@@ -503,7 +504,7 @@ function ReplyCaption({
 			type="button"
 		>
 			<ArrowCornerDownRightIcon className={css.arrowCornerDownRightIcon} />
-			<Text className={css.replyCaptionText} color="textContrastMedium" numberOfLines={1} size="xs">
+			<Text className={css.replyCaptionText} color="secondary" numberOfLines={1} size="xs">
 				{caption}
 			</Text>
 		</button>
@@ -539,9 +540,9 @@ function ReplyQuote({
 	const isBlocked = senderProfile ? isBlockedOrBlocking(senderProfile) : false;
 	const senderName = senderProfile && !isBlocked ? senderProfile.handle : null;
 
-	const tintColor = isFromSelf ? 'white' : 'text';
-	const subtleColor = isFromSelf ? 'white' : 'textContrastHigh';
-	const borderColor = isFromSelf ? 'rgba(255, 255, 255, 0.5)' : colors.borderContrastHigh;
+	const tintColor = isFromSelf ? 'onAccent' : 'primary';
+	const subtleColor = isFromSelf ? 'onAccent' : 'primary';
+	const borderColor = isFromSelf ? withAlpha(vars.accent.onSolid, '50%') : vars.border.strong;
 
 	let text: string;
 	let subtle = false;

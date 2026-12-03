@@ -18,8 +18,9 @@ export const spinner = recipe(
 		variants: {
 			color: {
 				default: {
-					color: vars.palette.contrast_900,
+					color: vars.fg.primary,
 				},
+				inherit: {},
 				white: {
 					color: '#fff',
 				},

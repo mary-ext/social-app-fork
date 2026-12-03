@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const outer = style({
@@ -24,5 +24,5 @@ export const inner = style({
 export const circleInfoIcon = style({
 	width: iconSize.sm,
 	height: iconSize.sm,
-	color: colors.negative_400,
+	color: vars.negative.fg,
 });

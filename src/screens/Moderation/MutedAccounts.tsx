@@ -109,7 +109,7 @@ function MutedRow({
 					<ProfileCard.NameAndHandle profile={profile} moderationOpts={moderationOpts} />
 				</ProfileCard.Header>
 				{timedMute && (
-					<Text color="textContrastMedium" size="sm">
+					<Text color="secondary" size="sm">
 						{timedMuteStatusText(timedMute, now)}
 					</Text>
 				)}
@@ -160,7 +160,7 @@ function Empty() {
 	return (
 		<div className={styles.emptyContainer}>
 			<div className={styles.emptyBox}>
-				<Text align="center" color="textContrastHigh" size="sm">
+				<Text align="center" color="primary" size="sm">
 					{m['common.mute.empty']()}
 				</Text>
 			</div>
@@ -171,7 +171,7 @@ function Empty() {
 function Info() {
 	return (
 		<div className={styles.info}>
-			<Text align="center" color="textContrastHigh" size="md_sub">
+			<Text align="center" color="primary" size="md_sub">
 				{m['screens.moderation.mute.hint']()}
 			</Text>
 		</div>

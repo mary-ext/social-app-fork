@@ -8,7 +8,7 @@ import * as styles from './Spinner.css';
 type SpinnerProps = {
 	className?: string;
 	/** Tint applied to the spinner. */
-	color?: 'white' | 'default';
+	color?: 'default' | 'inherit' | 'white';
 	/** Accessible label announced by the `progressbar` role (e.g. "Loading GIF"). */
 	label: string | null;
 	/** Icon size token; defaults to `_3xl`. */

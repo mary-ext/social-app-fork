@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const outer = style({
@@ -15,13 +15,13 @@ export const card = style({
 	justifyContent: 'center',
 	padding: space.lg,
 	borderRadius: 40,
-	background: colors.contrast_50,
+	background: vars.bg.muted,
 });
 
 export const icon = style({
 	width: iconSize.xl,
 	height: iconSize.xl,
-	color: colors.text,
+	color: vars.fg.primary,
 	marginBottom: space.xs,
 });
 

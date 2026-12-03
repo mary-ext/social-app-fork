@@ -20,7 +20,7 @@ export const appealRow = style({
 	alignItems: 'center',
 	justifyContent: 'space-between',
 	marginTop: 16,
-	borderTop: `1px solid ${vars.palette.contrast_100}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 	paddingTop: 16,
 });
 
@@ -30,10 +30,10 @@ export const appealHint = style({
 
 export const labelBand = style({
 	boxSizing: 'border-box',
-	borderTop: `1px solid ${vars.palette.contrast_100}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 	borderBottomLeftRadius: 11,
 	borderBottomRightRadius: 11,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	paddingBlock: 12,
 	paddingInline: 20,
 });

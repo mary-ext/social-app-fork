@@ -2,7 +2,6 @@ import { style } from '@vanilla-extract/css';
 
 import { CENTER_COLUMN_WIDTH } from '#/components/web/Layout/const';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
@@ -32,7 +31,7 @@ export const container = style({
 	marginInline: 'auto',
 	paddingTop: 'env(safe-area-inset-top, 0px)',
 	paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-	backgroundColor: vars.palette.contrast_0,
+	backgroundColor: vars.bg.base,
 });
 
 export const content = style({
@@ -62,7 +61,7 @@ export const footer = style({
 	gap: space.xl,
 	paddingBlock: space.lg,
 	paddingInline: space.xl,
-	borderTop: `1px solid ${vars.palette.contrast_200}`,
+	borderTop: `1px solid ${vars.border.default}`,
 });
 
 export const footerSpacer = style({
@@ -82,5 +81,5 @@ export const logo = style({
 export const logotype = style({
 	width: 161,
 	height: 'auto',
-	color: colors.text,
+	color: vars.fg.primary,
 });

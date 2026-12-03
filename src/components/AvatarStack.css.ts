@@ -32,7 +32,7 @@ export const avatar = style({
 
 export const placeholder = style({
 	borderRadius: '50%',
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: '100%',
 	height: '100%',
 });

@@ -11,9 +11,9 @@ export const list = style({
 });
 
 export const syntaxHighlights: Record<SyntaxKind, string> = {
-	hashtag: highlightStyle({ color: vars.text.link }, 'hashtag'),
-	negation: highlightStyle({ color: vars.palette.negative_700 }, 'negation'),
-	operator: highlightStyle({ color: vars.palette.contrast_700 }, 'operator'),
-	operatorValue: highlightStyle({ color: vars.palette.primary_700 }, 'operatorValue'),
-	quoted: highlightStyle({ color: vars.palette.primary_700 }, 'quoted'),
+	hashtag: highlightStyle({ color: vars.fg.link }, 'hashtag'),
+	negation: highlightStyle({ color: vars.negative.fg }, 'negation'),
+	operator: highlightStyle({ color: vars.fg.secondary }, 'operator'),
+	operatorValue: highlightStyle({ color: vars.accent.onSubtle }, 'operatorValue'),
+	quoted: highlightStyle({ color: vars.accent.onSubtle }, 'quoted'),
 };

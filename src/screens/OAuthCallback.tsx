@@ -43,13 +43,13 @@ export function OAuthCallback() {
 		<div className={css.container}>
 			<ErrorBoundary>
 				{error ? (
-					<Text color="textContrastHigh" size="md">
+					<Text color="primary" size="md">
 						{error}
 					</Text>
 				) : (
 					<>
 						<Spinner color="default" label={m['common.status.loading']()} size="_2xl" />
-						<Text color="textContrastHigh" size="md">
+						<Text color="primary" size="md">
 							{m['view.auth.signIn.inProgress']()}
 						</Text>
 					</>

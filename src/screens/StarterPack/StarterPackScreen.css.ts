@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 
@@ -11,9 +10,9 @@ export const error = {
 			flexDirection: 'row',
 			gap: space.sm,
 			marginBottom: space.lg,
-			border: `1px solid ${vars.palette.contrast_200}`,
+			border: `1px solid ${vars.border.default}`,
 			borderRadius: borderRadius.sm,
-			backgroundColor: vars.palette.contrast_25,
+			backgroundColor: vars.bg.subtle,
 			padding: space.md,
 		},
 		'error_root',
@@ -65,5 +64,5 @@ export const invalidButton = style({
 export const circleInfoIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.negative_400,
+	color: vars.negative.fg,
 });

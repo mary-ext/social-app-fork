@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
@@ -29,7 +28,7 @@ export const defaultRow = recipe(
 			paddingBlock: space.md,
 			paddingInline: space.lg,
 			selectors: {
-				[hover()]: { backgroundColor: colors.contrast_25 },
+				[hover()]: { backgroundColor: vars.bg.subtle },
 			},
 		},
 		defaultVariants: { topBorder: true },
@@ -38,7 +37,7 @@ export const defaultRow = recipe(
 				true: {
 					borderTopWidth: 1,
 					borderTopStyle: 'solid',
-					borderTopColor: colors.borderContrastLow,
+					borderTopColor: vars.border.subtle,
 				},
 			},
 		},
@@ -56,8 +55,8 @@ export const embedCard = style({
 	borderWidth: 1,
 	borderStyle: 'solid',
 	borderRadius: borderRadius.sm,
-	borderColor: colors.borderContrastLow,
-	backgroundColor: colors.bg,
+	borderColor: vars.border.subtle,
+	backgroundColor: vars.bg.base,
 	padding: space.md,
 });
 
@@ -79,7 +78,7 @@ export const saveButtonPlaceholder = style({
 	flexShrink: 0,
 	alignSelf: 'center',
 	borderRadius: borderRadius.full,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 	width: 97,
 	height: 33,
 });
@@ -95,7 +94,7 @@ export const loadingRow = recipe(
 				true: {
 					borderTopWidth: 1,
 					borderTopStyle: 'solid',
-					borderTopColor: colors.borderContrastLow,
+					borderTopColor: vars.border.subtle,
 				},
 			},
 		},

@@ -1,6 +1,6 @@
 import { createVar, style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { components } from '#/styles/layers.css';
 import { recipe } from '#/styles/recipe';
@@ -13,7 +13,7 @@ export const container = recipe(
 			flexDirection: 'row',
 			gap: space.sm,
 			alignItems: 'center',
-			backgroundColor: colors.bg,
+			backgroundColor: vars.bg.base,
 			paddingTop: space._2xl,
 			paddingBottom: space.md,
 			paddingInline: space.lg,
@@ -22,7 +22,7 @@ export const container = recipe(
 		variants: {
 			bottomBorder: {
 				false: {},
-				true: { borderBottom: `1px solid ${colors.borderContrastLow}` },
+				true: { borderBottom: `1px solid ${vars.border.subtle}` },
 			},
 		},
 	},
@@ -74,7 +74,7 @@ export const feedLink = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 	},
 });
@@ -82,5 +82,5 @@ export const feedLink = style({
 export const iconGlyph = style({
 	width: '100%',
 	height: '100%',
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });

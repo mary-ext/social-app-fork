@@ -11,17 +11,17 @@ export const outer = recipe(
 			borderWidth: 1,
 			borderStyle: 'solid',
 			borderRadius: 8,
-			backgroundColor: vars.palette.contrast_0,
+			backgroundColor: vars.bg.base,
 			padding: 12,
 		},
 		defaultVariants: { type: 'info' },
 		variants: {
 			type: {
-				apology: { borderColor: vars.palette.contrast_300 },
-				error: { borderColor: vars.palette.negative_500 },
-				info: { borderColor: vars.palette.contrast_300 },
-				tip: { borderColor: vars.palette.primary_500 },
-				warning: { borderColor: vars.palette.yellow },
+				apology: { borderColor: vars.border.strong },
+				error: { borderColor: vars.negative.solid },
+				info: { borderColor: vars.border.strong },
+				tip: { borderColor: vars.accent.solid },
+				warning: { borderColor: vars.warning.solid },
 			},
 		},
 	},
@@ -43,11 +43,11 @@ const iconBase = style({
 
 export const iconWrap = styleVariants(
 	{
-		apology: vars.palette.contrast_700,
-		error: vars.palette.negative_500,
-		info: vars.palette.contrast_700,
-		tip: vars.palette.primary_500,
-		warning: vars.palette.yellow,
+		apology: vars.fg.secondary,
+		error: vars.negative.solid,
+		info: vars.fg.secondary,
+		tip: vars.accent.solid,
+		warning: vars.warning.solid,
 	},
 	(color) => [iconBase, { color }],
 );

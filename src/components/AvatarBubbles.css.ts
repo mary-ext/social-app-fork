@@ -42,7 +42,7 @@ export const bubbleBorder = style({
 	borderWidth: bubbleBorderWidthVar,
 	borderStyle: 'solid',
 	borderRadius: '50%',
-	borderColor: vars.palette.contrast_0,
+	borderColor: vars.bg.base,
 });
 
 export const bubbleAnimated = style({
@@ -60,8 +60,8 @@ export const placeholder = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: '50%',
-	backgroundColor: vars.palette.contrast_200,
+	backgroundColor: vars.border.default,
 	width: placeholderSizeVar,
 	height: placeholderSizeVar,
-	color: vars.palette.contrast_0,
+	color: vars.inverted.onSolid,
 });

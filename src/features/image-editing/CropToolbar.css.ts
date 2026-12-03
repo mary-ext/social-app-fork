@@ -31,7 +31,7 @@ export const ratioTrigger = style(
 	layered(components, {
 		gap: space.xs,
 		selectors: {
-			'&[data-popup-open]': { backgroundColor: vars.palette.contrast_100 },
+			'&[data-popup-open]': { backgroundColor: vars.bg.mutedHover },
 		},
 	}),
 );
@@ -55,26 +55,26 @@ export const sliderControl = style({
 export const sliderTrack = style({
 	position: 'relative',
 	borderRadius: borderRadius.full,
-	backgroundColor: vars.palette.contrast_100,
+	backgroundColor: vars.bg.mutedHover,
 	width: '100%',
 	height: 4,
 });
 
 export const sliderIndicator = style({
 	borderRadius: borderRadius.full,
-	backgroundColor: vars.palette.primary_500,
+	backgroundColor: vars.accent.solid,
 });
 
 export const sliderThumb = style({
 	borderRadius: borderRadius.full,
-	backgroundColor: vars.palette.primary_500,
+	backgroundColor: vars.accent.solid,
 	width: 14,
 	height: 14,
 	transition: 'scale 0.1s ease',
 	selectors: {
 		// widen the pointer target past the visible thumb, as the video sliders do
 		'&::after': { content: '""', position: 'absolute', inset: -8 },
-		'&:has(:focus-visible)': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: 2 },
+		'&:has(:focus-visible)': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 		[`${sliderControl}[data-dragging] &`]: { scale: '1.2' },
 	},
 });

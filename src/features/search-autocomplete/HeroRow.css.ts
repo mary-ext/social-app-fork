@@ -18,7 +18,7 @@ export const hero = style({
 export const icon = style({
 	width: iconSize._2xl,
 	height: iconSize._2xl,
-	color: vars.palette.contrast_400,
+	color: vars.fg.subtle,
 });
 
 export const text = style({

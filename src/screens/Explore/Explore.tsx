@@ -510,7 +510,7 @@ export function Explore({ focusSearchInput }: { focusSearchInput: (tab: ExploreS
 							<CircleInfo className={css.circleInfoIcon} />
 							<div className={css.errorTextCol}>
 								<Text weight="semiBold">{item.message}</Text>
-								<Text className={css.errorDetail} color="textContrastMedium">
+								<Text className={css.errorDetail} color="secondary">
 									{item.error}
 								</Text>
 							</div>

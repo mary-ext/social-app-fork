@@ -183,10 +183,10 @@ export function SuggestedFollowsDialogBody({ handle }: { handle: Dialog.DialogHa
 function Empty({ message }: { message: string }) {
 	return (
 		<div className={css.empty}>
-			<Text className={css.emptyMessage} color="textContrastHigh" size="sm">
+			<Text className={css.emptyMessage} color="primary" size="sm">
 				{message}
 			</Text>
-			<Text color="textContrastLow" size="xs">
+			<Text color="subtle" size="xs">
 				(╯°□°)╯︵ ┻━┻
 			</Text>
 		</div>

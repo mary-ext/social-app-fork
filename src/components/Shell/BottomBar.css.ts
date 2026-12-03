@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import * as navBadge from '#/components/Shell/nav-badge.css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { HOVER, MOUSE, PRESSING } from '#/styles/interaction';
 import { space } from '#/styles/tokens.css';
 
@@ -11,8 +11,8 @@ export const bottomBar = style({
 	flexDirection: 'row',
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
-	backgroundColor: colors.bg,
+	borderTopColor: vars.border.subtle,
+	backgroundColor: vars.bg.base,
 	paddingRight: 'env(safe-area-inset-right, 0px)',
 	paddingBottom: 'env(safe-area-inset-bottom, 0px)',
 	paddingLeft: 'env(safe-area-inset-left, 0px)',
@@ -30,9 +30,9 @@ export const ctrl = style({
 	transitionTimingFunction: 'cubic-bezier(0.17, 0.73, 0.14, 1)',
 	height: 50,
 	selectors: {
-		'&:focus-visible': { outline: `2px solid ${colors.primary_500}`, outlineOffset: -2 },
-		[`${MOUSE} &${HOVER}`]: { backgroundColor: colors.contrast_25 },
-		[PRESSING]: { backgroundColor: colors.contrast_50 },
+		'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -2 },
+		[`${MOUSE} &${HOVER}`]: { backgroundColor: vars.bg.subtle },
+		[PRESSING]: { backgroundColor: vars.bg.muted },
 	},
 });
 
@@ -68,17 +68,17 @@ export const logotypeWrapper = style({
 export const navIcon = style({
 	width: 24,
 	height: 24,
-	color: colors.contrast_1000,
+	color: vars.fg.primary,
 });
 
 export const logo = style({
 	width: 24,
 	height: 'auto',
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });
 
 export const logotype = style({
 	width: 72,
 	height: 'auto',
-	color: colors.text,
+	color: vars.fg.primary,
 });

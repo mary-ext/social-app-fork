@@ -23,8 +23,8 @@ globalStyle(`${radioGroup}:has(~ ${nest}) > ${afterNest}::before`, {
 
 export const pill = style({
 	borderRadius: 999,
-	backgroundColor: vars.palette.primary_50,
+	backgroundColor: vars.accent.subtle,
 	paddingBlock: 2,
 	paddingInline: 8,
-	color: vars.palette.primary_600,
+	color: vars.accent.onSubtle,
 });

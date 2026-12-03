@@ -24,7 +24,7 @@ export const month = style({
 	gridColumn: '2 / -2',
 	alignSelf: 'center',
 	textAlign: 'center',
-	color: vars.palette.contrast_1000,
+	color: vars.fg.primary,
 });
 
 export const weekdays = style({
@@ -55,22 +55,22 @@ export const day = recipe(
 			cursor: 'default',
 			userSelect: 'none',
 			selectors: {
-				'&[data-highlighted]': { backgroundColor: vars.palette.contrast_50 },
+				'&[data-highlighted]': { backgroundColor: vars.bg.muted },
 				'&[data-disabled]': { pointerEvents: 'none' },
 			},
 		},
 		variants: {
 			selected: {
 				true: {
-					backgroundColor: vars.palette.primary_500,
+					backgroundColor: vars.accent.solid,
 					selectors: {
-						'&[data-highlighted]': { backgroundColor: vars.palette.primary_600 },
+						'&[data-highlighted]': { backgroundColor: vars.accent.solidHover },
 					},
 				},
 			},
 			today: {
 				true: {
-					boxShadow: `inset 0 0 0 1px ${vars.palette.contrast_400}`,
+					boxShadow: `inset 0 0 0 1px ${vars.fg.subtle}`,
 				},
 			},
 		},

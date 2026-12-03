@@ -9,13 +9,13 @@ export const panel = style({
 	boxSizing: 'content-box',
 	display: 'flex',
 	flexDirection: 'column',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 12,
 	boxShadow: vars.shadow.lg,
-	backgroundColor: vars.palette.contrast_0,
+	backgroundColor: vars.bg.elevated,
 	width: PANEL_WIDTH,
 	overflow: 'hidden',
-	color: vars.palette.contrast_900,
+	color: vars.fg.primary,
 });
 
 export const searchRow = style({
@@ -38,7 +38,7 @@ export const empty = style({
 	inset: 0,
 	alignItems: 'center',
 	justifyContent: 'center',
-	color: vars.palette.contrast_500,
+	color: vars.fg.muted,
 	fontSize: 14,
 	pointerEvents: 'none',
 });

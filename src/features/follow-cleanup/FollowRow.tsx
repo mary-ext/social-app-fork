@@ -59,34 +59,28 @@ export const FollowRow = ({
 						<ProfileCard.NameAndHandle moderationOpts={moderationOpts} profile={profile} />
 					</ProfileCard.Header>
 				) : claimedHandle ? (
-					<Text color="textContrastHigh" size="md" weight="semiBold">
+					<Text color="primary" size="md" weight="semiBold">
 						{claimedHandle}
 					</Text>
 				) : (
-					<Text className={styles.did} color="textContrastHigh" size="xs">
+					<Text className={styles.did} color="primary" size="xs">
 						{did}
 					</Text>
 				)}
 
 				<span className={styles.issues}>
 					{issues.map((issue) => (
-						<Text className={styles.issuePill} color="textContrastHigh" key={issue} size="xs">
+						<Text className={styles.issuePill} color="primary" key={issue} size="xs">
 							{FOLLOW_ISSUE_LABELS[issue]()}
 						</Text>
 					))}
 					{followedAt && (
-						<Text color="textContrastMedium" size="xs">
+						<Text color="secondary" size="xs">
 							{m['components.followCleanupDialog.followedAt']({ date: followedAt })}
 						</Text>
 					)}
 					{!profile && claimedHandle && (
-						<Text
-							className={styles.metadataDid}
-							color="textContrastMedium"
-							numberOfLines={1}
-							size="xs"
-							title={did}
-						>
+						<Text className={styles.metadataDid} color="secondary" numberOfLines={1} size="xs" title={did}>
 							{did}
 						</Text>
 					)}

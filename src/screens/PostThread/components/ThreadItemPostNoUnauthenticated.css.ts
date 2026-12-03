@@ -2,7 +2,7 @@ import { style } from '@vanilla-extract/css';
 
 import { LINEAR_AVI_WIDTH } from '#/screens/PostThread/const';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize, space } from '#/styles/tokens.css';
 
 export const childSpine = style({
@@ -38,5 +38,5 @@ export const text = style({
 export const lockIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });

@@ -61,7 +61,7 @@ export function Label({ cause, disableDetailsDialog, noBg, size = 'sm' }: LabelP
 			)}
 			<Text
 				className={styles.pillText}
-				color="textContrastMedium"
+				color="secondary"
 				numberOfLines={1}
 				size={size === 'lg' ? 'sm' : 'xs'}
 				weight="semiBold"
@@ -95,7 +95,7 @@ export function MutedOnlyReposts({ size = 'sm' }: CommonProps) {
 			<RepostOffIcon height={glyphSize} width={glyphSize} />
 			<Text
 				className={styles.pillText}
-				color="textContrastMedium"
+				color="secondary"
 				numberOfLines={1}
 				size={size === 'lg' ? 'sm' : 'xs'}
 				weight="semiBold"

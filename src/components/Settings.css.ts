@@ -2,6 +2,7 @@ import { createVar, fallbackVar, globalStyle, style } from '@vanilla-extract/css
 
 import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
+import { staticColors } from '#/styles/static';
 import { iconSize, space } from '#/styles/tokens.css';
 
 const LEADING_SIZE = 22;
@@ -28,7 +29,7 @@ const divider = {
 	top: 0,
 	right: space.lg,
 	left: space.lg,
-	borderTop: `1px solid ${vars.palette.contrast_100}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 	pointerEvents: 'none',
 } as const;
 
@@ -109,10 +110,10 @@ const tinted = style([
 	rows,
 	{
 		borderRadius: GROUP_RADIUS,
-		backgroundColor: vars.palette.contrast_25,
+		backgroundColor: vars.bg.subtle,
 		vars: {
 			[containerRadius]: `${GROUP_RADIUS}px`,
-			[rowHover]: vars.palette.contrast_50,
+			[rowHover]: vars.bg.muted,
 		},
 	},
 ]);
@@ -127,7 +128,7 @@ export const card = style([
 				backgroundColor: 'transparent',
 				vars: {
 					[containerRadius]: '0px',
-					[rowHover]: vars.palette.contrast_25,
+					[rowHover]: vars.bg.subtle,
 				},
 			},
 		},
@@ -148,7 +149,7 @@ export const leading = style({
 	justifyContent: 'center',
 	width: LEADING_SIZE,
 	height: LEADING_SIZE,
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 });
 
 // let avatars overflow the slot without shrinking
@@ -185,9 +186,9 @@ export const rowInteractive = style({
 	cursor: 'pointer',
 	selectors: {
 		// standalone rows have no container-provided hover color
-		[enabledHover]: { backgroundColor: fallbackVar(rowHover, vars.palette.contrast_25) },
+		[enabledHover]: { backgroundColor: fallbackVar(rowHover, vars.bg.subtle) },
 		'&:is(:focus-visible, :has(> input:focus-visible))': {
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: -2,
 		},
 		'&:disabled, &[data-disabled]': {
@@ -200,16 +201,16 @@ export const rowInteractive = style({
 export const rowNegative = style({});
 
 export const rowPrimarySubtle = style({
-	backgroundColor: vars.palette.primary_50,
+	backgroundColor: vars.accent.subtle,
 	selectors: {
 		[enabledHover]: {
-			backgroundColor: vars.palette.primary_100,
+			backgroundColor: vars.accent.subtleHover,
 		},
 	},
 });
 
 globalStyle(`${rowPrimarySubtle} ${leading}`, {
-	color: vars.palette.primary_600,
+	color: vars.accent.onSubtle,
 });
 
 export const collapsible = style({
@@ -280,8 +281,8 @@ export const label = style({
 
 export const title = style({
 	selectors: {
-		[`${rowNegative} &`]: { color: vars.palette.negative_500 },
-		[`${rowPrimarySubtle} &`]: { color: vars.palette.primary_600 },
+		[`${rowNegative} &`]: { color: vars.negative.fg },
+		[`${rowPrimarySubtle} &`]: { color: vars.accent.onSubtle },
 	},
 });
 
@@ -290,9 +291,9 @@ export const trailing = style({
 	flexShrink: 0,
 	gap: space.xs,
 	alignItems: 'center',
-	color: vars.palette.contrast_500,
+	color: vars.fg.muted,
 	selectors: {
-		[`${rowPrimarySubtle} &`]: { color: vars.palette.primary_600 },
+		[`${rowPrimarySubtle} &`]: { color: vars.accent.onSubtle },
 	},
 });
 
@@ -315,12 +316,12 @@ export const switchTrack = style({
 	transitionDuration: '100ms',
 	transitionProperty: 'background-color',
 	borderRadius: 999,
-	backgroundColor: vars.palette.contrast_200,
+	backgroundColor: vars.border.default,
 	padding: 3,
 	width: 44,
 	height: 26,
 	selectors: {
-		'[data-checked] &': { backgroundColor: vars.palette.primary_500 },
+		'[data-checked] &': { backgroundColor: vars.accent.solid },
 	},
 });
 
@@ -329,7 +330,7 @@ export const switchThumb = style({
 	transitionProperty: 'transform',
 	transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
 	borderRadius: 999,
-	backgroundColor: vars.palette.white,
+	backgroundColor: staticColors.white,
 	width: 20,
 	height: 20,
 	boxShadow: '0 1px 2px rgba(0, 0, 0, 0.2)',

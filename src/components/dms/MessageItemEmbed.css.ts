@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 
 import { bubbleCorners } from './MessageItem.css';
@@ -15,8 +15,8 @@ export const outer = style({
 
 /** tints the embed background by author, shared with the invite embed to keep the two in step. */
 export const fromSelfBackground = {
-	true: { background: colors.primary_50 },
-	false: { background: colors.contrast_50 },
+	true: { background: vars.accent.subtle },
+	false: { background: vars.bg.muted },
 };
 
 export const inner = recipe(

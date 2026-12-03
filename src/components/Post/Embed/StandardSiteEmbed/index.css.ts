@@ -1,6 +1,5 @@
 import { createVar, style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { HOVER, MOUSE, PRESSED } from '#/styles/interaction';
 import { mediaBorder, mediaBorderOpaque, mediaOverlay } from '#/styles/media-border.css';
@@ -10,7 +9,7 @@ import { borderRadius, iconSize, space } from '#/styles/tokens.css';
 const insetFocusRing = style({
 	selectors: {
 		'&:focus-visible': {
-			outline: `2px solid ${vars.palette.primary_500}`,
+			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: -2,
 		},
 	},
@@ -32,7 +31,7 @@ export const bodyLink = style({
 	selectors: {
 		[`${isInteractive} &`]: { cursor: 'pointer' },
 		[`${MOUSE} ${isInteractive} &${HOVER}, ${isInteractive} &${PRESSED}`]: {
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 		'&:focus-visible': { outline: 'none' },
 	},
@@ -48,13 +47,13 @@ export const articleCard = recipe(
 			borderWidth: 1,
 			borderStyle: 'solid',
 			borderRadius: borderRadius.lg,
-			borderColor: colors.borderContrastLow,
+			borderColor: vars.border.subtle,
 			backgroundColor: 'transparent',
 			width: '100%',
 			overflow: 'hidden',
 			selectors: {
 				[`&:has(${bodyLink}:focus-visible)`]: {
-					outline: `2px solid ${vars.palette.primary_500}`,
+					outline: `2px solid ${vars.border.focus}`,
 					outlineOffset: 2,
 				},
 			},
@@ -65,8 +64,8 @@ export const articleCard = recipe(
 					isInteractive,
 					{
 						selectors: {
-							[`${MOUSE} &:has(${bodyLink}:hover)`]: { borderColor: colors.borderContrastHigh },
-							[`&:has(${bodyLink}${PRESSED})`]: { backgroundColor: colors.bg },
+							[`${MOUSE} &:has(${bodyLink}:hover)`]: { borderColor: vars.border.strong },
+							[`&:has(${bodyLink}${PRESSED})`]: { backgroundColor: vars.bg.base },
 						},
 					},
 				],
@@ -87,10 +86,10 @@ export const body = style({
 export const bodyMedia = style({
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
+	borderTopColor: vars.border.subtle,
 	selectors: {
 		[`${MOUSE} ${isInteractive} ${bodyLink}${HOVER} &, ${isInteractive} ${bodyLink}${PRESSED} &`]: {
-			borderTopColor: colors.borderContrastHigh,
+			borderTopColor: vars.border.strong,
 		},
 	},
 });
@@ -117,7 +116,7 @@ export const readingTime = style({
 	flexDirection: 'row',
 	gap: space._2xs,
 	alignItems: 'center',
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const metaSection = style({ paddingRight: space.md, paddingLeft: space.md });
@@ -125,7 +124,7 @@ export const metaSection = style({ paddingRight: space.md, paddingLeft: space.md
 export const divider = style({
 	borderTopWidth: 1,
 	borderTopStyle: 'solid',
-	borderTopColor: colors.borderContrastLow,
+	borderTopColor: vars.border.subtle,
 	width: '100%',
 });
 
@@ -145,7 +144,7 @@ export const metaItem = style({
 	gap: space._2xs,
 	alignItems: 'center',
 	minWidth: 0,
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 });
 
 export const identityText = style({
@@ -171,10 +170,10 @@ export const standardBadge = style([
 		justifyContent: 'center',
 		zIndex: 1,
 		borderRadius: 999,
-		backgroundColor: colors.bg,
+		backgroundColor: vars.bg.base,
 		width: 16,
 		height: 16,
-		color: colors.textContrastMedium,
+		color: vars.fg.secondary,
 	},
 ]);
 
@@ -231,7 +230,7 @@ export const footer = style({
 	padding: space.md,
 	selectors: {
 		[`${MOUSE} ${isInteractive} ${bodyLink}${HOVER} ~ &, ${isInteractive} ${bodyLink}${PRESSED} ~ &`]: {
-			backgroundColor: colors.contrast_25,
+			backgroundColor: vars.bg.subtle,
 		},
 	},
 });
@@ -284,7 +283,7 @@ export const publicationCard = recipe(
 			borderWidth: 1,
 			borderStyle: 'solid',
 			borderRadius: borderRadius.lg,
-			borderColor: colors.borderContrastLow,
+			borderColor: vars.border.subtle,
 			backgroundColor: 'transparent',
 			padding: space.md,
 			width: '100%',
@@ -297,10 +296,10 @@ export const publicationCard = recipe(
 					{
 						selectors: {
 							[`${MOUSE} &:has(${pubFill}:hover)`]: {
-								borderColor: colors.borderContrastHigh,
-								backgroundColor: colors.contrast_25,
+								borderColor: vars.border.strong,
+								backgroundColor: vars.bg.subtle,
 							},
-							[`&:has(${pubFill}${PRESSED})`]: { backgroundColor: colors.bg },
+							[`&:has(${pubFill}${PRESSED})`]: { backgroundColor: vars.bg.base },
 						},
 					},
 				],

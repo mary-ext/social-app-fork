@@ -99,7 +99,7 @@ export const AltTextField = ({
 						<Text
 							aria-label={counterLabel}
 							className={css.counter}
-							color={isOverLimit ? 'negative_500' : 'textContrastMedium'}
+							color={isOverLimit ? 'negative' : 'secondary'}
 							id={counterId}
 							size="sm"
 						>

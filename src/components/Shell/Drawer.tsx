@@ -191,11 +191,11 @@ function DrawerProfileCard({
 						</Text>
 						{profile && <ProfileBadges profile={profile} size="lg" />}
 					</div>
-					<Text color="textContrastMedium" numberOfLines={1} size="md">
+					<Text color="secondary" numberOfLines={1} size="md">
 						{`@${account.handle}`}
 					</Text>
 				</div>
-				<Text color="textContrastMedium" size="md">
+				<Text color="secondary" size="md">
 					<Trans
 						inputs={{
 							count: profile?.followsCount || 0,

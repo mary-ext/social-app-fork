@@ -4,7 +4,7 @@ import { Text } from '#/components/Text';
 
 export function StatusBadge({ label }: { label: string }) {
 	const content = (
-		<Text size="sm" weight="semiBold" color="textContrastMedium">
+		<Text size="sm" weight="semiBold" color="secondary">
 			{label}
 		</Text>
 	);

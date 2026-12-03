@@ -75,7 +75,7 @@ export function ListHeader({
 		<InlineLinkText
 			to={profileTarget(list.creator.did)}
 			label={m['screens.profile.avatar.a11y.viewProfile']({ handle: list.creator.handle })}
-			color="textContrastMedium"
+			color="secondary"
 		>
 			{list.creator.handle}
 		</InlineLinkText>
@@ -104,7 +104,7 @@ export function ListHeader({
 					<Text size="xl" weight="semiBold" numberOfLines={2}>
 						{list.name || ''}
 					</Text>
-					<Text color="textContrastMedium" numberOfLines={1}>
+					<Text color="secondary" numberOfLines={1}>
 						<ListByline creator={creatorLink} isOwner={isOwner} list={list} />
 					</Text>
 				</div>

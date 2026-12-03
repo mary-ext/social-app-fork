@@ -18,13 +18,13 @@ const base = style([
 		transitionProperty: 'transform',
 		margin: 0,
 		borderRadius: borderRadius.md,
-		backgroundColor: vars.palette.contrast_25,
+		backgroundColor: vars.bg.subtle,
 		padding: 0,
 		overflow: 'hidden',
 		cursor: 'pointer',
 		selectors: {
 			'&:active': { transform: 'scale(0.99)' },
-			'&:focus-visible': { outline: `2px solid ${vars.palette.primary_500}`, outlineOffset: -2 },
+			'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -2 },
 		},
 	},
 ]);
@@ -53,8 +53,8 @@ export const fallback = style({
 	inset: 0,
 	alignItems: 'center',
 	justifyContent: 'center',
-	backgroundColor: vars.palette.contrast_25,
-	color: vars.palette.contrast_400,
+	backgroundColor: vars.bg.subtle,
+	color: vars.fg.subtle,
 });
 
 export const imageIcon = style({

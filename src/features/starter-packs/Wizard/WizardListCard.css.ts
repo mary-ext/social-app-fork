@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 export const row = style({
@@ -9,14 +9,14 @@ export const row = style({
 	flexDirection: 'row',
 	gap: space.md,
 	alignItems: 'center',
-	borderBottom: `1px solid ${colors.borderContrastLow}`,
+	borderBottom: `1px solid ${vars.border.subtle}`,
 	paddingBlock: space.md,
 	paddingInline: space.lg,
 	width: '100%',
 });
 
 export const checkboxRow = style({
-	borderBottom: `1px solid ${colors.borderContrastLow}`,
+	borderBottom: `1px solid ${vars.border.subtle}`,
 });
 
 export const textCol = style({

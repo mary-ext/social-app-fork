@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { iconSize } from '#/styles/tokens.css';
 
@@ -12,14 +11,14 @@ export const card = style({
 	borderWidth: 1,
 	borderStyle: 'solid',
 	borderRadius: 8,
-	borderColor: vars.palette.contrast_100,
-	backgroundColor: vars.palette.contrast_0,
+	borderColor: vars.border.subtle,
+	backgroundColor: vars.bg.base,
 	width: '100%',
 	overflow: 'hidden',
 });
 
 export const thumb = style({
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: 114,
 	minHeight: 64,
 });
@@ -45,7 +44,7 @@ export const domainRow = style({
 
 const skeleton = {
 	borderRadius: 6,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 } as const;
 
 export const skeletonTitle = style({ ...skeleton, width: 128, height: 16 });
@@ -54,5 +53,5 @@ export const skeletonDomain = style({ ...skeleton, width: 72, height: 12 });
 export const globeIcon = style({
 	width: iconSize.xs,
 	height: iconSize.xs,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 });

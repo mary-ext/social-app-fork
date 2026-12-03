@@ -1,6 +1,6 @@
 import { generateIdentifier, style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { borderRadius, space } from '#/styles/tokens.css';
 
 const areas = {
@@ -20,12 +20,12 @@ export const arrow = style({
 	flexShrink: 0,
 	alignItems: 'center',
 	justifyContent: 'center',
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 });
 
 export const label = style({
 	textAlign: 'center',
-	color: colors.textContrastMedium,
+	color: vars.fg.secondary,
 	fontSize: 11,
 	fontWeight: 'bold',
 });
@@ -36,7 +36,7 @@ export const logoCircle = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: '50%',
-	backgroundColor: colors.primary_500,
+	backgroundColor: vars.accent.solid,
 	width: 56,
 	height: 56,
 });
@@ -94,7 +94,7 @@ export const imageBox = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: borderRadius.md,
-	background: colors.contrast_25,
+	background: vars.bg.subtle,
 	padding: `${space.xl} ${space.md}`,
 	width: '100%',
 });
@@ -102,7 +102,7 @@ export const imageBox = style({
 export const inlineCheck = style({
 	width: 14,
 	height: 14,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 	display: 'inline-flex',
 	position: 'relative',
 	top: -3,
@@ -138,7 +138,7 @@ export const verifierLabelClass = style([
 export const checkIcon = style({
 	width: 56,
 	height: 56,
-	color: colors.primary_500,
+	color: vars.accent.solid,
 });
 
 export const logo = style({

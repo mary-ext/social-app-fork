@@ -22,7 +22,7 @@ import ArrowShareRightIcon from '#/icons/central/ArrowShareRight_round_outlined_
 import Repost from '#/icons/central/ArrowsRepeatRightLeft_round_outlined_radius1_stroke2.svg';
 import Bubble from '#/icons/central/Bubble2_round_outlined_radius1_stroke2.svg';
 import { m } from '#/paraglide/messages';
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 
 import * as css from './index.css';
 import { RepostMenu } from './RepostMenu';
@@ -166,7 +166,7 @@ export function PostControls({
 								label={m['components.postControls.repost.a11y']()}
 								tooltip={null}
 								active={!!post.viewer?.repost}
-								activeColor={colors.positive_500}
+								activeColor={vars.social.repost}
 							>
 								<PostControlButtonIcon icon={Repost} />
 								{repostCount > 0 && (
@@ -180,7 +180,7 @@ export function PostControls({
 				<div className={css.primaryItem}>
 					<PostControlButton
 						active={!!post.viewer?.like}
-						activeColor={colors.pink}
+						activeColor={vars.social.like}
 						tooltip={m['common.action.like']()}
 						onClick={() => requireAuth(() => onPressToggleLike())}
 						label={

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { iconSize } from '#/styles/tokens.css';
 
 export const error = style({
@@ -14,7 +14,7 @@ export const field = style({
 export const fieldIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.contrast_500,
+	color: vars.fg.muted,
 	display: 'block',
 	position: 'absolute',
 	insetInlineStart: 12,

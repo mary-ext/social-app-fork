@@ -38,7 +38,7 @@ export function LoggedOut() {
 							<Logotype className={css.logotype} />
 						</div>
 
-						<Text color="textContrastMedium" size="md" weight="semiBold">
+						<Text color="secondary" size="md" weight="semiBold">
 							{m['common.compose.placeholder']()}
 						</Text>
 					</div>

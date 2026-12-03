@@ -18,7 +18,7 @@ export function ProfileHeaderDisplayName({ tight = false }: { tight?: boolean })
 	return (
 		<Text
 			className={tight ? css.displayNameTight : undefined}
-			color="text"
+			color="primary"
 			size={gtMobile ? '_4xl' : '_3xl'}
 			weight="bold"
 		>

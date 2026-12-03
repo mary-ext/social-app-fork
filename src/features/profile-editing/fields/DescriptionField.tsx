@@ -33,7 +33,7 @@ export const DescriptionField = ({
 				placeholder={m['screens.profile.editProfile.bio.hint']()}
 			/>
 			{tooLong && (
-				<Text size="sm" weight="semiBold" color="negative_400" className={styles.errorText}>
+				<Text size="sm" weight="semiBold" color="negative" className={styles.errorText}>
 					{m['screens.profile.editProfile.bio.tooLong']({ max: MAX_DESCRIPTION })}
 				</Text>
 			)}

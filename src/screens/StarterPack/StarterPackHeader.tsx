@@ -77,13 +77,13 @@ export function StarterPackHeader({
 					<Text size="xl" weight="semiBold" numberOfLines={2}>
 						{record.name || ''}
 					</Text>
-					<Text color="textContrastMedium" numberOfLines={1}>
+					<Text color="secondary" numberOfLines={1}>
 						<StarterPackByline
 							creator={
 								<InlineLinkText
 									to={profileTarget(creator.did)}
 									label={m['screens.profile.avatar.a11y.viewProfile']({ handle: creator.handle })}
-									color="textContrastMedium"
+									color="secondary"
 								>
 									{creator.handle}
 								</InlineLinkText>
@@ -109,7 +109,7 @@ export function StarterPackHeader({
 			{joinedAllTimeCount >= 25 ? (
 				<div className={css.joinedRow}>
 					<TrendingIcon className={css.trendingIcon} />
-					<Text weight="semiBold" size="sm" color="textContrastMedium">
+					<Text weight="semiBold" size="sm" color="secondary">
 						{m['screens.starterPack.joinedCount']({ count: joinedAllTimeCount })}
 					</Text>
 				</div>

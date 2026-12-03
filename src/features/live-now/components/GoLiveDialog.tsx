@@ -93,7 +93,7 @@ function DialogInner({ handle, profile }: { handle: Dialog.DialogHandle; profile
 					<Dialog.Title>{m['features.liveNow.goLive.confirm']()}</Dialog.Title>
 					<Dialog.Close />
 				</Dialog.TitleRow>
-				<Text color="textContrastHigh" size="md">
+				<Text color="primary" size="md">
 					{m['features.liveNow.goLive.description']()}
 				</Text>
 			</Stack>
@@ -148,7 +148,7 @@ function DialogInner({ handle, profile }: { handle: Dialog.DialogHandle; profile
 							<Text>
 								{displayDuration(duration)}
 								{'  '}
-								<Text className={styles.timeGap} color="textContrastLow">
+								<Text className={styles.timeGap} color="subtle">
 									{time(duration)}
 								</Text>
 							</Text>
@@ -165,7 +165,7 @@ function DialogInner({ handle, profile }: { handle: Dialog.DialogHandle; profile
 										{'  '}
 										<Text
 											className={styles.timeGap}
-											color={selectedValue === value ? 'textContrastMedium' : 'textContrastLow'}
+											color={selectedValue === value ? 'secondary' : 'subtle'}
 											weight="normal"
 										>
 											{time(Number(value))}
@@ -200,7 +200,7 @@ function DialogInner({ handle, profile }: { handle: Dialog.DialogHandle; profile
 						variant="solid"
 					>
 						<ButtonText>{m['features.liveNow.goLive.confirm']()}</ButtonText>
-						{isGoingLive && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+						{isGoingLive && <ButtonSpinner label={m['common.status.saving']()} />}
 					</Button>
 				)}
 			</Dialog.Actions>

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { fontSize, monoFontFamily, space } from '#/styles/tokens.css';
 
 import { codeLineHeight, codePaddingBlock, codeTextSize } from './metrics';
@@ -10,7 +10,7 @@ export const block = style({
 	margin: 0,
 	width: '100%',
 	paddingBlock: codePaddingBlock,
-	color: colors.text,
+	color: vars.fg.primary,
 	fontFamily: monoFontFamily,
 	fontSize: fontSize[codeTextSize],
 	lineHeight: codeLineHeight,
@@ -43,7 +43,7 @@ export const gutter = style({
 	alignSelf: 'start',
 	paddingRight: space.sm,
 	paddingLeft: space.md,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 	fontFamily: 'inherit',
 	fontSize: 'inherit',
 	lineHeight: 'inherit',
@@ -57,7 +57,7 @@ export const gutterScroll = style([
 	{
 		position: 'sticky',
 		left: 0,
-		backgroundColor: colors.contrast_25,
+		backgroundColor: vars.bg.subtle,
 	},
 ]);
 

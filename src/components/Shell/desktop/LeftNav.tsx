@@ -119,7 +119,7 @@ function ProfileCard({ minimal }: { minimal: boolean }) {
 											</Text>
 
 											{displayName ? (
-												<Text size="xs" color="textContrastMedium" numberOfLines={1}>
+												<Text size="xs" color="secondary" numberOfLines={1}>
 													{displayName}
 												</Text>
 											) : null}
@@ -300,7 +300,7 @@ function NavItem({ activeRouteNames, count, hasNew, icons, label, minimal, to }:
 						aria-label={m['view.notifications.unreadCount.a11y']({ count })}
 						size="sm"
 						weight="semiBold"
-						color="white"
+						color="onAccent"
 						className={css.badge}
 					>
 						{count}

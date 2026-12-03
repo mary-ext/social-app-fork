@@ -33,10 +33,10 @@ export function Card({ preview }: { preview: ChatInvitePreview | undefined }) {
 				</Text>
 
 				<div className={css.metaRow}>
-					<Text size="xs" weight="medium" color="textContrastMedium" numberOfLines={1}>
+					<Text size="xs" weight="medium" color="secondary" numberOfLines={1}>
 						{m['common.chat.group']()}
 					</Text>
-					<Text size="xs" weight="medium" color="textContrastMedium" numberOfLines={1}>
+					<Text size="xs" weight="medium" color="secondary" numberOfLines={1}>
 						{m['common.chat.membersCount']({
 							count: preview.memberCount,
 							limit: preview.memberLimit,
@@ -55,7 +55,7 @@ export function Card({ preview }: { preview: ChatInvitePreview | undefined }) {
 										to={profileTarget(preview.owner.did)}
 										label={ownerHandle}
 										size="md_sub"
-										color="text"
+										color="primary"
 										weight="medium"
 									>
 										{children}

@@ -1,8 +1,6 @@
 import { setElementVars } from '@vanilla-extract/dynamic';
-import { getVarName } from '@vanilla-extract/private';
 
 import { type Device, device, useStorageValue } from '#/storage';
-import { colors } from '#/styles/colors';
 import {
 	fontFamilyVar,
 	fontScale as fontScaleVar,
@@ -48,9 +46,10 @@ const applyTheme = () => {
 	html.classList.toggle('theme--dark', theme === 'dark');
 	html.classList.toggle('theme--dim', theme === 'dim');
 	html.classList.toggle('theme--light', theme === 'light');
+	html.dataset.scheme = theme === 'light' ? 'light' : 'dark';
 
 	const meta = document.querySelector('meta[name="theme-color"]');
-	const bgColor = getComputedStyle(html).getPropertyValue(getVarName(colors.bg)).trim();
+	const bgColor = getComputedStyle(document.body).backgroundColor.trim();
 	meta?.setAttribute('content', bgColor);
 
 	try {

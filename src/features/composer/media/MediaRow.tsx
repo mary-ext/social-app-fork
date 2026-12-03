@@ -29,7 +29,7 @@ function UploadError({ file }: { file: File }) {
 	}
 
 	return (
-		<Text size="md_sub" color="negative_600">
+		<Text size="md_sub" color="negative">
 			{upload.error}
 			{upload.jobId !== null && ` (${m['features.composer.media.video.jobId']({ jobId: upload.jobId })})`}
 		</Text>
@@ -135,7 +135,7 @@ export function MediaRow({ postId }: { postId: string }) {
 				})}
 
 				{mediaProblem && (
-					<Text size="md_sub" color="negative_600">
+					<Text size="md_sub" color="negative">
 						{getSelectionErrorMessage(mediaProblem)}
 					</Text>
 				)}

@@ -8,7 +8,7 @@ export const unavailable = style({
 	flexDirection: 'row',
 	gap: 8,
 	alignItems: 'center',
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 });
 
 export const warningIcon = style({

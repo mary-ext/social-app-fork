@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { roundToPx } from '#/styles/round';
 import { borderRadius, fontLeading, fontSize, space } from '#/styles/tokens.css';
 
@@ -8,7 +8,7 @@ const pill = style({
 	display: 'inline-flex',
 	flexShrink: 0,
 	borderRadius: borderRadius.full,
-	backgroundColor: colors.contrast_50,
+	backgroundColor: vars.bg.muted,
 	paddingInline: 5,
 	lineHeight: roundToPx(`calc(${fontSize.xs} * ${fontLeading.xs})`),
 	fontVariantNumeric: 'tabular-nums',

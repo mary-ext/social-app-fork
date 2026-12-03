@@ -14,7 +14,7 @@ export const single = style({
 
 export const singleTile = style({
 	borderRadius: borderRadius.md,
-	backgroundColor: vars.palette.contrast_50,
+	backgroundColor: vars.bg.muted,
 });
 
 export const carousel = style([strip.root, { marginTop: space.sm }]);
@@ -33,6 +33,6 @@ export const carouselTile = style([
 	strip.tile,
 	{
 		borderRadius: borderRadius.md,
-		backgroundColor: vars.palette.contrast_50,
+		backgroundColor: vars.bg.muted,
 	},
 ]);

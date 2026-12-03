@@ -130,7 +130,7 @@ export function TitleAndByline({ creator, title }: { creator?: AnyProfileView; t
 				{title}
 			</Text>
 			{creator && (
-				<Text color="textContrastMedium" numberOfLines={1} size="md_sub">
+				<Text color="secondary" numberOfLines={1} size="md_sub">
 					{m['common.feeds.feedBy']({ handle: creator.handle })}
 				</Text>
 			)}
@@ -142,7 +142,7 @@ export function TitleAndBylinePlaceholder({ creator }: { creator?: boolean }) {
 	return (
 		<Skeleton.Col grow>
 			<Skeleton.Text size="md" width="60%" />
-			{creator && <Skeleton.Text color="contrast_25" size="md" width="40%" />}
+			{creator && <Skeleton.Text color="subtle" size="md" width="40%" />}
 		</Skeleton.Col>
 	);
 }
@@ -161,7 +161,7 @@ export function Description({ description }: { description?: string }) {
 
 export function Likes({ count }: { count: number }) {
 	return (
-		<Text color="textContrastMedium" size="sm" weight="semiBold">
+		<Text color="secondary" size="sm" weight="semiBold">
 			{m['common.like.likedByCount']({ count: count || 0 })}
 		</Text>
 	);
@@ -191,13 +191,13 @@ function SaveButtonInner({ pin, view }: { pin?: boolean; view: AppBskyFeedDefs.G
 			>
 				{isSaved ? (
 					<>
-						{isPending && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+						{isPending && <ButtonSpinner label={m['common.status.saving']()} />}
 						<ButtonText>{m['common.feeds.action.unpin']()}</ButtonText>
 					</>
 				) : (
 					<>
 						{isPending ? (
-							<ButtonSpinner color="white" label={m['common.status.saving']()} />
+							<ButtonSpinner label={m['common.status.saving']()} />
 						) : (
 							<ButtonIcon icon={PinIcon} size="md" />
 						)}

@@ -31,7 +31,7 @@ export function ChatDisabled({
 				<Text align="center" className={css.title} size="md" weight="semiBold">
 					{m['screens.messages.moderation.chatsDisabled.title']()}
 				</Text>
-				<Text align="center" color="textContrastMedium" size="md_sub">
+				<Text align="center" color="secondary" size="md_sub">
 					{m['screens.messages.moderation.chatsDisabled.message']()}
 				</Text>
 				<AppealDialog />
@@ -124,7 +124,7 @@ function DialogInner({ handle }: { handle: Dialog.DialogHandle }) {
 					variant="solid"
 				>
 					<ButtonText>{m['common.action.submit']()}</ButtonText>
-					{isPending && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+					{isPending && <ButtonSpinner label={m['common.status.saving']()} />}
 				</Button>
 			</Dialog.Actions>
 		</Stack>

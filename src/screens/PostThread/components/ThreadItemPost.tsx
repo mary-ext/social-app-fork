@@ -77,7 +77,7 @@ function ThreadItemPostDeleted({ item, overrides }: Pick<ThreadItemPostProps, 'i
 				<div className={css.deletedIcon}>
 					<TrashIcon className={css.trashIcon} />
 				</div>
-				<Text size="md" weight="semiBold" color="textContrastMedium">
+				<Text size="md" weight="semiBold" color="secondary">
 					{m['screens.postThread.post.error.deleted']()}
 				</Text>
 			</div>

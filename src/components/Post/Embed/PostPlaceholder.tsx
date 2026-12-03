@@ -10,7 +10,7 @@ export function PostPlaceholder({ children, trailing }: { children: ReactNode; t
 	return (
 		<div className={css.outer}>
 			<CircleInfoIcon className={css.icon} />
-			<Text size="md" weight="medium" color="textContrastMedium">
+			<Text size="md" weight="medium" color="secondary">
 				{children}
 			</Text>
 

@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 export const header = style({
@@ -8,5 +8,5 @@ export const header = style({
 	flexDirection: 'row-reverse',
 	paddingBlock: space.md,
 	paddingInline: space.lg,
-	borderBottom: `1px solid ${colors.borderContrastLow}`,
+	borderBottom: `1px solid ${vars.border.subtle}`,
 });

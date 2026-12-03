@@ -33,7 +33,7 @@ export function ThreadItemPostTombstone({ type }: ThreadItemPostTombstoneProps) 
 				<div className={css.iconCell}>
 					<Icon className={css.icon} />
 				</div>
-				<Text size="md" weight="semiBold" color="textContrastMedium">
+				<Text size="md" weight="semiBold" color="secondary">
 					{copy}
 				</Text>
 			</div>

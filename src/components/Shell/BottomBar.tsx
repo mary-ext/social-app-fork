@@ -114,7 +114,7 @@ function NavItem({ hasNew, icons, notificationCount, to }: NavItemProps) {
 				<Text
 					size="sm"
 					weight="semiBold"
-					color="white"
+					color="onAccent"
 					className={css.badge}
 					aria-label={m['view.notifications.unreadCount.badge']({ count: notificationCount })}
 				>

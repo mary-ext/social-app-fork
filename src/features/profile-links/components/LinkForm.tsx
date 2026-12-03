@@ -204,7 +204,7 @@ export function LinkForm({
 					value={input}
 				/>
 				{errorText && (
-					<Text color="negative_500" size="sm">
+					<Text color="negative" size="sm">
 						{errorText}
 					</Text>
 				)}
@@ -222,7 +222,7 @@ export function LinkForm({
 				<TextField.LabelText
 					accessory={
 						title.length >= SHOW_COUNTER_FROM ? (
-							<Text color="textContrastLow" size="sm">
+							<Text color="subtle" size="sm">
 								{title.length}/{MAX_TITLE_LENGTH}
 							</Text>
 						) : undefined
@@ -263,7 +263,7 @@ export function LinkForm({
 					size="small"
 				>
 					<ButtonText>{saveLabel}</ButtonText>
-					{reachability === 'checking' && <ButtonSpinner color="white" label={m['common.status.saving']()} />}
+					{reachability === 'checking' && <ButtonSpinner label={m['common.status.saving']()} />}
 				</Button>
 			</Dialog.Actions>
 		</>

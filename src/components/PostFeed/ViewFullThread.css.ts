@@ -1,8 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
-import { withAlpha } from '#/styles/functions';
 import { hover } from '#/styles/interaction';
 
 export const link = style({
@@ -15,7 +13,7 @@ export const link = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: withAlpha(colors.contrast_50, vars.opacity.hover),
+			backgroundColor: vars.bg.hover,
 		},
 	},
 });
@@ -30,18 +28,13 @@ export const spine = style({
 });
 
 export const segment = style({
-	backgroundColor: vars.palette.contrast_100,
+	backgroundColor: vars.border.thread,
 	width: 2,
 	height: 9,
-	selectors: {
-		'.theme--dark &, .theme--dim &': {
-			backgroundColor: vars.palette.contrast_200,
-		},
-	},
 });
 
 export const dash = style({
-	backgroundColor: vars.palette.contrast_200,
+	backgroundColor: vars.border.default,
 	width: 2,
 	height: 2,
 });

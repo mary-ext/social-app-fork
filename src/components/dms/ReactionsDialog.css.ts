@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
 import { emojiFontFamily, space } from '#/styles/tokens.css';
 
@@ -10,7 +10,7 @@ const ROW_BLOCK_PADDING = space.md;
 export const tabs = style({
 	borderBottomWidth: 1,
 	borderBottomStyle: 'solid',
-	borderBottomColor: colors.borderContrastLow,
+	borderBottomColor: vars.border.subtle,
 	paddingBottom: DIALOG_PADDING,
 });
 
@@ -35,8 +35,8 @@ export const rowButton = style([
 		textAlign: 'left',
 		cursor: 'pointer',
 		selectors: {
-			[hover()]: { backgroundColor: colors.contrast_25 },
-			'&:focus-visible': { outline: `2px solid ${colors.primary_500}`, outlineOffset: -2 },
+			[hover()]: { backgroundColor: vars.bg.subtle },
+			'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -2 },
 		},
 	},
 ]);

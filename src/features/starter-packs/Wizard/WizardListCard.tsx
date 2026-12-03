@@ -55,16 +55,16 @@ function WizardListCard({
 		<>
 			<UserAvatar size={40} avatar={avatar} moderation={moderationUi} type={type} />
 			<div className={css.textCol}>
-				<Text color="textContrastHigh" weight="semiBold" size="md" numberOfLines={1}>
+				<Text color="primary" weight="semiBold" size="md" numberOfLines={1}>
 					{displayName}
 				</Text>
 				{subtitle ? (
-					<Text color="textContrastMedium" size="md_sub" numberOfLines={1}>
+					<Text color="secondary" size="md_sub" numberOfLines={1}>
 						{subtitle}
 					</Text>
 				) : null}
 				{note ? (
-					<Text color="textContrastMedium" size="md_sub" numberOfLines={1}>
+					<Text color="secondary" size="md_sub" numberOfLines={1}>
 						{note}
 					</Text>
 				) : null}

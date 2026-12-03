@@ -9,14 +9,14 @@ export const outer = style({
 	flexDirection: 'row',
 	gap: space.md,
 	alignItems: 'flex-start',
-	border: `1px solid ${vars.palette.contrast_100}`,
+	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: borderRadius.md,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	padding: space.md,
 });
 
 export const icon = style({
-	color: vars.palette.contrast_700,
+	color: vars.fg.secondary,
 	flexShrink: 0,
 	width: iconSize.lg,
 	height: iconSize.lg,

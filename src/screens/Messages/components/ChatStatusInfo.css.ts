@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
+import { vars } from '#/styles/contract.css';
 import { space } from '#/styles/tokens.css';
 
 export const root = style({
@@ -10,7 +10,7 @@ export const root = style({
 	gap: space.md,
 	padding: space._2xl,
 	paddingBottom: `calc(${space._2xl}px + env(safe-area-inset-bottom, 0px))`,
-	background: colors.bg,
+	background: vars.bg.base,
 });
 
 // feathers the seam between the scrolling message list and this pinned footer.

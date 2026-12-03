@@ -132,7 +132,7 @@ function DialogInner({
 function ListHeader({ title, topBorder }: { title: string; topBorder?: boolean }) {
 	return (
 		<div className={css.sectionHeader({ topBorder })}>
-			<Text color="textContrastMedium" size="md_sub" weight="medium">
+			<Text color="secondary" size="md_sub" weight="medium">
 				{title}
 			</Text>
 		</div>
@@ -199,7 +199,7 @@ function ListRow({
 					variant="solid"
 				>
 					{isMutating ? (
-						<ButtonSpinner color="white" label={m['common.status.saving']()} />
+						<ButtonSpinner label={m['common.status.saving']()} />
 					) : (
 						<ButtonText>{!membershipUri ? m['common.action.add']() : m['common.action.remove']()}</ButtonText>
 					)}
@@ -215,7 +215,7 @@ function NoLists() {
 			<div className={css.noListsIcon}>
 				<ListIcon className={css.listIcon} />
 			</div>
-			<Text align="center" className={css.noListsText} color="textContrastMedium" size="sm">
+			<Text align="center" className={css.noListsText} color="secondary" size="sm">
 				{m['common.list.empty']()}
 			</Text>
 		</div>
@@ -225,10 +225,10 @@ function NoLists() {
 function Empty({ message }: { message: string }) {
 	return (
 		<div className={css.empty}>
-			<Text className={css.emptyMessage} color="textContrastHigh" size="sm">
+			<Text className={css.emptyMessage} color="primary" size="sm">
 				{message}
 			</Text>
-			<Text color="textContrastLow" size="xs">
+			<Text color="subtle" size="xs">
 				(╯°□°)╯︵ ┻━┻
 			</Text>
 		</div>

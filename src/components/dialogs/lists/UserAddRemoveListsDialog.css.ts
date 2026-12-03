@@ -1,6 +1,5 @@
 import { style } from '@vanilla-extract/css';
 
-import { colors } from '#/styles/colors';
 import { vars } from '#/styles/contract.css';
 import { recipe } from '#/styles/recipe';
 import { iconSize, space } from '#/styles/tokens.css';
@@ -11,14 +10,14 @@ export const sectionHeader = recipe(
 	{
 		base: {
 			boxSizing: 'border-box',
-			backgroundColor: vars.palette.contrast_25,
+			backgroundColor: vars.bg.subtle,
 			paddingBlock: space.xs,
 			paddingInline: DIALOG_PADDING,
 		},
 		variants: {
 			topBorder: {
 				true: {
-					borderTop: `1px solid ${colors.borderContrastLow}`,
+					borderTop: `1px solid ${vars.border.subtle}`,
 				},
 			},
 		},
@@ -28,7 +27,7 @@ export const sectionHeader = recipe(
 
 export const row = style({
 	boxSizing: 'border-box',
-	borderTop: `1px solid ${colors.borderContrastLow}`,
+	borderTop: `1px solid ${vars.border.subtle}`,
 	paddingBlock: space.md,
 	paddingInline: DIALOG_PADDING,
 });
@@ -54,7 +53,7 @@ export const noListsIcon = style({
 	alignItems: 'center',
 	justifyContent: 'center',
 	borderRadius: 999,
-	backgroundColor: vars.palette.contrast_25,
+	backgroundColor: vars.bg.subtle,
 	width: 32,
 	height: 32,
 });
@@ -79,5 +78,5 @@ export const emptyMessage = style({
 export const listIcon = style({
 	width: iconSize.lg,
 	height: iconSize.lg,
-	color: colors.textContrastLow,
+	color: vars.fg.subtle,
 });

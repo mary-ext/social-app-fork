@@ -236,7 +236,7 @@ function CollectionGroup<Item>({
 					{title}
 				</Text>
 				{count > 0 && (
-					<Text className={css.count} color="textContrastMedium" size="sm" weight="medium">
+					<Text className={css.count} color="secondary" size="sm" weight="medium">
 						{formatCount(count)}
 					</Text>
 				)}

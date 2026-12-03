@@ -118,7 +118,7 @@ function searchRetry(error: unknown, refetch: () => void) {
 function NoResultsText({ query }: { query: string }) {
 	return (
 		<>
-			<Text color="textContrastHigh" size="lg">
+			<Text color="primary" size="lg">
 				<Trans
 					inputs={{ query }}
 					markup={{
@@ -132,7 +132,7 @@ function NoResultsText({ query }: { query: string }) {
 				/>
 			</Text>
 			{'\n\n'}
-			<Text color="textContrastHigh" size="md">
+			<Text color="primary" size="md">
 				{m['screens.search.results.emptyHint']()}
 			</Text>
 		</>
@@ -183,7 +183,7 @@ function PostResults({ query, sort }: { query: string; sort?: 'latest' | 'top' }
 								</InlineLinkText>
 							),
 							t1: ({ children }) => <Text>{children}</Text>,
-							t2: ({ children }) => <Text color="textContrastMedium">{children}</Text>,
+							t2: ({ children }) => <Text color="secondary">{children}</Text>,
 						}}
 						message={m['common.search.signInPrompt']}
 					/>

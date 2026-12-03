@@ -10,7 +10,7 @@ export function ShowLessFollowup({ topBorder = false }: { topBorder?: boolean })
 		<div className={css.root({ topBorder })}>
 			<div className={css.card}>
 				<CircleCheck_Stroke2_Corner0_Rounded className={css.icon} />
-				<Text className={css.text} color="textContrastHigh" size="md_sub">
+				<Text className={css.text} color="primary" size="md_sub">
 					{m['view.posts.feedback.thanks']()}
 				</Text>
 			</div>
