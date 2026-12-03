@@ -122,7 +122,7 @@ export const dividerTop = style({
 	marginTop: space.xl,
 	marginBottom: space.sm,
 	marginInline: space.xl,
-	backgroundColor: vars.bg.mutedHover,
+	backgroundColor: vars.border.subtle,
 	height: 1,
 });
 

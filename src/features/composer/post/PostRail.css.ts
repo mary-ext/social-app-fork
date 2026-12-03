@@ -67,6 +67,6 @@ export const handleIcon = style({
 export const line = style({
 	flexGrow: 1,
 	marginBottom: space.xs,
-	backgroundColor: vars.bg.mutedHover,
+	backgroundColor: vars.border.thread,
 	width: 2,
 });

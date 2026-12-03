@@ -70,7 +70,7 @@ export const day = recipe(
 			},
 			today: {
 				true: {
-					boxShadow: `inset 0 0 0 1px ${vars.fg.subtle}`,
+					boxShadow: `inset 0 0 0 1px ${vars.border.strong}`,
 				},
 			},
 		},

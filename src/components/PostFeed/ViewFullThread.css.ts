@@ -34,7 +34,7 @@ export const segment = style({
 });
 
 export const dash = style({
-	backgroundColor: vars.border.default,
+	backgroundColor: vars.border.thread,
 	width: 2,
 	height: 2,
 });

@@ -15,7 +15,7 @@ export const iconColumn = style({
 });
 
 export const lineStub = style({
-	backgroundColor: vars.border.default,
+	backgroundColor: vars.border.thread,
 	width: REPLY_LINE_WIDTH,
 	height: OUTER_SPACE / 2,
 });

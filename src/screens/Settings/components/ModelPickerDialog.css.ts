@@ -56,7 +56,7 @@ export const itemText = style({
 });
 
 export const checkIcon = style({
-	color: vars.accent.solid,
+	color: vars.accent.fg,
 	width: iconSize.sm,
 	height: iconSize.sm,
 });

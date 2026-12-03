@@ -15,7 +15,7 @@ export const trigger = style(
 		alignItems: 'center',
 		justifyContent: 'space-between',
 		outline: 0,
-		border: `1px solid ${vars.bg.muted}`,
+		border: '1px solid transparent',
 		borderRadius: 10,
 		backgroundColor: vars.bg.muted,
 		paddingBlock: 8,

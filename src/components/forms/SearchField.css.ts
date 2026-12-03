@@ -28,9 +28,9 @@ export const field = style({
 	cursor: 'text',
 	selectors: {
 		// hover must not override focus styles.
-		[hover(':not(:has(input:focus), :focus-visible)')]: { borderColor: vars.bg.mutedHover },
+		[hover(':not(:has(input:focus), :focus-visible)')]: { borderColor: vars.border.subtle },
 		'&:has(input:focus), &:focus-visible': {
-			borderColor: vars.accent.solid,
+			borderColor: vars.border.focus,
 			backgroundColor: vars.accent.subtle,
 		},
 	},

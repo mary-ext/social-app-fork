@@ -29,7 +29,7 @@ export const indicator = style({
 	justifyContent: 'center',
 	width: 24,
 	height: 24,
-	color: vars.accent.solid,
+	color: vars.accent.fg,
 });
 
 export const indicatorInner = style({

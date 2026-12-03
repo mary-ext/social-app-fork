@@ -66,7 +66,7 @@ export const line = style({
 	flexGrow: 1,
 	// a one-line post leaves little room under the avatar.
 	minHeight: space.md,
-	backgroundColor: vars.bg.mutedHover,
+	backgroundColor: vars.border.thread,
 	width: 2,
 });
 

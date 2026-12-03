@@ -64,7 +64,7 @@ export const reaction = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: { transform: 'scale(1.1)' },
-		'&:focus-visible': { outline: 'none', borderColor: vars.fg.primary },
+		'&:focus-visible': { outline: 'none', borderColor: vars.border.focus },
 	},
 });
 
@@ -99,7 +99,7 @@ export const expandButton = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: { backgroundColor: vars.bg.mutedHover },
-		'&:focus-visible': { outline: 'none', borderColor: vars.fg.primary },
+		'&:focus-visible': { outline: 'none', borderColor: vars.border.focus },
 	},
 });
 
