@@ -119,7 +119,7 @@ export const item = style(
 		cursor: 'pointer',
 		userSelect: 'none',
 		selectors: {
-			[`&[data-highlighted], ${PRESSING}`]: { backgroundColor: vars.bg.muted },
+			[`&[data-highlighted], ${PRESSING}`]: { backgroundColor: vars.bg.hover },
 			'&[data-selected]': { fontWeight: 600 },
 		},
 	}),

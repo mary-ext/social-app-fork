@@ -31,8 +31,8 @@ export const ctrl = style({
 	height: 50,
 	selectors: {
 		'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -2 },
-		[`${MOUSE} &${HOVER}`]: { backgroundColor: vars.bg.subtle },
-		[PRESSING]: { backgroundColor: vars.bg.muted },
+		[`${MOUSE} &${HOVER}`]: { backgroundColor: vars.bg.hoverSubtle },
+		[PRESSING]: { backgroundColor: vars.bg.hover },
 	},
 });
 

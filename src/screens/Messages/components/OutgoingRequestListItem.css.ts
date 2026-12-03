@@ -21,7 +21,7 @@ export const row = style({
 	cursor: 'pointer',
 	selectors: {
 		[`${MOUSE} &${HOVER}, &:focus-visible, ${PRESSING}`]: {
-			backgroundColor: vars.bg.subtle,
+			backgroundColor: vars.bg.hover,
 		},
 	},
 });

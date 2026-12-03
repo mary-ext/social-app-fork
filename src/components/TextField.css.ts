@@ -90,10 +90,6 @@ export const passwordToggle = style({
 	insetBlock: 0,
 	insetInlineEnd: passwordToggleInset,
 	marginBlock: 'auto',
-	selectors: {
-		// the default ghost hover blends into the field; tint its current background instead.
-		[hover()]: { backgroundColor: `color-mix(in srgb, ${vars.fg.primary} 8%, transparent)` },
-	},
 });
 
 export const multiline = style(

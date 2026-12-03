@@ -31,7 +31,7 @@ export const bodyLink = style({
 	selectors: {
 		[`${isInteractive} &`]: { cursor: 'pointer' },
 		[`${MOUSE} ${isInteractive} &${HOVER}, ${isInteractive} &${PRESSED}`]: {
-			backgroundColor: vars.bg.subtle,
+			backgroundColor: vars.bg.hoverSubtle,
 		},
 		'&:focus-visible': { outline: 'none' },
 	},
@@ -230,7 +230,7 @@ export const footer = style({
 	padding: space.md,
 	selectors: {
 		[`${MOUSE} ${isInteractive} ${bodyLink}${HOVER} ~ &, ${isInteractive} ${bodyLink}${PRESSED} ~ &`]: {
-			backgroundColor: vars.bg.subtle,
+			backgroundColor: vars.bg.hoverSubtle,
 		},
 	},
 });
@@ -297,7 +297,7 @@ export const publicationCard = recipe(
 						selectors: {
 							[`${MOUSE} &:has(${pubFill}:hover)`]: {
 								borderColor: vars.border.strong,
-								backgroundColor: vars.bg.subtle,
+								backgroundColor: vars.bg.hoverSubtle,
 							},
 							[`&:has(${pubFill}${PRESSED})`]: { backgroundColor: vars.bg.base },
 						},

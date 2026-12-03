@@ -21,7 +21,7 @@ export const button = style({
 	color: 'inherit',
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.bg.muted },
+		[hover()]: { backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})` },
 	},
 });
 

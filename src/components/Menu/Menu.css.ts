@@ -58,7 +58,7 @@ export const item = style({
 	cursor: 'pointer',
 	userSelect: 'none',
 	selectors: {
-		[`&[data-highlighted], ${PRESSING}`]: { backgroundColor: vars.bg.muted },
+		[`&[data-highlighted], ${PRESSING}`]: { backgroundColor: vars.bg.hover },
 		'&[data-disabled]': {
 			vars: { [iconColor]: vars.fg.subtle },
 			color: vars.fg.subtle,

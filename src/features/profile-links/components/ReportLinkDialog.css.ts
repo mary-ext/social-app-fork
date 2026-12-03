@@ -28,7 +28,7 @@ export const row = style({
 	color: 'inherit',
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.bg.subtle },
+		[hover()]: { backgroundColor: vars.bg.hover },
 	},
 });
 

@@ -27,7 +27,7 @@ export const rowInteractive = style({
 	font: 'inherit',
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.bg.subtle },
+		[hover()]: { backgroundColor: vars.bg.hover },
 	},
 });
 
@@ -43,7 +43,7 @@ export const addAvatar = style({
 	color: vars.fg.subtle,
 	selectors: {
 		[hoverWithin(rowInteractive)]: {
-			backgroundColor: vars.bg.muted,
+			backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})`,
 		},
 	},
 });

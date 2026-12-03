@@ -59,12 +59,12 @@ export const button = recipe(
 					backgroundColor: 'transparent',
 					selectors: {
 						[hover()]: {
-							backgroundColor: vars.bg.subtle,
+							backgroundColor: vars.bg.hover,
 						},
 						'&:focus-visible': {
 							outline: `2px solid ${vars.border.focus}`,
 							outlineOffset: -2,
-							backgroundColor: vars.bg.subtle,
+							backgroundColor: vars.bg.hover,
 						},
 					},
 				},

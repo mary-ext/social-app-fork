@@ -19,9 +19,9 @@ export const memberRow = style([
 			'&:focus-visible': {
 				outline: `2px solid ${vars.border.focus}`,
 				outlineOffset: -2,
-				backgroundColor: vars.bg.subtle,
+				backgroundColor: vars.bg.hover,
 			},
-			[hover()]: { backgroundColor: vars.bg.subtle },
+			[hover()]: { backgroundColor: vars.bg.hover },
 		},
 	},
 ]);

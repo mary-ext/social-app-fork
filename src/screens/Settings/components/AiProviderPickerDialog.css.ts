@@ -29,7 +29,7 @@ export const item = style({
 	paddingBlock: ROW_BLOCK_PADDING,
 	paddingInline: DIALOG_PADDING,
 	selectors: {
-		'&[data-highlighted]': { backgroundColor: vars.bg.subtle },
+		'&[data-highlighted]': { backgroundColor: vars.bg.hover },
 	},
 });
 

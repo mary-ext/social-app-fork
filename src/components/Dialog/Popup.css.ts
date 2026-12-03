@@ -322,7 +322,7 @@ export const close = recipe(
 			color: vars.fg.secondary,
 			cursor: 'pointer',
 			selectors: {
-				[hover()]: { backgroundColor: vars.bg.muted },
+				[hover()]: { backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})` },
 				'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
 			},
 		},

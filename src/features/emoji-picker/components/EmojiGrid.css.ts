@@ -66,7 +66,7 @@ export const cell = style({
 	cursor: 'pointer',
 	selectors: {
 		[`&[data-highlighted]`]: {
-			backgroundColor: vars.bg.muted,
+			backgroundColor: vars.bg.hover,
 		},
 	},
 });

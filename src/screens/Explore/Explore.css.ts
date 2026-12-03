@@ -43,7 +43,7 @@ export const loadMore = style({
 	color: 'inherit',
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.bg.subtle },
+		[hover()]: { backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})` },
 	},
 });
 

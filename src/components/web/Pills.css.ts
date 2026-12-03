@@ -39,7 +39,7 @@ export const pill = recipe(
 			cursor: 'pointer',
 			selectors: {
 				'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: 2 },
-				[hover()]: { backgroundColor: vars.bg.muted },
+				[hover()]: { backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})` },
 			},
 		},
 		defaultVariants: { bg: true, size: 'sm' },

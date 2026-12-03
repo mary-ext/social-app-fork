@@ -30,7 +30,7 @@ export const row = style({
 		},
 
 		'&[data-disabled]': { cursor: 'default' },
-		'&[data-highlighted]': { backgroundColor: vars.bg.subtle },
+		'&[data-highlighted]': { backgroundColor: vars.bg.hover },
 	},
 });
 

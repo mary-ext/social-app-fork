@@ -78,7 +78,7 @@ export const quoteCardHover = style({
 	cursor: 'pointer',
 	selectors: {
 		[`${MOUSE} &${HOVER}, &:has(> ${PRESSED})`]: {
-			backgroundColor: vars.bg.hover,
+			backgroundColor: vars.bg.hoverSubtle,
 		},
 	},
 });

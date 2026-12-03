@@ -27,7 +27,7 @@ export const trigger = style({
 	color: vars.fg.primary,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.bg.mutedHover },
+		[hover()]: { backgroundColor: vars.bg.hover },
 		'&:focus-visible': { outline: `2px solid ${vars.border.focus}` },
 	},
 });
@@ -62,7 +62,7 @@ export const item = style({
 	cursor: 'pointer',
 	userSelect: 'none',
 	selectors: {
-		[`&[data-highlighted], ${PRESSING}`]: { backgroundColor: vars.bg.muted },
+		[`&[data-highlighted], ${PRESSING}`]: { backgroundColor: vars.bg.hover },
 		'&[data-selected]': { backgroundColor: vars.bg.mutedHover },
 	},
 });

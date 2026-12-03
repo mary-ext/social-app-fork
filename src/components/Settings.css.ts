@@ -1,4 +1,4 @@
-import { createVar, fallbackVar, globalStyle, style } from '@vanilla-extract/css';
+import { createVar, globalStyle, style } from '@vanilla-extract/css';
 
 import { vars } from '#/styles/contract.css';
 import { hover } from '#/styles/interaction';
@@ -15,11 +15,10 @@ export const ROW_LABEL_INSET = space.lg + LEADING_SIZE + ROW_GAP;
 /** vertical row padding, shared with list containers. */
 export const ROW_PADDING_BLOCK = 14;
 
-// inherited variables let rows adapt to their container's corners and hover color
+// inherited variables let rows adapt to their container's corners
 const containerRadius = createVar();
 const radiusTop = createVar();
 const radiusBottom = createVar();
-const rowHover = createVar();
 
 const enabledHover = hover(':not(:disabled):not([data-disabled])');
 
@@ -113,7 +112,6 @@ const tinted = style([
 		backgroundColor: vars.bg.subtle,
 		vars: {
 			[containerRadius]: `${GROUP_RADIUS}px`,
-			[rowHover]: vars.bg.muted,
 		},
 	},
 ]);
@@ -128,7 +126,6 @@ export const card = style([
 				backgroundColor: 'transparent',
 				vars: {
 					[containerRadius]: '0px',
-					[rowHover]: vars.bg.subtle,
 				},
 			},
 		},
@@ -185,8 +182,7 @@ export const rowInteractive = style({
 	font: 'inherit',
 	cursor: 'pointer',
 	selectors: {
-		// standalone rows have no container-provided hover color
-		[enabledHover]: { backgroundColor: fallbackVar(rowHover, vars.bg.subtle) },
+		[enabledHover]: { backgroundColor: vars.bg.hover },
 		'&:is(:focus-visible, :has(> input:focus-visible))': {
 			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: -2,

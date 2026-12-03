@@ -23,10 +23,10 @@ export const row = style({
 		'&:focus-visible:not(:disabled)': {
 			outline: `2px solid ${vars.border.focus}`,
 			outlineOffset: -2,
-			backgroundColor: vars.bg.subtle,
+			backgroundColor: vars.bg.hover,
 		},
 		[hover(':not(:disabled)')]: {
-			backgroundColor: vars.bg.subtle,
+			backgroundColor: vars.bg.hover,
 		},
 	},
 });

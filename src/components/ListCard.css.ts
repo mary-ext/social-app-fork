@@ -28,7 +28,7 @@ export const defaultRow = recipe(
 			paddingBlock: space.md,
 			paddingInline: space.lg,
 			selectors: {
-				[hover()]: { backgroundColor: vars.bg.subtle },
+				[hover()]: { backgroundColor: vars.bg.hover },
 			},
 		},
 		defaultVariants: { topBorder: true },

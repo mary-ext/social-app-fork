@@ -35,7 +35,7 @@ export const rowButton = style([
 		textAlign: 'left',
 		cursor: 'pointer',
 		selectors: {
-			[hover()]: { backgroundColor: vars.bg.subtle },
+			[hover()]: { backgroundColor: vars.bg.hover },
 			'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -2 },
 		},
 	},

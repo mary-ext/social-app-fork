@@ -142,7 +142,7 @@ export const menuItem = style(
 		cursor: 'pointer',
 		selectors: {
 			[`${MOUSE} &${HOVER}, &:focus-visible, ${PRESSING}`]: {
-				backgroundColor: vars.bg.subtle,
+				backgroundColor: vars.bg.hover,
 			},
 			'&:focus-visible': { outline: 'none' },
 		},

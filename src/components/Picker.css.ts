@@ -18,7 +18,7 @@ export const item = style({
 	paddingInline: DIALOG_PADDING,
 	cursor: 'pointer',
 	selectors: {
-		'&[data-highlighted]': { backgroundColor: vars.bg.subtle },
+		'&[data-highlighted]': { backgroundColor: vars.bg.hover },
 	},
 });
 

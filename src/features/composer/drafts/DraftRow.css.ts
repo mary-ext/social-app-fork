@@ -36,7 +36,7 @@ export const select = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: vars.bg.subtle,
+			backgroundColor: vars.bg.hover,
 		},
 		'&:disabled': {
 			cursor: 'default',

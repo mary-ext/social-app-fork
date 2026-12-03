@@ -72,7 +72,7 @@ export const iconCircle = style({
 	height: ICON_CIRCLE_SIZE,
 	selectors: {
 		[hoverWithin(button, ':not(:disabled)')]: {
-			backgroundColor: vars.bg.muted,
+			backgroundColor: vars.bg.hover,
 		},
 		[`${button}:focus-visible &`]: {
 			outline: `2px solid ${vars.border.focus}`,

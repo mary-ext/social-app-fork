@@ -17,7 +17,7 @@ export const trigger = style({
 	padding: 4,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.bg.subtle },
+		[hover()]: { backgroundColor: vars.bg.hover },
 	},
 });
 

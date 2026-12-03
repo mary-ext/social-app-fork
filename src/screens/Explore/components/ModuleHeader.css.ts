@@ -74,7 +74,7 @@ export const feedLink = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: vars.bg.subtle,
+			backgroundColor: vars.bg.hover,
 		},
 	},
 });

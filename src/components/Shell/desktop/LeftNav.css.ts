@@ -86,7 +86,7 @@ export const profileTrigger = style({
 	selectors: {
 		[`${MOUSE} &${HOVER}, &:focus-visible, &[data-popup-open], ${PRESSING}`]: {
 			transitionDelay: '0ms',
-			backgroundColor: vars.bg.subtle,
+			backgroundColor: vars.bg.hover,
 		},
 	},
 });
@@ -161,7 +161,7 @@ export const navItem = style({
 	padding: space.md,
 	textDecoration: 'none',
 	selectors: {
-		[hover()]: { backgroundColor: vars.bg.subtle },
+		[hover()]: { backgroundColor: vars.bg.hover },
 		'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -1 },
 	},
 });

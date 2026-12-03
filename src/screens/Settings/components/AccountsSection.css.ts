@@ -34,7 +34,7 @@ export const overflow = style({
 	color: vars.fg.muted,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { background: vars.bg.mutedHover },
+		[hover()]: { background: vars.bg.hover },
 	},
 });
 

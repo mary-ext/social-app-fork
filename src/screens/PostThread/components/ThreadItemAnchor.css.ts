@@ -144,7 +144,7 @@ export const archivedPill = style({
 	cursor: 'pointer',
 	selectors: {
 		[`${MOUSE} &${HOVER}, &:focus-visible, ${PRESSING}`]: {
-			backgroundColor: vars.bg.muted,
+			backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})`,
 		},
 	},
 });

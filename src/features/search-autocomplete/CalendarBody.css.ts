@@ -55,7 +55,7 @@ export const day = recipe(
 			cursor: 'default',
 			userSelect: 'none',
 			selectors: {
-				'&[data-highlighted]': { backgroundColor: vars.bg.muted },
+				'&[data-highlighted]': { backgroundColor: vars.bg.hover },
 				'&[data-disabled]': { pointerEvents: 'none' },
 			},
 		},

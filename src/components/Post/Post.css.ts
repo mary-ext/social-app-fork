@@ -14,7 +14,7 @@ export const outer = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: vars.bg.hover,
+			backgroundColor: vars.bg.hoverSubtle,
 		},
 	},
 });

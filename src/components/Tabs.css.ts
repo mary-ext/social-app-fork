@@ -69,7 +69,7 @@ export const tab = style(
 		fontWeight: 600,
 		cursor: 'pointer',
 		selectors: {
-			[hover()]: { backgroundColor: vars.bg.subtle },
+			[hover()]: { backgroundColor: vars.bg.hover },
 			'&[data-active]': { color: vars.fg.primary },
 			'&:focus-visible': { outline: `2px solid ${vars.border.focus}`, outlineOffset: -2 },
 		},

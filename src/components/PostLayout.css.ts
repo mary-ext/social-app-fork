@@ -22,7 +22,7 @@ export const frame = recipe(
 					cursor: 'pointer',
 					selectors: {
 						[hover()]: {
-							backgroundColor: vars.bg.hover,
+							backgroundColor: vars.bg.hoverSubtle,
 						},
 					},
 				},

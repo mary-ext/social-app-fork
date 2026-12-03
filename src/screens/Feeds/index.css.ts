@@ -13,7 +13,7 @@ export const savedFeedRow = style({
 	paddingBlock: space.md,
 	paddingInline: space.lg,
 	selectors: {
-		[hover()]: { backgroundColor: vars.bg.subtle },
+		[hover()]: { backgroundColor: vars.bg.hover },
 	},
 });
 

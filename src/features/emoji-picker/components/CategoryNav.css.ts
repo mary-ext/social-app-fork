@@ -27,7 +27,7 @@ export const navButton = style({
 	color: vars.fg.secondary,
 	cursor: 'pointer',
 	selectors: {
-		[hover()]: { backgroundColor: vars.bg.muted },
+		[hover()]: { backgroundColor: vars.bg.hover },
 		'&:focus-visible': { outline: `2px solid ${vars.border.focus}` },
 		'&[data-disabled]': { opacity: 0.4, cursor: 'default' },
 		'&[data-pressed]': { color: vars.accent.fg },

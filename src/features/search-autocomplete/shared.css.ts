@@ -32,7 +32,7 @@ export const row = style({
 	cursor: 'default',
 	userSelect: 'none',
 	selectors: {
-		'&[data-highlighted]': { backgroundColor: vars.bg.subtle },
+		'&[data-highlighted]': { backgroundColor: vars.bg.hover },
 	},
 });
 

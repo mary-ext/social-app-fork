@@ -30,7 +30,7 @@ const inlineBadge = style({
 const inlineControl = style({
 	backgroundColor: 'transparent',
 	selectors: {
-		[hover(':not(:disabled)')]: { backgroundColor: vars.bg.mutedHover },
+		[hover(':not(:disabled)')]: { backgroundColor: vars.bg.hover },
 		'&:disabled': { opacity: 0.5, cursor: 'default' },
 	},
 });

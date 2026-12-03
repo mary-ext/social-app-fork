@@ -62,7 +62,9 @@ export const tab = recipe(
 					outline: `2px solid ${vars.border.focus}`,
 					outlineOffset: -2,
 				},
-				[hover(':not(:disabled):not([data-active])')]: { backgroundColor: vars.bg.muted },
+				[hover(':not(:disabled):not([data-active])')]: {
+					backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})`,
+				},
 				'&:disabled': { cursor: 'default', opacity: 0.5 },
 			},
 		},

@@ -37,7 +37,7 @@ export const blurButton = style({
 			outlineOffset: -2,
 		},
 		[hover()]: {
-			backgroundColor: vars.bg.muted,
+			backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})`,
 		},
 	},
 });

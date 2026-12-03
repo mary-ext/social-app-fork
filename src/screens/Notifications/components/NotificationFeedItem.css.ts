@@ -34,7 +34,7 @@ export const outer = recipe(
 			cursor: 'pointer',
 			selectors: {
 				[rowHover]: {
-					backgroundColor: vars.bg.hover,
+					backgroundColor: vars.bg.hoverSubtle,
 				},
 			},
 		},
@@ -46,7 +46,7 @@ export const outer = recipe(
 					backgroundColor: vars.bg.unread,
 					selectors: {
 						[rowHover]: {
-							backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})`,
+							backgroundImage: `linear-gradient(${vars.bg.hoverSubtle}, ${vars.bg.hoverSubtle})`,
 						},
 					},
 				},

@@ -21,7 +21,7 @@ export const card = style({
 	transitionProperty: 'background-color, border-color, box-shadow',
 	border: `1px solid ${vars.border.subtle}`,
 	borderRadius: 14,
-	backgroundColor: vars.bg.base,
+	backgroundColor: 'transparent',
 	paddingBlock: 10,
 	paddingRight: 14,
 	paddingLeft: 10,
@@ -30,7 +30,7 @@ export const card = style({
 	selectors: {
 		[hover(':not([data-checked], [data-disabled])')]: {
 			borderColor: vars.border.default,
-			backgroundColor: vars.bg.subtle,
+			backgroundColor: vars.bg.hover,
 		},
 		[checked]: {
 			borderColor: vars.accent.solid,

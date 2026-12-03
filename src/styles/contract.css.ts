@@ -13,6 +13,7 @@ export const vars = createGlobalThemeContract(
 			drawerBackdrop: 'bg-drawer-backdrop',
 			elevated: 'bg-elevated',
 			hover: 'bg-hover',
+			hoverSubtle: 'bg-hover-subtle',
 			muted: 'bg-muted',
 			mutedHover: 'bg-muted-hover',
 			subtle: 'bg-subtle',

@@ -60,7 +60,7 @@ export const hoverable = style({
 	cursor: 'pointer',
 	selectors: {
 		[hover()]: {
-			backgroundColor: vars.bg.hover,
+			backgroundColor: vars.bg.hoverSubtle,
 		},
 	},
 });

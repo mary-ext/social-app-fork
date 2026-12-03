@@ -174,7 +174,7 @@ export const button = recipe(
 				style: {
 					backgroundColor: 'transparent',
 					color: vars.fg.secondary,
-					selectors: { [HOVER]: { backgroundColor: vars.bg.muted } },
+					selectors: { [HOVER]: { backgroundColor: vars.bg.hover } },
 				},
 			},
 			{
@@ -224,7 +224,7 @@ export const button = recipe(
 					border: `1px solid ${vars.border.strong}`,
 					backgroundColor: vars.bg.base,
 					color: vars.fg.secondary,
-					selectors: { [HOVER]: { backgroundColor: vars.bg.muted } },
+					selectors: { [HOVER]: { backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})` } },
 				},
 			},
 			{
@@ -234,7 +234,7 @@ export const button = recipe(
 					border: `1px solid ${vars.border.strong}`,
 					backgroundColor: vars.bg.base,
 					color: vars.fg.secondary,
-					selectors: { [HOVER]: { backgroundColor: vars.bg.muted } },
+					selectors: { [HOVER]: { backgroundImage: `linear-gradient(${vars.bg.hover}, ${vars.bg.hover})` } },
 				},
 			},
 			{
