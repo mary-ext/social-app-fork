@@ -2,7 +2,6 @@ import { assignVars, globalStyle } from '@vanilla-extract/css';
 
 import { vars } from '#/styles/contract.css';
 import { withAlpha } from '#/styles/functions';
-import { DARK_PALETTE, DIM_PALETTE, LIGHT_PALETTE, type Palette } from '#/styles/palette';
 import { staticColors } from '#/styles/static';
 import { fontFamily } from '#/styles/tokens.css';
 
@@ -11,7 +10,6 @@ const alpha = (hex: string, opacity: number) => {
 	return hex + a.padStart(2, '0');
 };
 
-// shadows tint from pure black in every theme, so this never had to ride along as a themed palette entry
 const shadows = (opacity: number) => {
 	const c = alpha(staticColors.black, opacity);
 	return {
@@ -23,113 +21,6 @@ const shadows = (opacity: number) => {
 	};
 };
 
-interface ThemeOptions {
-	accentBorder: 'primary_100' | 'primary_200';
-	accentOnSubtle: 'primary_600' | 'primary_700';
-	drawerBackdrop: string;
-	hoverOpacity: string;
-	/**
-	 * palette step for link text. the dark palettes mirror the light one around each ramp's midpoint, so
-	 * `primary_500` is the same color in every theme and lands near the 4.5:1 floor on dark backgrounds — the
-	 * darker themes step up to keep link text legible.
-	 */
-	linkStep: 'primary_500' | 'primary_600';
-	mediaBorder: string;
-	negativeBorder: 'negative_100' | 'negative_200';
-	negativeOnSubtle: 'negative_700' | 'negative_900';
-	palette: Palette;
-	shadowOpacity: number;
-	threadBorder: 'contrast_100' | 'contrast_200';
-	/** unread background; dark themes need more contrast than primary_25 provides. */
-	unreadTint: string;
-}
-
-const themeValues = ({
-	accentBorder,
-	accentOnSubtle,
-	drawerBackdrop,
-	hoverOpacity,
-	linkStep,
-	mediaBorder,
-	negativeBorder,
-	negativeOnSubtle,
-	palette,
-	shadowOpacity,
-	threadBorder,
-	unreadTint,
-}: ThemeOptions) => ({
-	bg: {
-		backdrop: 'rgba(0, 0, 0, 0.8)',
-		base: palette.contrast_0,
-		drawerBackdrop,
-		elevated: palette.contrast_0,
-		hover: withAlpha(palette.contrast_50, hoverOpacity),
-		muted: palette.contrast_50,
-		mutedHover: palette.contrast_100,
-		subtle: palette.contrast_25,
-		unread: unreadTint,
-	},
-	fg: {
-		link: palette[linkStep],
-		muted: palette.contrast_500,
-		primary: palette.contrast_1000,
-		secondary: palette.contrast_700,
-		subtle: palette.contrast_400,
-	},
-	border: {
-		default: palette.contrast_200,
-		focus: palette.primary_500,
-		media: mediaBorder,
-		strong: palette.contrast_300,
-		subtle: palette.contrast_100,
-		thread: palette[threadBorder],
-	},
-	inverted: {
-		onSolid: palette.contrast_0,
-		solid: palette.contrast_900,
-		solidHover: palette.contrast_975,
-	},
-	accent: {
-		border: palette[accentBorder],
-		fg: palette.primary_600,
-		onSolid: staticColors.white,
-		onSubtle: palette[accentOnSubtle],
-		solid: palette.primary_500,
-		solidHover: palette.primary_600,
-		subtle: palette.primary_50,
-		subtleHover: palette.primary_100,
-	},
-	negative: {
-		border: palette[negativeBorder],
-		fg: palette.negative_600,
-		onSolid: staticColors.white,
-		onSubtle: palette[negativeOnSubtle],
-		solid: palette.negative_500,
-		solidHover: palette.negative_600,
-		subtle: palette.negative_50,
-		subtleHover: palette.negative_100,
-	},
-	positive: {
-		border: palette.positive_100,
-		fg: palette.positive_700,
-		onSolid: staticColors.white,
-		solid: palette.positive_500,
-		subtle: palette.positive_25,
-	},
-	warning: {
-		solid: palette.yellow,
-	},
-	social: {
-		like: palette.pink,
-		repost: palette.positive_500,
-	},
-	tooltip: {
-		bg: palette.contrast_100,
-		fg: palette.contrast_1000,
-	},
-	shadow: shadows(shadowOpacity),
-});
-
 globalStyle(':root[data-scheme="light"]', {
 	colorScheme: 'light',
 });
@@ -140,65 +31,230 @@ globalStyle(':root[data-scheme="dark"]', {
 
 globalStyle('.theme--light', {
 	colorScheme: 'light',
-	vars: assignVars(
-		vars,
-		themeValues({
-			accentBorder: 'primary_200',
-			accentOnSubtle: 'primary_600',
+	vars: assignVars(vars, {
+		bg: {
+			backdrop: 'rgba(0, 0, 0, 0.8)',
+			base: '#FFFFFF',
 			drawerBackdrop: 'rgba(0, 57, 117, 0.1)',
-			hoverOpacity: '50%',
-			linkStep: 'primary_500',
-			mediaBorder: LIGHT_PALETTE.contrast_100,
-			negativeBorder: 'negative_200',
-			negativeOnSubtle: 'negative_700',
-			palette: LIGHT_PALETTE,
-			shadowOpacity: 0.1,
-			threadBorder: 'contrast_100',
-			unreadTint: LIGHT_PALETTE.primary_25,
-		}),
-	),
+			elevated: '#FFFFFF',
+			hover: withAlpha('#EFF2F6', '50%'),
+			muted: '#EFF2F6',
+			mutedHover: '#DCE2EA',
+			subtle: '#F9FAFB',
+			unread: '#F5F9FF',
+		},
+		fg: {
+			link: '#006AFF',
+			muted: '#667B99',
+			primary: '#000000',
+			secondary: '#405168',
+			subtle: '#8798B0',
+		},
+		border: {
+			default: '#C0CAD8',
+			focus: '#006AFF',
+			media: '#DCE2EA',
+			strong: '#A5B2C5',
+			subtle: '#DCE2EA',
+			thread: '#DCE2EA',
+		},
+		inverted: {
+			onSolid: '#FFFFFF',
+			solid: '#232E3E',
+			solidHover: '#111822',
+		},
+		accent: {
+			border: '#A8CCFF',
+			fg: '#0059D6',
+			onSolid: staticColors.white,
+			onSubtle: '#0059D6',
+			solid: '#006AFF',
+			solidHover: '#0059D6',
+			subtle: '#E5F0FF',
+			subtleHover: '#CCE1FF',
+		},
+		negative: {
+			border: '#FBBBCA',
+			fg: '#CA123D',
+			onSolid: staticColors.white,
+			onSubtle: '#A71134',
+			solid: '#E91646',
+			solidHover: '#CA123D',
+			subtle: '#FEE7EC',
+			subtleHover: '#FDD3DD',
+		},
+		positive: {
+			border: '#A3FACF',
+			fg: '#036D38',
+			onSolid: staticColors.white,
+			solid: '#09B35E',
+			subtle: '#ECFEF5',
+		},
+		warning: {
+			solid: '#FFC404',
+		},
+		social: {
+			like: '#EC4899',
+			repost: '#09B35E',
+		},
+		tooltip: {
+			bg: '#DCE2EA',
+			fg: '#000000',
+		},
+		shadow: shadows(0.1),
+	}),
 });
 
 globalStyle('.theme--dark', {
 	colorScheme: 'dark',
-	vars: assignVars(
-		vars,
-		themeValues({
-			accentBorder: 'primary_100',
-			accentOnSubtle: 'primary_700',
+	vars: assignVars(vars, {
+		bg: {
+			backdrop: 'rgba(0, 0, 0, 0.8)',
+			base: '#000000',
 			drawerBackdrop: 'rgba(1, 82, 168, 0.1)',
-			hoverOpacity: '40%',
-			linkStep: 'primary_600',
-			mediaBorder: withAlpha(DARK_PALETTE.contrast_300, '60%'),
-			negativeBorder: 'negative_100',
-			negativeOnSubtle: 'negative_900',
-			palette: DARK_PALETTE,
-			shadowOpacity: 0.4,
-			threadBorder: 'contrast_200',
-			unreadTint: '#202F43',
-		}),
-	),
+			elevated: '#000000',
+			hover: withAlpha('#19222E', '40%'),
+			muted: '#19222E',
+			mutedHover: '#232E3E',
+			subtle: '#111822',
+			unread: '#202F43',
+		},
+		fg: {
+			link: '#4291FF',
+			muted: '#667B99',
+			primary: '#FFFFFF',
+			secondary: '#A5B2C5',
+			subtle: '#526580',
+		},
+		border: {
+			default: '#313F54',
+			focus: '#006AFF',
+			media: withAlpha('#405168', '60%'),
+			strong: '#405168',
+			subtle: '#232E3E',
+			thread: '#313F54',
+		},
+		inverted: {
+			onSolid: '#000000',
+			solid: '#DCE2EA',
+			solidHover: '#F9FAFB',
+		},
+		accent: {
+			border: '#002861',
+			fg: '#4291FF',
+			onSolid: staticColors.white,
+			onSubtle: '#75AFFF',
+			solid: '#006AFF',
+			solidHover: '#4291FF',
+			subtle: '#001E47',
+			subtleHover: '#002861',
+		},
+		negative: {
+			border: '#5F071C',
+			fg: '#F65A7F',
+			onSolid: staticColors.white,
+			onSubtle: '#FDD3DD',
+			solid: '#E91646',
+			solidHover: '#F65A7F',
+			subtle: '#430413',
+			subtleHover: '#5F071C',
+		},
+		positive: {
+			border: '#033F21',
+			fg: '#2CF28F',
+			onSolid: staticColors.white,
+			solid: '#09B35E',
+			subtle: '#021D0F',
+		},
+		warning: {
+			solid: '#FFC404',
+		},
+		social: {
+			like: '#EC4899',
+			repost: '#09B35E',
+		},
+		tooltip: {
+			bg: '#232E3E',
+			fg: '#FFFFFF',
+		},
+		shadow: shadows(0.4),
+	}),
 });
 
 globalStyle('.theme--dim', {
 	colorScheme: 'dark',
-	vars: assignVars(
-		vars,
-		themeValues({
-			accentBorder: 'primary_200',
-			accentOnSubtle: 'primary_700',
+	vars: assignVars(vars, {
+		bg: {
+			backdrop: 'rgba(0, 0, 0, 0.8)',
+			base: '#151D28',
 			drawerBackdrop: 'rgba(10, 13, 16, 0.8)',
-			hoverOpacity: '45%',
-			linkStep: 'primary_600',
-			mediaBorder: withAlpha(DIM_PALETTE.contrast_300, '60%'),
-			negativeBorder: 'negative_200',
-			negativeOnSubtle: 'negative_900',
-			palette: DIM_PALETTE,
-			shadowOpacity: 0.4,
-			threadBorder: 'contrast_200',
-			unreadTint: '#071F40',
-		}),
-	),
+			elevated: '#151D28',
+			hover: withAlpha('#222E3F', '45%'),
+			muted: '#222E3F',
+			mutedHover: '#2C3A4E',
+			subtle: '#1C2736',
+			unread: '#071F40',
+		},
+		fg: {
+			link: '#4D97FF',
+			muted: '#6F839F',
+			primary: '#FFFFFF',
+			secondary: '#ABB8C9',
+			subtle: '#586C89',
+		},
+		border: {
+			default: '#394960',
+			focus: '#0F73FF',
+			media: withAlpha('#485B75', '60%'),
+			strong: '#485B75',
+			subtle: '#2C3A4E',
+			thread: '#394960',
+		},
+		inverted: {
+			onSolid: '#151D28',
+			solid: '#E2E7EE',
+			solidHover: '#F9FAFB',
+		},
+		accent: {
+			border: '#0E4490',
+			fg: '#4D97FF',
+			onSolid: staticColors.white,
+			onSubtle: '#80B5FF',
+			solid: '#0F73FF',
+			solidHover: '#4D97FF',
+			subtle: '#122949',
+			subtleHover: '#123464',
+		},
+		negative: {
+			border: '#910D2C',
+			fg: '#F76486',
+			onSolid: staticColors.white,
+			onSubtle: '#FDD8E1',
+			solid: '#EB2452',
+			solidHover: '#F76486',
+			subtle: '#500B1C',
+			subtleHover: '#6F0B22',
+		},
+		positive: {
+			border: '#04522B',
+			fg: '#31F291',
+			onSolid: staticColors.white,
+			solid: '#0AC266',
+			subtle: '#052917',
+		},
+		warning: {
+			solid: '#FFC404',
+		},
+		social: {
+			like: '#EC4899',
+			repost: '#0AC266',
+		},
+		tooltip: {
+			bg: '#2C3A4E',
+			fg: '#FFFFFF',
+		},
+		shadow: shadows(0.4),
+	}),
 });
 
 globalStyle('body', {
