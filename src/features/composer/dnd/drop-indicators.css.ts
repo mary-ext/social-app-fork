@@ -1,6 +1,7 @@
 import { globalStyle } from '@vanilla-extract/css';
 
 import { vars } from '#/styles/contract.css';
+import { withAlpha } from '#/styles/functions';
 import { borderRadius, space } from '#/styles/tokens.css';
 
 import {
@@ -20,8 +21,8 @@ export const DROP_TINT = {
 	// center the edges in the gaps between posts.
 	inset: `-${POST_GAP_CENTER}px ${space.sm}px ${POST_GAP_CENTER}px`,
 	borderRadius: borderRadius.md,
-	boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${vars.accent.solid} 40%, transparent)`,
-	backgroundColor: `color-mix(in srgb, ${vars.accent.solid} 6%, transparent)`,
+	boxShadow: `inset 0 0 0 1px ${withAlpha(vars.accent.solid, '40%')}`,
+	backgroundColor: withAlpha(vars.accent.solid, '6%'),
 	pointerEvents: 'none',
 	content: '""',
 } as const;

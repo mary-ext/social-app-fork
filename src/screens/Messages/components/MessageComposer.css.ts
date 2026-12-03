@@ -1,6 +1,7 @@
 import { style } from '@vanilla-extract/css';
 
 import { vars } from '#/styles/contract.css';
+import { withAlpha } from '#/styles/functions';
 import { hover } from '#/styles/interaction';
 import { recipe } from '#/styles/recipe';
 import { borderRadius, iconSize, space } from '#/styles/tokens.css';
@@ -10,7 +11,7 @@ const MIN_HEIGHT = 40;
 export const container = style({
 	paddingInline: space.lg,
 	paddingBottom: `calc(${space.lg}px + env(safe-area-inset-bottom, 0px))`,
-	backgroundImage: `linear-gradient(to bottom, transparent, color-mix(in srgb, ${vars.bg.base} 80%, transparent) 80%, ${vars.bg.base})`,
+	backgroundImage: `linear-gradient(to bottom, transparent, ${withAlpha(vars.bg.base, '80%')} 80%, ${vars.bg.base})`,
 });
 
 export const row = style({
