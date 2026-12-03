@@ -1,6 +1,5 @@
 import type { PlayerError } from '../shared/protocol';
 import { canPlayMimeType } from './media-source';
-import type { BufferedRange } from './playhead';
 
 const BACK_BUFFER = 10;
 // keep eviction beyond the worker's read-ahead boundary.
@@ -49,22 +48,16 @@ export const createMediaBuffer = ({
 	let attempted: { start: number; end: number } | undefined;
 	let panics = 0;
 
-	const ranges = () => {
-		const result: BufferedRange[] = [];
-		const buffered = sourceBuffer?.buffered;
-		for (let i = 0; i < (buffered?.length ?? 0); i++) {
-			result.push([buffered!.start(i), buffered!.end(i)]);
-		}
-		return result;
-	};
-
 	// compute one range at a time because each SourceBuffer operation changes `buffered`.
 	const nextEviction = ({ back, forward, minimum }: BufferWindow) => {
-		if (mediaSource.readyState !== 'open') {
+		const ranges = sourceBuffer?.buffered;
+		if (!ranges || mediaSource.readyState !== 'open') {
 			return null;
 		}
 		const time = video.currentTime;
-		for (const [start, end] of ranges()) {
+		for (let i = 0; i < ranges.length; i++) {
+			const start = ranges.start(i);
+			const end = ranges.end(i);
 			const behind = Math.min(end, time - back);
 			if (behind - start > minimum) {
 				return { start, end: behind };
@@ -177,8 +170,8 @@ export const createMediaBuffer = ({
 	};
 
 	return {
-		/** @returns buffered ranges in seconds */
-		ranges,
+		/** @returns buffered time ranges, if a SourceBuffer exists */
+		buffered: () => sourceBuffer?.buffered,
 		/**
 		 * prepares the SourceBuffer for media of a MIME type; the MediaSource must be open.
 		 *
@@ -239,10 +232,13 @@ export const createMediaBuffer = ({
 		 * @param ahead worker read-ahead limit in seconds
 		 */
 		evict(ahead: number) {
-			if (queue.some((operation) => operation.type === 'evict')) {
+			if (!sourceBuffer || mediaSource.readyState !== 'open') {
 				return;
 			}
 			if (video.loop && video.duration <= LOOP_RETAIN_MAX) {
+				return;
+			}
+			if (queue.some((operation) => operation.type === 'evict')) {
 				return;
 			}
 

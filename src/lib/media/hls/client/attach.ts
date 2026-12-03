@@ -7,7 +7,7 @@ import {
 	type WorkerToMain,
 } from '../shared/protocol';
 import { canPlayMimeType, MediaSourceClass } from './media-source';
-import { bufferedRangeAt, isBufferedAt, isNearEnd, jumpGap } from './playhead';
+import { bufferedEndAt, isBufferedAt, isNearEnd, jumpGap } from './playhead';
 import { createMediaBuffer } from './source-buffer';
 import { createSubtitleController, type SubtitleTrack } from './subtitles';
 import { acquireWorker, allocateEpoch, releaseWorker } from './worker-pool';
@@ -199,7 +199,7 @@ export const attachHlsPlayer = (
 			return;
 		}
 
-		const from = bufferedRangeAt(buffer.ranges(), time)?.[1] ?? time;
+		const from = bufferedEndAt(buffer.buffered(), time) ?? time;
 		send({ type: 'seek', epoch: nextEpoch(), time, from });
 	};
 
@@ -230,13 +230,13 @@ export const attachHlsPlayer = (
 			return;
 		}
 
-		const ranges = buffer.ranges();
-		if (jumpGap(video, ranges)) {
+		const buffered = buffer.buffered();
+		if (jumpGap(video, buffered)) {
 			return;
 		}
 
 		const time = video.currentTime;
-		if (isBufferedAt(video.duration, ranges, time) || isNearEnd(video.duration, time)) {
+		if (isBufferedAt(video.duration, buffered, time) || isNearEnd(video.duration, time)) {
 			return;
 		}
 
@@ -261,7 +261,7 @@ export const attachHlsPlayer = (
 			!video.seeking &&
 			!video.ended &&
 			!isNearEnd(video.duration, time) &&
-			isBufferedAt(video.duration, buffer.ranges(), time);
+			isBufferedAt(video.duration, buffer.buffered(), time);
 
 		stuckAt = time;
 		if (!stuck) {
@@ -438,7 +438,7 @@ export const attachHlsPlayer = (
 		recoveries = 0;
 		stopped = false;
 
-		if (isBufferedAt(video.duration, buffer.ranges(), video.currentTime)) {
+		if (isBufferedAt(video.duration, buffer.buffered(), video.currentTime)) {
 			setStatus('ok');
 			return;
 		}
