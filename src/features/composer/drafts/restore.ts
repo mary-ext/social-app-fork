@@ -1,5 +1,10 @@
 import type { AppBskyDraftDefs } from '@atcute/bluesky';
-import { isDid, isResourceUri, parseResourceUri, type ResourceUri } from '@atcute/lexicons/syntax';
+import {
+	isDid,
+	isPublicResourceUri,
+	parsePublicResourceUri,
+	type ResourceUri,
+} from '@atcute/lexicons/syntax';
 
 import { quotesFromEmbeddingRules, repliesFromThreadgateAllow } from '#/lib/interaction-settings';
 import { type AppLink, resolveUrlToLink } from '#/lib/links/app-url';
@@ -43,7 +48,7 @@ const isLinkToRecord = (url: string, uri: ResourceUri): boolean => {
 		return false;
 	}
 
-	const { repo, collection, rkey } = parseResourceUri(uri);
+	const { repo, collection, rkey } = parsePublicResourceUri(uri);
 	if (collection === undefined || link.kind !== RECORD_LINK_KINDS[collection]) {
 		return false;
 	}
@@ -157,9 +162,9 @@ export const restoreDraft = async ({ id, draft }: AppBskyDraftDefs.DraftView): P
 
 			let isQuoting = false;
 			const record = post.embedRecords?.[0]?.record.uri;
-			const savedRecord = record !== undefined && isResourceUri(record) ? record : undefined;
+			const savedRecord = record !== undefined && isPublicResourceUri(record) ? record : undefined;
 			if (savedRecord !== undefined && !links.some((url) => isLinkToRecord(url, savedRecord))) {
-				if (index === 0 && parseResourceUri(savedRecord).collection === 'app.bsky.feed.post') {
+				if (index === 0 && parsePublicResourceUri(savedRecord).collection === 'app.bsky.feed.post') {
 					quoteUri = savedRecord;
 					isQuoting = true;
 				} else {

@@ -4,7 +4,7 @@ import type { AppBskyFeedDefs, AppBskyFeedSearchPostsV2 } from '@atcute/bluesky'
 import { DisplayContext, getDisplayRestrictions, moderatePost } from '@atcute/bluesky-moderation';
 import { ok } from '@atcute/client';
 import type { ActorIdentifier } from '@atcute/lexicons';
-import { parseResourceUri } from '@atcute/lexicons/syntax';
+import { parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { type InfiniteData, type QueryClient, type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
 
@@ -153,7 +153,7 @@ function* findAllPostsInQueryData(
 	const queryDatas = queryClient.getQueriesData<InfiniteData<AppBskyFeedSearchPostsV2.$output>>({
 		queryKey: [searchPostsQueryKeyRoot],
 	});
-	const atUri = parseResourceUri(uri);
+	const atUri = parsePublicResourceUri(uri);
 
 	for (const [_queryKey, queryData] of queryDatas) {
 		if (!queryData?.pages) {

@@ -4,7 +4,7 @@ import {
 	type AppBskyEmbedRecord,
 	type AppBskyFeedDefs,
 } from '@atcute/bluesky';
-import type { ParsedResourceUri } from '@atcute/lexicons/syntax';
+import type { ParsedPublicResourceUri } from '@atcute/lexicons/syntax';
 
 // Given a parsed at:// URI, this function will check if it matches a
 // hit regardless of whether the URI uses a DID or handle as the repo.
@@ -13,7 +13,7 @@ import type { ParsedResourceUri } from '@atcute/lexicons/syntax';
 // is the URI that is being checked. record.author is the author of the
 // URI that is being checked.
 export function didOrHandleUriMatches(
-	atUri: ParsedResourceUri,
+	atUri: ParsedPublicResourceUri,
 	record: { uri: string; author: AppBskyActorDefs.ProfileViewBasic },
 ) {
 	if (atUri.rkey === undefined) {

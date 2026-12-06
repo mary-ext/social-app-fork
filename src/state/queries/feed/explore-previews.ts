@@ -1,6 +1,6 @@
 import type { AppBskyActorDefs, AppBskyFeedDefs } from '@atcute/bluesky';
 import type { ModerationOptions } from '@atcute/bluesky-moderation';
-import { parseResourceUri } from '@atcute/lexicons/syntax';
+import { parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { type InfiniteData, type QueryClient, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -151,7 +151,7 @@ function* findAllPostsInQueryData(
 	queryClient: QueryClient,
 	uri: string,
 ): Generator<AppBskyFeedDefs.PostView, undefined> {
-	const atUri = parseResourceUri(uri);
+	const atUri = parsePublicResourceUri(uri);
 
 	const queryDatas = queryClient.getQueriesData<InfiniteData<FeedPreviewPage>>({
 		queryKey: [RQKEY_ROOT],

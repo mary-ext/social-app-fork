@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import type { AppBskyActorDefs, AppBskyFeedDefs, AppBskyUnspeccedGetPostThreadV2 } from '@atcute/bluesky';
 import { ok } from '@atcute/client';
 import type { ResourceUri } from '@atcute/lexicons';
-import { parseResourceUri } from '@atcute/lexicons/syntax';
+import { parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { type QueryClient, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -236,7 +236,7 @@ function* findAllPostsInQueryData(
 	queryClient: QueryClient,
 	uri: string,
 ): Generator<AppBskyFeedDefs.PostView, void> {
-	const atUri = parseResourceUri(uri);
+	const atUri = parsePublicResourceUri(uri);
 	const queryDatas = queryClient.getQueriesData<AppBskyUnspeccedGetPostThreadV2.$output>({
 		queryKey: [postThreadQueryKeyRoot],
 	});

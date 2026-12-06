@@ -8,7 +8,7 @@
 import type { AnyProfileView, AppBskyFeedDefs } from '@atcute/bluesky';
 import { ok } from '@atcute/client';
 import type { Did } from '@atcute/lexicons';
-import { parseResourceUri } from '@atcute/lexicons/syntax';
+import { parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { mapDefined } from '@mary-ext/array-fns';
 
@@ -336,7 +336,7 @@ function* cachedNotifications(queryClient: QueryClient): Generator<NotificationV
 }
 
 function* findAllPostsInQueryData(queryClient: QueryClient, uri: string): Generator<PostView, void> {
-	const atUri = parseResourceUri(uri);
+	const atUri = parsePublicResourceUri(uri);
 	for (const notification of cachedNotifications(queryClient)) {
 		for (const post of postsInNotification(notification)) {
 			if (didOrHandleUriMatches(atUri, post)) {

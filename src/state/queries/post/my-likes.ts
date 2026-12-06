@@ -1,6 +1,6 @@
 import type { AppBskyFeedDefs, AppBskyFeedGetActorLikes } from '@atcute/bluesky';
 import { ok } from '@atcute/client';
-import { parseResourceUri } from '@atcute/lexicons/syntax';
+import { parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { type InfiniteData, type QueryClient, type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
 
@@ -49,7 +49,7 @@ function* findAllPostsInQueryData(
 	const queryDatas = queryClient.getQueriesData<InfiniteData<AppBskyFeedGetActorLikes.$output>>({
 		queryKey: [RQKEY_ROOT],
 	});
-	const atUri = parseResourceUri(uri);
+	const atUri = parsePublicResourceUri(uri);
 
 	for (const [_queryKey, queryData] of queryDatas) {
 		if (!queryData?.pages) {

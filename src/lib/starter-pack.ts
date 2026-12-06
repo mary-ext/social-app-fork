@@ -3,7 +3,7 @@ import {
 	type ActorIdentifier,
 	isActorIdentifier,
 	isRecordKey,
-	parseResourceUri,
+	parsePublicResourceUri,
 	type RecordKey,
 } from '@atcute/lexicons/syntax';
 
@@ -17,7 +17,7 @@ export function parseStarterPackUri(uri?: string): {
 
 	try {
 		if (uri.startsWith('at://')) {
-			const atUri = parseResourceUri(uri);
+			const atUri = parsePublicResourceUri(uri);
 			if (atUri.collection !== 'app.bsky.graph.starterpack') {
 				return null;
 			}
@@ -73,7 +73,7 @@ export function getStarterPackOgCard(didOrStarterPack: AnyStarterPackView | stri
 	if (typeof didOrStarterPack === 'string') {
 		return `https://ogcard.cdn.bsky.app/start/${didOrStarterPack}/${rkey}`;
 	} else {
-		const packRkey = parseResourceUri(didOrStarterPack.uri).rkey;
+		const packRkey = parsePublicResourceUri(didOrStarterPack.uri).rkey;
 		return `https://ogcard.cdn.bsky.app/start/${didOrStarterPack.creator.did}/${packRkey}`;
 	}
 }

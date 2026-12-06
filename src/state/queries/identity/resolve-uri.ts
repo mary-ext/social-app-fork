@@ -1,7 +1,12 @@
 import type { AnyProfileView } from '@atcute/bluesky';
 import { type Client, ok } from '@atcute/client';
 import type { Did, Handle, ResourceUri } from '@atcute/lexicons';
-import { isDid, isResourceUri, type ParsedResourceUri, parseResourceUri } from '@atcute/lexicons/syntax';
+import {
+	isDid,
+	isPublicResourceUri,
+	type ParsedPublicResourceUri,
+	parsePublicResourceUri,
+} from '@atcute/lexicons/syntax';
 
 import { type QueryClient, queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -55,7 +60,7 @@ const resolvedDidQueryOptions = (
 	});
 
 /** rebuilds a parsed at-uri against the repo's did, keeping whichever segments the original carried. */
-const canonicalize = (did: Did, urip: ParsedResourceUri): ResourceUri => {
+const canonicalize = (did: Did, urip: ParsedPublicResourceUri): ResourceUri => {
 	if (urip.collection === undefined) {
 		return `at://${did}`;
 	}
@@ -66,7 +71,7 @@ const canonicalize = (did: Did, urip: ParsedResourceUri): ResourceUri => {
 };
 
 export function useResolveUriQuery(uri: string | undefined) {
-	const urip = uri && isResourceUri(uri) ? parseResourceUri(uri) : undefined;
+	const urip = uri && isPublicResourceUri(uri) ? parsePublicResourceUri(uri) : undefined;
 	const host = urip?.repo;
 
 	const { appview } = getClients();

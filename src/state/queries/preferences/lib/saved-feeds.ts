@@ -1,6 +1,6 @@
 import type { AppBskyActorDefs } from '@atcute/bluesky';
 import type { Client } from '@atcute/client';
-import { parseResourceUri } from '@atcute/lexicons/syntax';
+import { parsePublicResourceUri } from '@atcute/lexicons/syntax';
 import * as TID from '@atcute/tid';
 
 import {
@@ -22,7 +22,7 @@ function validateSavedFeed(savedFeed: AppBskyActorDefs.SavedFeed): void {
 	}
 
 	if (savedFeed.type === 'feed' || savedFeed.type === 'list') {
-		const collection = parseResourceUri(savedFeed.value).collection;
+		const collection = parsePublicResourceUri(savedFeed.value).collection;
 		const isFeed = collection === 'app.bsky.feed.generator';
 		const isList = collection === 'app.bsky.graph.list';
 

@@ -7,7 +7,7 @@ import {
 	moderatePost,
 	ModerationCauseType,
 } from '@atcute/bluesky-moderation';
-import { parseResourceUri } from '@atcute/lexicons/syntax';
+import { parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { mapDefined } from '@mary-ext/array-fns';
 
@@ -185,7 +185,7 @@ function* findAllPostsInQueryData(
 	queryClient: QueryClient,
 	uri: string,
 ): Generator<AppBskyFeedDefs.PostView, undefined> {
-	const atUri = parseResourceUri(uri);
+	const atUri = parsePublicResourceUri(uri);
 
 	const queryDatas = queryClient.getQueriesData<InfiniteData<FeedPageUnselected>>({
 		queryKey: [RQKEY_ROOT],

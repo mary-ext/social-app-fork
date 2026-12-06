@@ -1,7 +1,7 @@
 import type { AppBskyFeedDefs } from '@atcute/bluesky';
 import { ok } from '@atcute/client';
 import type { ActorIdentifier, ResourceUri } from '@atcute/lexicons';
-import { isDid, parseResourceUri } from '@atcute/lexicons/syntax';
+import { isDid, parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -26,7 +26,7 @@ export function usePostQuery(uri: ResourceUri | undefined, { staleTime }: { stal
 				throw new Error('[unreachable] No URI provided');
 			}
 
-			const urip = parseResourceUri(uri);
+			const urip = parsePublicResourceUri(uri);
 
 			let repo: ActorIdentifier = urip.repo;
 			if (!isDid(repo)) {
@@ -61,7 +61,7 @@ export function useGetPost() {
 		return queryClient.fetchQuery({
 			queryKey: RQKEY(uri || ''),
 			async queryFn({ signal }) {
-				const urip = parseResourceUri(uri);
+				const urip = parsePublicResourceUri(uri);
 
 				let repo: ActorIdentifier = urip.repo;
 				if (!isDid(repo)) {

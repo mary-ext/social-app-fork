@@ -2,7 +2,7 @@ import type { ComAtprotoRepoStrongRef } from '@atcute/atproto';
 import type { AppBskyEmbedExternal, AppBskyFeedDefs, AppBskyGraphDefs } from '@atcute/bluesky';
 import { type Client, ok } from '@atcute/client';
 import type { ActorIdentifier, Did, ResourceUri } from '@atcute/lexicons';
-import { isDid, parseResourceUri } from '@atcute/lexicons/syntax';
+import { isDid, parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { makeRecordUri } from '#/lib/at-uri';
 import { isAbortError } from '#/lib/errors';
@@ -147,7 +147,7 @@ export async function resolveLink(appview: Client, uri: string, signal?: AbortSi
 
 	// Forked from useGetPost. TODO: move into RQ.
 	async function getPost({ uri: postUri }: { uri: ResourceUri }) {
-		const urip = parseResourceUri(postUri);
+		const urip = parsePublicResourceUri(postUri);
 		const repo = await fetchDid(urip.repo);
 		const res = await ok(
 			appview.get('app.bsky.feed.getPosts', {

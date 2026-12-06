@@ -1,7 +1,7 @@
 import type { AppBskyFeedPostgate } from '@atcute/bluesky';
 import { type Client, ok } from '@atcute/client';
 import type { Did, ResourceUri } from '@atcute/lexicons';
-import { isDid, parseResourceUri } from '@atcute/lexicons/syntax';
+import { isDid, parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { getRecord, putRecord } from '#/lib/api/records';
 import { isRecordNotFoundError } from '#/lib/errors';
@@ -19,7 +19,7 @@ export async function getPostgateRecord({
 	postUri: ResourceUri;
 	signal?: AbortSignal;
 }): Promise<AppBskyFeedPostgate.Main | undefined> {
-	const urip = parseResourceUri(postUri);
+	const urip = parsePublicResourceUri(postUri);
 
 	const repo = isDid(urip.repo)
 		? urip.repo
@@ -82,7 +82,7 @@ export async function writePostgateRecord({
 	postUri: ResourceUri;
 	postgate: AppBskyFeedPostgate.Main;
 }) {
-	const postUrip = parseResourceUri(postUri);
+	const postUrip = parsePublicResourceUri(postUri);
 
 	await networkRetry(2, () =>
 		putRecord(pds, {

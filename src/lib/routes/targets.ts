@@ -1,7 +1,7 @@
 import {
 	type ActorIdentifier,
 	parseCanonicalResourceUri,
-	parseResourceUri,
+	parsePublicResourceUri,
 	type RecordKey,
 	type Tid,
 } from '@atcute/lexicons/syntax';
@@ -113,7 +113,7 @@ export const postUriToTarget = (uri: string): RouteTarget => {
 export const recordUriToTarget = (uri: string): RouteTarget | undefined => {
 	let parsed;
 	try {
-		parsed = parseResourceUri(uri);
+		parsed = parsePublicResourceUri(uri);
 	} catch {
 		return undefined;
 	}
