@@ -19,7 +19,7 @@ export default defineConfig({
 		},
 		assets: {
 			notFoundHandling: 'single-page-application',
-			runWorkerFirst: ['/.well-known/did.json', '/oauth-client-metadata.json', '/xrpc/*'],
+			runWorkerFirst: ['/*', '!/assets/*', '!/*.png', '!/*.webmanifest', '!/sw.js'],
 		},
 		env: {
 			AI: bindings.ai({ dev: { remote: true } }),
@@ -27,6 +27,7 @@ export default defineConfig({
 				namespace: '1001',
 				simple: { limit: 20, period: 60 },
 			}),
+			ASSETS: bindings.assets(),
 			OAUTH_PRIVATE_KEY: bindings.secret(),
 		},
 	},

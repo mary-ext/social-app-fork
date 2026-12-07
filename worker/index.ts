@@ -14,6 +14,7 @@ import {
 import { listAiModelOffers, listAiProviderCatalog } from './ai-catalog';
 import { generateAltTextDraft } from './alt-text';
 import { issueClientAssertion, serveClientMetadata } from './client-assertion';
+import { serveWithLinkPreview } from './link-preview';
 import { resolveLinkMeta } from './resolve';
 import { authorizeServiceCall, serveDidDocument } from './service-auth';
 import { translatePostText } from './translate';
@@ -126,6 +127,10 @@ export default {
 			}
 		}
 
-		return router.fetch(request);
+		if (pathname.startsWith('/xrpc/')) {
+			return router.fetch(request);
+		}
+
+		return serveWithLinkPreview(request, env.ASSETS);
 	},
 };
