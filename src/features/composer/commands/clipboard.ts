@@ -1,4 +1,4 @@
-import { Leaf, Plot, Slice, Token } from 'wordgard/doc';
+import { ChangeSet, Leaf, Plot, type Slice, Token } from 'wordgard/doc';
 import { Wordgard } from 'wordgard/editor';
 import { GardSelection, type GardState } from 'wordgard/state';
 import { Paragraph } from 'wordgard/types';
@@ -46,10 +46,6 @@ const tokenizePastedText = (text: string): Token[] => {
 	return tokens;
 };
 
-const parsePlainText = Wordgard.clipboardTextParser.of((text) => {
-	return Slice.of(tokenizePastedText(text));
-});
-
 // built-in paste prefers HTML; shift-paste bypasses the text parser.
 const pastePlainTextHandler = Wordgard.pasteHandler.of((wg, event, _slice, _html, text) => {
 	if (wg.state.readOnly) {
@@ -89,8 +85,39 @@ const pastePlainTextHandler = Wordgard.pasteHandler.of((wg, event, _slice, _html
 	return true;
 });
 
+// external drops often include HTML alongside plain text; parse plain text like paste,
+// while letting Wordgard handle internal drag-moves with its native slice.
+const dropPlainTextHandler = Wordgard.dropHandler.of((wg, event, pos, move) => {
+	if (move !== null) {
+		return false;
+	}
+
+	const text = event.dataTransfer?.getData('text/plain');
+	if (!text) {
+		return false;
+	}
+
+	const resolved = wg.state.doc.resolve(pos);
+	let target = pos;
+	if (!resolved.textblockParent) {
+		const bias = resolved.index === 0 ? 1 : -1;
+		target = GardSelection.near(wg.state, pos, bias, bias).head;
+	}
+
+	const changes = ChangeSet.create(wg.state.doc, { from: target, fit: tokenizePastedText(text) });
+	wg.focus();
+	wg.dispatch({
+		changes,
+		selection: GardSelection.undirectionalRange(changes.mapPos(target, -1), changes.mapPos(target, 1)),
+		scrollIntoView: true,
+		userEvent: 'input.drop',
+	});
+
+	return true;
+});
+
 /** pastes and drops plain text, splitting posts at blank-line runs. */
-export const pastePlainText: GardState.Extension = [parsePlainText, pastePlainTextHandler];
+export const pastePlainText: GardState.Extension = [pastePlainTextHandler, dropPlainTextHandler];
 
 /** separates copied posts with blank lines so pasting restores the post boundaries. */
 export const copyPlainText = Wordgard.clipboardTextSerializer.of((slice: Slice) => {
