@@ -4,15 +4,8 @@ import { GardSelection } from 'wordgard/state';
 import { Paragraph } from 'wordgard/types';
 
 import { ISOLATE_HISTORY } from '../model/history';
-import {
-	findPost,
-	getPostParam,
-	isEmptyLine,
-	newPost,
-	setPostMediaChange,
-	startOfFirstLine,
-} from '../model/schema';
-import { getCaretContext } from '../model/selection';
+import { getPostParam, isEmptyLine, newPost, setPostMediaChange, startOfFirstLine } from '../model/schema';
+import { findSelectedPost, getCaretContext } from '../model/selection';
 
 /** blank lines required to split, including the line enter adds. */
 const BLANK_LINES_TO_SPLIT = { atPostEnd: 3, insidePost: 4 };
@@ -104,7 +97,7 @@ export const splitOnBlankLines: Command = (wg) => {
 	}
 
 	const { block, head, post } = cx;
-	const lines = post.node.content;
+	const lines = post.content;
 
 	const run = findBlankRun(lines, block, head);
 	if (!run) {
@@ -153,21 +146,22 @@ export const splitPost: Command = (wg) => {
 	}
 
 	const { sel } = wg.state;
-	const block = sel.head.textblockParent;
-	const post = findPost(sel.head);
-	if (!block || !post || sel.from.textblockParent?.before !== block.before) {
+	const post = findSelectedPost(wg.state);
+	const fromBlock = sel.from.textblockParent;
+	const toBlock = sel.to.textblockParent;
+	if (!post || !fromBlock || !toBlock) {
 		return false;
 	}
 
 	const { from, to } = sel.selection;
-	const lastIndex = post.node.content.length - 1;
+	const lastIndex = post.content.length - 1;
 
 	let range: { from: number; to: number };
 	let betweenLines = true;
-	if (from === to && from === block.start && block.index > 0) {
-		range = { from: block.before, to: block.before };
-	} else if (from === to && from === block.end && block.index < lastIndex) {
-		range = { from: block.after, to: block.after };
+	if (from === to && from === fromBlock.start && fromBlock.index > 0) {
+		range = { from: fromBlock.before, to: fromBlock.before };
+	} else if (from === to && from === fromBlock.end && fromBlock.index < lastIndex) {
+		range = { from: fromBlock.after, to: fromBlock.after };
 	} else {
 		range = { from, to };
 		betweenLines = false;
