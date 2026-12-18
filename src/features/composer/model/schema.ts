@@ -160,7 +160,11 @@ const normalizePostIds = Correction.onChildList(ThreadDoc, (doc) => {
 	const changes: ChangeSet.Change[] = [];
 
 	let pos = doc.start;
-	for (const node of getChildPlots(doc.node)) {
+	for (const node of doc.content) {
+		if (!node.isPlot) {
+			pos += node.length;
+			continue;
+		}
 		const param = getPostParam(node);
 		if (param.id === '' || seen.has(param.id)) {
 			const id = crypto.randomUUID();
@@ -182,16 +186,6 @@ export const threadSchema: GardState.Extension = [
 ];
 
 /**
- * builds post plots from plain text, one paragraph per line.
- *
- * @param texts the text of each post; a thread needs at least one, so pass `['']` for an empty thread
- * @returns one post plot per entry
- */
-export const createPosts = (texts: readonly string[]): Plot[] => {
-	return texts.map((text) => createPost(newPost(), text));
-};
-
-/**
  * builds a post plot from plain text, one paragraph per line.
  *
  * @param tag the post's opening tag, from {@link newPost} or `Post.of`
@@ -210,16 +204,6 @@ export const createPost = (tag: Plot.Tag<PostParam>, text: string): Plot => {
  */
 export const getPostText = (post: Plot): string => {
 	return post.textContent({ blockSeparator: '\n' });
-};
-
-/**
- * returns child plots, excluding leaves.
- *
- * @param plot the parent plot
- * @returns the child plots
- */
-export const getChildPlots = (plot: Plot): Plot[] => {
-	return plot.content.filter((node) => node.isPlot);
 };
 
 /**
@@ -319,8 +303,12 @@ const getPostIndex = (doc: Plot.Doc): PostIndex => {
 		const byId = new Map<string, ThreadPost>();
 
 		let pos = 0;
-		for (const [i, node] of getChildPlots(doc).entries()) {
-			const post = { node, pos, index: i, id: getPostParam(node).id };
+		for (const node of doc.content) {
+			if (!node.isPlot) {
+				pos += node.length;
+				continue;
+			}
+			const post = { node, pos, index: posts.length, id: getPostParam(node).id };
 			posts.push(post);
 			// ids may still be duplicated before normalizePostIds runs; keep the first.
 			if (!byId.has(post.id)) {

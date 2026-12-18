@@ -7,7 +7,7 @@ import { getShortenedLength } from '#/lib/rich-text';
 import { buildSpans } from '#/lib/rich-text-input';
 import { toShortUrl } from '#/lib/utils/url';
 
-import { getChildPlots, getPostText } from './schema';
+import { getPostText } from './schema';
 
 export type PostLink = {
 	url: string;
@@ -64,7 +64,11 @@ export const createOffsetMapper = (post: Plot, start: number): ((textOffset: num
 
 	let offset = 0;
 	let pos = start;
-	for (const line of getChildPlots(post)) {
+	for (const line of post.content) {
+		if (!line.isPlot) {
+			pos += line.length;
+			continue;
+		}
 		lineStarts.push(offset);
 		lineDocStarts.push(pos + 1);
 		offset += line.contentLength + 1;

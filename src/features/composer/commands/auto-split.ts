@@ -6,7 +6,7 @@ import { buildSpans } from '#/lib/rich-text-input';
 
 import { ISOLATE_HISTORY } from '../model/history';
 import {
-	createPosts,
+	createPost,
 	endOfLastLine,
 	findPostById,
 	getPostParam,
@@ -189,11 +189,11 @@ export const autoSplitPost = (wg: Wordgard, postId: string): void => {
 
 	// preserve the original post's id on the first chunk.
 	const param = getPostParam(post.node);
-	const posts = createPosts(chunks).map((plot, i) => {
-		if (i === 0) {
-			return Post.of({ id: param.id, media: [] }).create(plot.content);
-		}
-		return i === chunks.length - 1 ? newPost(param.media).create(plot.content) : plot;
+	const lastIndex = chunks.length - 1;
+	const posts = chunks.map((chunk, i) => {
+		const tag =
+			i === 0 ? Post.of({ id: param.id, media: [] }) : i === lastIndex ? newPost(param.media) : newPost();
+		return createPost(tag, chunk);
 	});
 
 	const end = post.pos + posts.reduce((length, plot) => length + plot.length, 0);

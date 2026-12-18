@@ -58,8 +58,7 @@ function PostHandle({ postId }: { postId: string }) {
 	const { wg, dnd } = useComposer();
 	const profile = useCurrentAccountProfile();
 
-	// cancelled drags skip the drop handler's focus restoration. restore only prior focus
-	// to avoid placing a gap cursor before the first post.
+	// cancelled drags skip the drop handler's focus restoration; only restore if the editor had focus.
 	const hadFocus = useRef(false);
 
 	const handleRef = (node: HTMLElement | null) => {
@@ -123,7 +122,7 @@ function ReorderItems({ postId }: { postId: string }) {
 
 	const move = (to: number) => {
 		movePostToSlot(wg, postId, to);
-		// moving a post replaces its handle; refocus the replacement for keyboard reordering.
+		// browsers without `moveBefore` drop focus when reordering the overlay; refocus the handle.
 		refocusSoon(getPostHandleSelector(postId));
 	};
 
