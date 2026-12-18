@@ -7,24 +7,13 @@ import { ISOLATE_HISTORY } from '../model/history';
 import { getPostParam, getPosts, getSiblingPost, isEmptyLine, setPostMediaChange } from '../model/schema';
 import { type CaretContext, getCaretContext } from '../model/selection';
 
-/**
- * appends the joined post's media to the surviving post.
- *
- * @param pos the position before the surviving post
- * @param kept the surviving post
- * @param joined the post being merged into it
- * @returns changes giving the surviving post both posts' media
- */
-const joinMedia = (pos: number, kept: Plot, joined: Plot): ChangeSet.Change[] => {
-	const media = getPostParam(joined).media;
-	if (media.length === 0) {
-		return [];
-	}
-
-	return [setPostMediaChange(pos, kept, [...getPostParam(kept).media, ...media])];
+// leave a blank line so joining removes the post boundary and paragraph spacing separately.
+const getSeamSeparator = (upper: Plot, lower: Plot): Plot[] => {
+	const seamIsBlank = isEmptyLine(upper.content[upper.content.length - 1]) || isEmptyLine(lower.content[0]);
+	return seamIsBlank ? [] : [Paragraph.create()];
 };
 
-const joinSpec = (changes: ChangeSet.Change[], head: number): Transaction.Spec => {
+const joinSpec = (changes: ChangeSet.Change, head: number): Transaction.Spec => {
 	return {
 		changes,
 		selection: (_context, mapping) => GardSelection.cursor(mapping.mapPos(head, 1)),
@@ -45,24 +34,17 @@ const joinWithPrevious = (cx: CaretContext): Transaction.Spec | false => {
 		return false;
 	}
 
-	// allow excess media during editing; validation flags it for the user to resolve.
-	const media = joinMedia(post.before - prev.length, prev, post.node);
-
-	// leave a blank line so backspace removes the post boundary and paragraph spacing separately.
-	const seamIsBlank = isEmptyLine(prev.content[prev.content.length - 1]) || isEmptyLine(post.node.content[0]);
-	const separator = seamIsBlank ? [] : [Paragraph.create()];
-
-	return joinSpec([...media, { from: post.before - 1, to: post.start, insert: separator }], head);
+	return joinSpec({ from: post.before - 1, to: post.start, insert: getSeamSeparator(prev, post.node) }, head);
 };
 
 const joinWithNext = (cx: CaretContext): Transaction.Spec | false => {
 	const { block, head, post } = cx;
 	const next = getSiblingPost(post, 1);
-	if (head !== block.end || block.index !== post.node.content.length - 1 || !next) {
+	if (head !== block.end || block.index !== post.content.length - 1 || !next) {
 		return false;
 	}
 
-	return joinSpec([...joinMedia(post.before, post.node, next), { from: post.end, to: post.after + 1 }], head);
+	return joinSpec({ from: post.end, to: post.after + 1, insert: getSeamSeparator(post.node, next) }, head);
 };
 
 /**
