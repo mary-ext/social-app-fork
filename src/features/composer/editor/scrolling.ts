@@ -105,13 +105,14 @@ const revealEnteredPost = Transaction.extender.of((tr) => {
 		return null;
 	}
 
-	const before = findActivePost(tr.startState);
+	const beforeId = getActivePostId(tr.startState);
 	const after = findPost(tr.newDoc.resolve(tr.newSelection.head));
-	if (!after || before?.node.tag === after.node.tag) {
+	const afterId = after && getPostParam(after.node).id;
+	if (!afterId || beforeId === afterId) {
 		return null;
 	}
 
-	return { effects: revealWholePost(getPostParam(after.node).id) };
+	return { effects: revealWholePost(afterId) };
 });
 
 /**
@@ -205,8 +206,11 @@ export const createPostScrolling = (onLayout: PostOverlays['onLayout']): GardSta
 					}
 
 					if (!request) {
-						// don't let a pending reveal override later edits or selection changes.
-						if (update.docChanged || update.selectionSet) {
+						// don't let a pending reveal override later edits or selection moves;
+						// ignore no-op selection dispatches such as focus restoration.
+						const selectionMoved =
+							update.selectionSet && !update.state.selection.eqPos(update.startState.selection);
+						if (update.docChanged || selectionMoved) {
 							pending = null;
 						}
 						return;
