@@ -227,7 +227,7 @@ export const activeCompletion = GardState.Field.define<ActiveCompletion | null>(
  * @returns whether it was applied; false if the completion is stale
  */
 export const acceptCompletion = (wg: Wordgard, completion: ActiveCompletion, value: string): boolean => {
-	if (wg.state.field(activeCompletion) !== completion) {
+	if (wg.state.readOnly || wg.state.field(activeCompletion) !== completion) {
 		return false;
 	}
 

@@ -67,6 +67,10 @@ const movePostSpec = (state: GardState, post: ThreadPost, target: number): Trans
  * @param target the insertion index after removing the post
  */
 export const movePostToSlot = (wg: Wordgard, postId: string, target: number): void => {
+	if (wg.state.readOnly) {
+		return;
+	}
+
 	const post = findPostById(wg.state.doc, postId);
 	if (post && target !== post.index) {
 		wg.dispatch(movePostSpec(wg.state, post, target));
@@ -82,6 +86,10 @@ export const movePostToSlot = (wg: Wordgard, postId: string, target: number): vo
  */
 export const movePost = (wg: Wordgard, dir: -1 | 1): Transaction.Spec | false => {
 	const { state } = wg;
+	if (state.readOnly) {
+		return false;
+	}
+
 	const selected = findSelectedPost(state);
 	const posts = getPosts(state.doc);
 	const post = selected && posts[selected.index];

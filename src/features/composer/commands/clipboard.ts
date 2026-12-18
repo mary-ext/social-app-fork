@@ -52,6 +52,10 @@ const parsePlainText = Wordgard.clipboardTextParser.of((text) => {
 
 // built-in paste prefers HTML; shift-paste bypasses the text parser.
 const pastePlainTextHandler = Wordgard.pasteHandler.of((wg, event, _slice, _html, text) => {
+	if (wg.state.readOnly) {
+		return false;
+	}
+
 	const files = event.clipboardData?.files;
 	if (files?.length) {
 		const post = findPost(wg.state.sel.head);

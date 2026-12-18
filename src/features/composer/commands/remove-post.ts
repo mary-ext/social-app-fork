@@ -11,9 +11,9 @@ import { endOfLastLine, findPostById, getPosts, startOfFirstLine } from '../mode
  * @param postId the post's id
  */
 export const removePost = (wg: Wordgard, postId: string): void => {
-	const { doc } = wg.state;
+	const { doc, readOnly } = wg.state;
 	const post = findPostById(doc, postId);
-	if (!post || getPosts(doc).length < 2) {
+	if (readOnly || !post || getPosts(doc).length < 2) {
 		return;
 	}
 

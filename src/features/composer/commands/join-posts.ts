@@ -73,6 +73,10 @@ const joinWithNext = (cx: CaretContext): Transaction.Spec | false => {
  * @returns the join, or false when the caret isn't at the post's edge
  */
 export const joinPosts = (wg: Wordgard, dir: 'backward' | 'forward'): Transaction.Spec | false => {
+	if (wg.state.readOnly) {
+		return false;
+	}
+
 	const cx = getCaretContext(wg.state);
 	if (!cx) {
 		return false;

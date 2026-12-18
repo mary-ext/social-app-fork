@@ -94,6 +94,10 @@ const findBlankRun = (lines: readonly Node[], block: Pos.Plot, head: number): Bl
 
 /** replaces a blank-line run with a post boundary when enter reaches the split threshold. */
 export const splitOnBlankLines: Command = (wg) => {
+	if (wg.state.readOnly) {
+		return false;
+	}
+
 	const cx = getCaretContext(wg.state);
 	if (!cx) {
 		return false;
@@ -144,6 +148,10 @@ export const splitOnBlankLines: Command = (wg) => {
  * lines instead of leaving an empty line behind.
  */
 export const splitPost: Command = (wg) => {
+	if (wg.state.readOnly) {
+		return false;
+	}
+
 	const { sel } = wg.state;
 	const block = sel.head.textblockParent;
 	const post = findPost(sel.head);

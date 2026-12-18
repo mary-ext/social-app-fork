@@ -173,6 +173,10 @@ const splitText = (text: string, limit: number, measure: (chunk: string) => numb
  * @param postId the post's id
  */
 export const autoSplitPost = (wg: Wordgard, postId: string): void => {
+	if (wg.state.readOnly) {
+		return;
+	}
+
 	const post = findPostById(wg.state.doc, postId);
 	if (!post) {
 		return;
