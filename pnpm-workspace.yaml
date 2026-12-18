@@ -23,4 +23,3 @@ minimumReleaseAgeExclude:
 patchedDependencies:
   '@cloudflare/vite-plugin': patches/@cloudflare__vite-plugin.patch
   '@vanilla-extract/css': patches/@vanilla-extract__css.patch
-  wordgard: patches/wordgard.patch

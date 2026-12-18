@@ -1,5 +1,6 @@
 import { SimpleEventEmitter } from '@mary-ext/simple-event-emitter';
 
+import { Elt } from 'wordgard/doc';
 import { Decoration, Widget, Wordgard } from 'wordgard/editor';
 import type { GardState } from 'wordgard/state';
 
@@ -11,6 +12,7 @@ import {
 	POST_DRAGGING_ATTR,
 	POST_DROP_AFTER_ATTR,
 	POST_DROP_BEFORE_ATTR,
+	POST_ELEMENT,
 	POST_HOVERED_ATTR,
 	POST_ID_ATTR,
 	POST_INSTANT_ATTR,
@@ -51,18 +53,37 @@ export type PostOverlays = {
 	mount: (container: HTMLElement) => () => void;
 };
 
-type Entry = {
-	overlay: PostOverlay;
-	spacers: Record<SpacerKind, Set<HTMLElement>>;
-	// a reconnected spacer needs its height up front; the observer only reports changes.
-	heights: Record<SpacerKind, number>;
-};
-
 const CAN_MOVE_BEFORE: boolean = 'moveBefore' in Element.prototype;
 
 const getAnchorName = (kind: SpacerKind, postId: string): string => {
-	return `--post-${kind}-${CSS.escape(postId)}`;
+	return `--${CSS.escape(`post-${kind}-${postId}`)}`;
 };
+
+// `style.setProperty` takes the raw custom property name, while `var()` parses CSS escapes.
+const getHeightProp = (kind: SpacerKind, postId: string): string => {
+	return `--post-${kind}-${postId}-h`;
+};
+
+const defineSpacer = (kind: SpacerKind) => {
+	return Widget.define<string>({
+		render(postId) {
+			const element = document.createElement('div');
+			element.className = css.spacer;
+			element.style.setProperty('anchor-name', getAnchorName(kind, postId));
+			element.style.height = `var(--${CSS.escape(`post-${kind}-${postId}-h`)}, 0px)`;
+			return element;
+		},
+	});
+};
+
+const headerSpacer = defineSpacer('header');
+const footerSpacer = defineSpacer('footer');
+
+// keep spacers in the post's own shape rather than end widgets so Wordgard preserves them across splits.
+const postSpacers: GardState.Extension = Decoration.Tag.shape(Post, (tag) => {
+	const { id } = tag.param;
+	return Elt.mk(POST_ELEMENT, { [POST_ID_ATTR]: id }, [headerSpacer.of(id), 0, footerSpacer.of(id)]);
+});
 
 /**
  * creates portal hosts for each post's rail, header, and footer outside the editor.
@@ -75,11 +96,13 @@ export const createPostOverlays = (): PostOverlays => {
 	const layer = document.createElement('div');
 	layer.className = css.layer;
 
-	const entries = new Map<string, Entry>();
+	const entries = new Map<string, PostOverlay>();
 	const overlays = createStore<readonly PostOverlay[]>([]);
+	let editorDom: HTMLElement | null = null;
 	let hovered: string | null = null;
+	let mounted = false;
 
-	const hosts = new WeakMap<Element, { entry: Entry; kind: SpacerKind }>();
+	const hosts = new WeakMap<Element, { postId: string; kind: SpacerKind }>();
 	const layout = new SimpleEventEmitter<[]>();
 	// resize spacers before paint to keep text and overlays aligned.
 	const resizes = new ResizeObserver((records) => {
@@ -90,11 +113,7 @@ export const createPostOverlays = (): PostOverlays => {
 				continue;
 			}
 
-			const { entry, kind } = found;
-			entry.heights[kind] = size.blockSize;
-			for (const spacer of entry.spacers[kind]) {
-				spacer.style.height = `${size.blockSize}px`;
-			}
+			editorDom?.style.setProperty(getHeightProp(found.kind, found.postId), `${size.blockSize}px`);
 		}
 
 		layout.emit();
@@ -104,8 +123,7 @@ export const createPostOverlays = (): PostOverlays => {
 		const activeId = getActivePostId(state);
 		const draggedId = getDraggedPostId(state);
 		const marker = getPostDropMarker(state);
-		for (const { overlay } of entries.values()) {
-			const { postId, root } = overlay;
+		for (const { postId, root } of entries.values()) {
 			const edge = marker?.postId === postId ? marker.edge : null;
 			root.toggleAttribute(POST_ACTIVE_ATTR, postId === activeId);
 			root.toggleAttribute(POST_DRAGGING_ATTR, postId === draggedId);
@@ -118,7 +136,7 @@ export const createPostOverlays = (): PostOverlays => {
 	const applyOrder = (state: GardState) => {
 		let previous: Element | null = null;
 		for (const { id } of getPosts(state.doc)) {
-			const root = entries.get(id)?.overlay.root;
+			const root = entries.get(id)?.root;
 			if (!root) {
 				continue;
 			}
@@ -143,11 +161,11 @@ export const createPostOverlays = (): PostOverlays => {
 
 		layer.removeAttribute(POST_INSTANT_ATTR);
 		if (hovered !== null) {
-			entries.get(hovered)?.overlay.root.removeAttribute(POST_HOVERED_ATTR);
+			entries.get(hovered)?.root.removeAttribute(POST_HOVERED_ATTR);
 		}
 		hovered = postId;
 		if (postId !== null) {
-			entries.get(postId)?.overlay.root.setAttribute(POST_HOVERED_ATTR, '');
+			entries.get(postId)?.root.setAttribute(POST_HOVERED_ATTR, '');
 		}
 	};
 
@@ -160,7 +178,7 @@ export const createPostOverlays = (): PostOverlays => {
 		setHovered(null);
 	};
 
-	const createEntry = (postId: string): Entry => {
+	const createOverlay = (postId: string): PostOverlay => {
 		const root = document.createElement('div');
 		root.className = css.post;
 		root.setAttribute(POST_OVERLAY_ATTR, '');
@@ -184,30 +202,26 @@ export const createPostOverlays = (): PostOverlays => {
 		}
 
 		const overlay: PostOverlay = { postId, root, header, footer };
-		const entry: Entry = {
-			overlay,
-			spacers: { header: new Set(), footer: new Set() },
-			heights: { header: 0, footer: 0 },
-		};
 
-		hosts.set(header, { entry, kind: 'header' });
-		hosts.set(footer, { entry, kind: 'footer' });
-		resizes.observe(header);
-		resizes.observe(footer);
+		hosts.set(header, { postId, kind: 'header' });
+		hosts.set(footer, { postId, kind: 'footer' });
+		if (mounted) {
+			resizes.observe(header);
+			resizes.observe(footer);
+		}
 
 		layer.append(root);
-		entries.set(postId, entry);
-		overlays.set([...overlays.get(), overlay]);
-		return entry;
+		entries.set(postId, overlay);
+		return overlay;
 	};
 
-	const removeEntry = (entry: Entry) => {
-		const { overlay } = entry;
+	const removeOverlay = (overlay: PostOverlay) => {
 		resizes.unobserve(overlay.header);
 		resizes.unobserve(overlay.footer);
 		overlay.root.remove();
+		editorDom?.style.removeProperty(getHeightProp('header', overlay.postId));
+		editorDom?.style.removeProperty(getHeightProp('footer', overlay.postId));
 		entries.delete(overlay.postId);
-		overlays.set(overlays.get().filter((other) => other !== overlay));
 
 		// an undo can bring the post back; let it pick up hover again.
 		if (hovered === overlay.postId) {
@@ -215,89 +229,68 @@ export const createPostOverlays = (): PostOverlays => {
 		}
 	};
 
-	const connectSpacer = (kind: SpacerKind, postId: string, spacer: HTMLElement) => {
-		const entry = entries.get(postId) ?? createEntry(postId);
-		entry.spacers[kind].add(spacer);
+	const syncEntries = (state: GardState) => {
+		const live = new Set<string>();
+		let changed = false;
 
-		spacer.style.setProperty('anchor-name', getAnchorName(kind, postId));
-		spacer.style.height = `${entry.heights[kind]}px`;
-	};
-
-	const disconnectSpacer = (kind: SpacerKind, postId: string, spacer: HTMLElement) => {
-		const entry = entries.get(postId);
-		if (!entry) {
-			return;
+		for (const { id } of getPosts(state.doc)) {
+			live.add(id);
+			if (!entries.has(id)) {
+				createOverlay(id);
+				changed = true;
+			}
 		}
 
-		entry.spacers[kind].delete(spacer);
-		// moves replace spacers in one editor update; defer removal until replacements can connect.
-		queueMicrotask(() => {
-			if (entries.get(postId) === entry && entry.spacers.header.size + entry.spacers.footer.size === 0) {
-				removeEntry(entry);
+		for (const overlay of entries.values()) {
+			if (!live.has(overlay.postId)) {
+				removeOverlay(overlay);
+				changed = true;
 			}
-		});
+		}
+
+		if (changed) {
+			overlays.set([...entries.values()]);
+		}
 	};
-
-	const defineSpacer = (kind: SpacerKind) => {
-		return Widget.define<string>({
-			render() {
-				const element = document.createElement('div');
-				element.className = css.spacer;
-				return element;
-			},
-			connect(postId, dom) {
-				if (dom instanceof HTMLElement) {
-					connectSpacer(kind, postId, dom);
-				}
-			},
-			disconnect(postId, dom) {
-				if (dom instanceof HTMLElement) {
-					disconnectSpacer(kind, postId, dom);
-				}
-			},
-			inFlow: true,
-		});
-	};
-
-	const headerSpacer = defineSpacer('header');
-	const footerSpacer = defineSpacer('footer');
-
-	const spacers: GardState.Extension = [
-		Decoration.Tag.attribute(Post, POST_ID_ATTR, (tag) => tag.param.id),
-		Decoration.Tag.widget(Post, 'start', (tag) => headerSpacer.of(tag.param.id)),
-		Decoration.Tag.widget(Post, 'end', (tag) => footerSpacer.of(tag.param.id)),
-	];
 
 	const plugin = Wordgard.Plugin.define((wg) => {
+		editorDom = wg.dom;
+		syncEntries(wg.state);
+		applyOrder(wg.state);
+		applyState(wg.state);
+
 		return {
 			update(update: Wordgard.Update) {
 				layer.toggleAttribute(POST_INSTANT_ATTR, update.docChanged);
+				if (update.docChanged) {
+					syncEntries(update.state);
+					applyOrder(update.state);
+				}
 				applyState(update.state);
-			},
-			// spacers connect during the DOM update, after `update` ran.
-			docUpdate() {
-				applyOrder(wg.state);
-				applyState(wg.state);
-			},
-			connect() {
-				applyOrder(wg.state);
-				applyState(wg.state);
 			},
 		};
 	});
 
 	return {
 		overlays,
-		extension: [spacers, plugin.extension],
+		extension: [postSpacers, plugin.extension],
 		onLayout(listener) {
 			return layout.subscribe(listener);
 		},
 		mount(container) {
+			mounted = true;
+			for (const overlay of entries.values()) {
+				resizes.observe(overlay.header);
+				resizes.observe(overlay.footer);
+			}
+
 			container.append(layer);
 			container.addEventListener('pointerover', onPointerOver);
 			container.addEventListener('pointerleave', onPointerLeave);
 
 			return () => {
+				mounted = false;
+				resizes.disconnect();
 				container.removeEventListener('pointerover', onPointerOver);
 				container.removeEventListener('pointerleave', onPointerLeave);
 				setHovered(null);

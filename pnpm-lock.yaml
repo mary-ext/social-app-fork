@@ -10,7 +10,6 @@ overrides:
 patchedDependencies:
   '@cloudflare/vite-plugin': 77970d1f489ebeecb12312626eefc1991eb16a449307192a9dfc838935a1feae
   '@vanilla-extract/css': db5f4b15486aaa4226da06516bfb01460b8d79a52973e5b8695b3a3bbc9a4a98
-  wordgard: 4cf6debba92cc5d8ec4fe5db89cfc7f9efcb34c0fb67c6bd8da50455b18a957d
 
 importers:
 
@@ -159,7 +158,7 @@ importers:
         version: 1.6.0
       wordgard:
         specifier: 0.8.0
-        version: 0.8.0(patch_hash=4cf6debba92cc5d8ec4fe5db89cfc7f9efcb34c0fb67c6bd8da50455b18a957d)
+        version: 0.8.0
     devDependencies:
       '@cloudflare/vite-plugin':
         specifier: ^2.1.1
@@ -3846,7 +3845,7 @@ snapshots:
 
   webpack-virtual-modules@0.6.2: {}
 
-  wordgard@0.8.0(patch_hash=4cf6debba92cc5d8ec4fe5db89cfc7f9efcb34c0fb67c6bd8da50455b18a957d):
+  wordgard@0.8.0:
     dependencies:
       '@codemirror/legacy-modes': 6.5.5
       '@codemirror/streamparser': 6.0.0
