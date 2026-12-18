@@ -7,10 +7,10 @@ import {
 	useEffect,
 	useImperativeHandle,
 	useLayoutEffect,
+	useRef,
 	useSyncExternalStore,
 } from 'react';
 
-import { definite, type FalsyValue } from '@mary-ext/array-fns';
 import { SimpleEventEmitter } from '@mary-ext/simple-event-emitter';
 
 import { useConstant } from '#/lib/hooks/use-constant';
@@ -21,13 +21,6 @@ import * as css from '#/components/List/List.css';
 import { ItemSeenContext } from './ItemSeenObserver';
 import type { ListRenderItem } from './List';
 
-type Layout = {
-	indexByKey: Map<string, number>;
-	keys: string[];
-	offsets: number[];
-	totalSize: number;
-};
-
 type Range = {
 	endIndex: number;
 	startIndex: number;
@@ -36,6 +29,12 @@ type Range = {
 type Viewport = {
 	offset: number;
 	size: number;
+};
+
+type ContainerMetrics = {
+	containerTop: number;
+	viewport: Viewport;
+	viewportTop: number;
 };
 
 type VirtualizerOptions<ItemT> = {
@@ -60,81 +59,29 @@ export type VirtualizerMethods = {
 type VirtualizerSnapshot<ItemT> = {
 	data: readonly ItemT[];
 	enabled: boolean;
-	layout: Layout;
+	keys: readonly string[];
 	range: Range;
-	viewport: Viewport;
 };
 
 const EMPTY_RANGE: Range = { endIndex: -1, startIndex: 0 };
 
-const createLayout = <ItemT,>({
-	data,
-	estimateHeight,
-	keyExtractor,
-	measurements,
-}: {
-	data: readonly ItemT[];
-	estimateHeight: number;
-	keyExtractor: (item: ItemT, index: number) => string;
-	measurements: Map<string, number>;
-}): Layout => {
-	const indexByKey = new Map<string, number>();
-	const keys: string[] = [];
-	const offsets = [0];
-	let offset = 0;
+// native CSS scroll anchoring handles dynamic row sizing and scrolled prepends in-layout; feature-detected
+// so browsers without `overflow-anchor` (e.g. Safari 26) fall back to JS scroll compensation.
+const SUPPORTS_OVERFLOW_ANCHOR =
+	typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('overflow-anchor', 'auto');
 
-	for (let index = 0; index < data.length; index++) {
-		const key = keyExtractor(data[index]!, index);
-		indexByKey.set(key, index);
-		keys.push(key);
-		offset += measurements.get(key) ?? estimateHeight;
-		offsets.push(offset);
-	}
-
-	return {
-		indexByKey,
-		keys,
-		offsets,
-		totalSize: offset,
-	};
-};
-
-// reuses the unchanged offset prefix before `fromIndex`; the returned layout aliases the same keys and index map.
-const recomputeOffsets = ({
-	estimateHeight,
-	fromIndex = 0,
-	layout,
-	measurements,
-}: {
-	estimateHeight: number;
-	fromIndex?: number;
-	layout: Layout;
-	measurements: Map<string, number>;
-}): Layout => {
-	const { keys } = layout;
-	const offsets = layout.offsets.slice(0, fromIndex + 1);
-	let offset = offsets[fromIndex]!;
-
-	for (let index = fromIndex; index < keys.length; index++) {
-		offset += measurements.get(keys[index]!) ?? estimateHeight;
-		offsets.push(offset);
-	}
-
-	return { ...layout, offsets, totalSize: offset };
-};
-
-const findIndexAtOffset = (layout: Layout, offset: number): number => {
-	if (layout.keys.length === 0) {
+const findIndexAtOffset = (offsets: readonly number[], count: number, offset: number): number => {
+	if (count === 0) {
 		return -1;
 	}
 
-	let high = layout.keys.length - 1;
 	let low = 0;
+	let high = count - 1;
 	let result = 0;
 
 	while (low <= high) {
-		const middle = Math.floor((low + high) / 2);
-		if (layout.offsets[middle]! <= offset) {
+		const middle = (low + high) >> 1;
+		if (offsets[middle]! <= offset) {
 			result = middle;
 			low = middle + 1;
 		} else {
@@ -143,59 +90,6 @@ const findIndexAtOffset = (layout: Layout, offset: number): number => {
 	}
 
 	return result;
-};
-
-const getRange = ({
-	layout,
-	overscanCount,
-	viewport,
-}: {
-	layout: Layout;
-	overscanCount: number;
-	viewport: Viewport;
-}): Range => {
-	if (layout.keys.length === 0) {
-		return EMPTY_RANGE;
-	}
-
-	const overscan = Math.max(0, Math.floor(overscanCount));
-	const visibleStart = findIndexAtOffset(layout, Math.max(0, viewport.offset));
-	const visibleEnd = findIndexAtOffset(layout, clamp(viewport.offset + viewport.size, 0, layout.totalSize));
-
-	return {
-		endIndex: Math.min(layout.keys.length - 1, visibleEnd + overscan),
-		startIndex: Math.max(0, visibleStart - overscan),
-	};
-};
-
-// preserves the anchored row's on-screen position across a layout change: from its offset before and after,
-// returns where the viewport must land and how far to scroll to land there.
-const computeAnchorShift = ({
-	nextAnchorOffset,
-	previousAnchorOffset,
-	viewportOffset,
-}: {
-	nextAnchorOffset: number;
-	previousAnchorOffset: number;
-	viewportOffset: number;
-}): { nextOffset: number; scrollAdjustment: number } => {
-	const offsetWithinAnchor = viewportOffset - previousAnchorOffset;
-	const nextOffset = Math.max(0, nextAnchorOffset + offsetWithinAnchor);
-	return { nextOffset, scrollAdjustment: nextOffset - viewportOffset };
-};
-
-const haveSameKeys = (left: readonly string[], right: readonly string[]): boolean => {
-	if (left.length !== right.length) {
-		return false;
-	}
-
-	for (let index = 0; index < left.length; index++) {
-		if (left[index] !== right[index]) {
-			return false;
-		}
-	}
-
-	return true;
 };
 
 const haveSameOptions = <ItemT,>(
@@ -212,45 +106,52 @@ const haveSameOptions = <ItemT,>(
 	);
 };
 
-const getViewportTop = (root: HTMLElement | null): number =>
-	root ? root.getBoundingClientRect().top + root.clientTop : 0;
+const haveSameRangeItems = <ItemT,>(
+	left: readonly ItemT[],
+	right: readonly ItemT[],
+	range: Range,
+): boolean => {
+	if (left === right) {
+		return true;
+	}
 
-const readViewport = ({
-	container,
-	scrollRoot,
-}: {
-	container: HTMLElement;
-	scrollRoot: RefObject<HTMLElement | null> | undefined;
-}): Viewport => {
-	const containerRect = container.getBoundingClientRect();
+	for (let index = range.startIndex; index <= range.endIndex; index++) {
+		if (left[index] !== right[index]) {
+			return false;
+		}
+	}
+
+	return true;
+};
+
+const readContainerMetrics = (
+	container: HTMLElement,
+	scrollRoot: RefObject<HTMLElement | null> | undefined,
+): ContainerMetrics => {
+	const rect = container.getBoundingClientRect();
 	const root = scrollRoot?.current ?? null;
-	const viewportTop = getViewportTop(root);
+	const viewportTop = root ? root.getBoundingClientRect().top + root.clientTop : 0;
 	const viewportBottom = viewportTop + (root ? root.clientHeight : window.innerHeight);
 
-	// size is the viewport∩container intersection, so an off-screen list reports 0/partial height: this stops
-	// getRange from rendering off-screen rows and disables prepend anchoring while the list is out of view.
+	// size is the viewport∩container intersection, so an off-screen list reports 0/partial height: this keeps
+	// off-screen lists from over-mounting rows and disables prepend anchoring while out of view.
 	return {
-		offset: Math.max(0, viewportTop - containerRect.top),
-		size: Math.max(
-			0,
-			Math.min(viewportBottom, containerRect.bottom) - Math.max(viewportTop, containerRect.top),
-		),
+		containerTop: rect.top,
+		viewport: {
+			offset: Math.max(0, viewportTop - rect.top),
+			size: Math.max(0, Math.min(viewportBottom, rect.bottom) - Math.max(viewportTop, rect.top)),
+		},
+		viewportTop,
 	};
 };
 
-// read the height off the entry rather than forcing a synchronous layout on the hot measurement path.
+// read height off the entry rather than forcing synchronous layout on the hot measurement path.
 const readBorderBoxHeight = (entry: ResizeObserverEntry): number => {
 	const borderBox = entry.borderBoxSize?.[0];
 	return borderBox !== undefined ? borderBox.blockSize : entry.target.getBoundingClientRect().height;
 };
 
-const scrollBy = ({
-	offset,
-	scrollRoot,
-}: {
-	offset: number;
-	scrollRoot: RefObject<HTMLElement | null> | undefined;
-}) => {
+const scrollBy = (offset: number, scrollRoot: RefObject<HTMLElement | null> | undefined): void => {
 	const root = scrollRoot?.current;
 	// 'instant' so compensation scrolls never animate, even under an ancestor `scroll-behavior: smooth`.
 	if (root) {
@@ -265,20 +166,29 @@ class VirtualizerStore<ItemT> {
 	#sourceOptions: VirtualizerOptions<ItemT>;
 
 	#emitter = new SimpleEventEmitter<[]>();
-	#layout: Layout;
-	#snapshot: VirtualizerSnapshot<ItemT>;
-	#viewport: Viewport;
-
+	#indexByKey = new Map<string, number>();
+	#keys: string[] = [];
+	#sizes: number[] = [];
+	#offsets: number[] = [0];
+	#totalSize = 0;
 	#measurements = new Map<string, number>();
-	#pendingMountMeasurements: { key: string; size: number }[] = [];
 
-	#flushScheduled = false;
-	#pendingScrollAdjustment = 0;
+	#viewport: Viewport;
+	#scrollDirection: 1 | -1 = 1;
+	#snapshot: VirtualizerSnapshot<ItemT>;
+
 	#pinnedToRow = false;
+	#pendingSnap: { key: string; targetTop: number } | null = null;
 
 	#container: HTMLElement | null = null;
+	#beforeSpacer: HTMLElement | null = null;
+	#afterSpacer: HTMLElement | null = null;
+	#lastBeforeSize = -1;
+	#lastAfterSize = -1;
 	#lastContentWidth = 0;
+
 	#rowKeys = new WeakMap<Element, string>();
+	#rowNodes = new Map<string, HTMLElement>();
 	#rowResizeObserver: ResizeObserver | null = null;
 
 	constructor(options: VirtualizerOptions<ItemT>) {
@@ -288,16 +198,26 @@ class VirtualizerStore<ItemT> {
 			offset: 0,
 			size: typeof window === 'undefined' ? 0 : window.innerHeight,
 		};
-		this.#layout = this.#buildLayout();
-		this.#snapshot = this.#createSnapshot(options.enabled);
+		this.#rebuildLayout();
+		this.#snapshot = this.#createSnapshot(options.enabled, this.#computeFreshRange());
 	}
 
-	getSnapshot = (): VirtualizerSnapshot<ItemT> => {
-		return this.#snapshot;
+	getSnapshot = (): VirtualizerSnapshot<ItemT> => this.#snapshot;
+	subscribe = (listener: () => void): (() => void) => this.#emitter.subscribe(listener);
+	setContainer = (container: HTMLElement | null): void => {
+		this.#container = container;
 	};
 
-	subscribe = (listener: () => void): (() => void) => {
-		return this.#emitter.subscribe(listener);
+	setBeforeSpacer = (node: HTMLElement | null): void => {
+		this.#beforeSpacer = node;
+		this.#lastBeforeSize = -1;
+		this.#syncSpacers();
+	};
+
+	setAfterSpacer = (node: HTMLElement | null): void => {
+		this.#afterSpacer = node;
+		this.#lastAfterSize = -1;
+		this.#syncSpacers();
 	};
 
 	setOptions(options: VirtualizerOptions<ItemT>): void {
@@ -309,50 +229,100 @@ class VirtualizerStore<ItemT> {
 		if (!options.enabled) {
 			// keep #options (and its frozen layout/viewport) on the last enabled render; only #sourceOptions
 			// advances, so the next real change is still detected once focus returns.
+			this.#pendingSnap = null;
 			if (this.#snapshot.enabled) {
-				this.#publish(false);
+				this.#publish(false, this.#snapshot.range);
 			}
 			return;
 		}
 
-		const previousLayout = this.#layout;
-		const previousViewport = this.#viewport;
-		this.#options = options;
-		const nextLayout = this.#buildLayout();
+		const prevOptions = this.#options;
+		const prevLen = this.#keys.length;
+		const { data, estimateHeight, keyExtractor, overscanCount } = options;
 
-		// only anchor when the list occupies the viewport; with size 0 there is no visible row to preserve and
-		// compensating would scroll the page while the user looks at content outside the list. skip it at the
-		// very top too (matching native scroll-anchoring), so a prepend pushes content down while the user stays
-		// pinned to the top — unless a `scrollToIndex` put us there, which asks for that row to be preserved
-		// wherever it landed.
-		if (
-			previousViewport.size > 0 &&
-			(this.#pinnedToRow || previousViewport.offset > 0.5) &&
-			!haveSameKeys(previousLayout.keys, nextLayout.keys)
-		) {
-			const previousAnchorIndex = findIndexAtOffset(previousLayout, previousViewport.offset);
-			const anchorKey = previousLayout.keys[previousAnchorIndex];
-			const nextAnchorIndex = anchorKey === undefined ? undefined : nextLayout.indexByKey.get(anchorKey);
-
-			if (nextAnchorIndex !== undefined) {
-				const { nextOffset, scrollAdjustment } = computeAnchorShift({
-					nextAnchorOffset: nextLayout.offsets[nextAnchorIndex]!,
-					previousAnchorOffset: previousLayout.offsets[previousAnchorIndex]!,
-					viewportOffset: previousViewport.offset,
-				});
-				if (scrollAdjustment !== 0) {
-					// prepended rows are still estimate-sized here; defer the scroll to a microtask so it runs
-					// after their real heights fold in, scrolling the reconciled total once.
-					this.#pendingScrollAdjustment += scrollAdjustment;
-					this.#scheduleFlush();
+		// fast path for unchanged data, identical keys, or append-only pagination (the dominant feed update).
+		let samePrefix = data.length >= prevLen && estimateHeight === prevOptions.estimateHeight;
+		if (samePrefix && (data !== prevOptions.data || keyExtractor !== prevOptions.keyExtractor)) {
+			for (let index = 0; index < prevLen; index++) {
+				if (keyExtractor(data[index]!, index) !== this.#keys[index]) {
+					samePrefix = false;
+					break;
 				}
-				this.#viewport = { offset: nextOffset, size: previousViewport.size };
 			}
 		}
 
-		this.#layout = nextLayout;
+		this.#options = options;
+
+		if (samePrefix) {
+			if (data.length > prevLen) {
+				this.#appendFrom(prevLen);
+			}
+
+			const currentRange = this.#snapshot.range;
+			const nextRange =
+				overscanCount !== prevOptions.overscanCount ? this.#computeFreshRange() : this.#computeNextRange();
+			const rangeUnchanged =
+				nextRange.startIndex === currentRange.startIndex && nextRange.endIndex === currentRange.endIndex;
+
+			if (
+				this.#snapshot.enabled &&
+				rangeUnchanged &&
+				haveSameRangeItems(this.#snapshot.data, data, currentRange)
+			) {
+				this.#syncSpacers();
+				return;
+			}
+
+			this.#publish(true, nextRange);
+			return;
+		}
+
+		// general update (prepend, deletion, reorder, or estimate change): keep the anchored row in the mounted
+		// range so native scroll anchoring preserves its viewport position. snap explicitly via DOM top when
+		// pinned at offset 0 (where native scroll anchoring suppresses) or without native support.
+		this.#pendingSnap = null;
+		const previousViewport = this.#viewport;
+		const shouldAnchor =
+			previousViewport.size > 0 && (this.#pinnedToRow || previousViewport.offset > 0.5) && prevLen > 0;
+
+		let anchorKey: string | undefined;
+		let previousAnchorOffset = 0;
+		let targetTop: number | null = null;
+
+		if (shouldAnchor) {
+			const previousAnchorIndex = findIndexAtOffset(this.#offsets, prevLen, previousViewport.offset);
+			anchorKey = this.#keys[previousAnchorIndex];
+			previousAnchorOffset = this.#offsets[previousAnchorIndex]!;
+
+			if (
+				anchorKey !== undefined &&
+				(!SUPPORTS_OVERFLOW_ANCHOR || (this.#pinnedToRow && previousViewport.offset <= 0.5))
+			) {
+				const node = this.#rowNodes.get(anchorKey);
+				if (node !== undefined) {
+					targetTop = node.getBoundingClientRect().top;
+				}
+			}
+		}
+
+		this.#rebuildLayout();
 		this.#pruneMeasurements();
-		this.#publish(true);
+
+		if (shouldAnchor && anchorKey !== undefined) {
+			const nextAnchorIndex = this.#indexByKey.get(anchorKey);
+			if (nextAnchorIndex !== undefined) {
+				const nextOffset = Math.max(
+					0,
+					this.#offsets[nextAnchorIndex]! + (previousViewport.offset - previousAnchorOffset),
+				);
+				this.#viewport = { offset: nextOffset, size: previousViewport.size };
+				if (targetTop !== null) {
+					this.#pendingSnap = { key: anchorKey, targetTop };
+				}
+			}
+		}
+
+		this.#publish(true, this.#computeFreshRange());
 	}
 
 	commit(snapshot: VirtualizerSnapshot<ItemT>): void {
@@ -360,17 +330,41 @@ class VirtualizerStore<ItemT> {
 			return;
 		}
 
-		this.#drainAndApply();
-	}
+		this.#syncSpacers();
 
-	setContainer = (container: HTMLElement | null): void => {
-		this.#container = container;
-	};
+		const pending = this.#pendingSnap;
+		if (pending === null) {
+			return;
+		}
+		this.#pendingSnap = null;
+
+		const node = this.#rowNodes.get(pending.key);
+		if (node === undefined) {
+			return;
+		}
+
+		const drift = node.getBoundingClientRect().top - pending.targetTop;
+		if (Math.abs(drift) >= 0.5) {
+			scrollBy(drift, this.#options.scrollRoot);
+		}
+		if (!SUPPORTS_OVERFLOW_ANCHOR) {
+			this.#captureMountedSizesBefore(pending.key);
+		}
+		this.#refreshViewport();
+	}
 
 	connect(): () => void {
 		const container = this.#container;
 		if (!container) {
 			return () => {};
+		}
+
+		const rowObserver = new ResizeObserver((entries) => {
+			this.#onRowResize(entries);
+		});
+		this.#rowResizeObserver = rowObserver;
+		for (const node of this.#rowNodes.values()) {
+			rowObserver.observe(node);
 		}
 
 		let animationFrame: number | undefined;
@@ -384,25 +378,65 @@ class VirtualizerStore<ItemT> {
 			});
 		};
 
+		const onScroll = () => {
+			this.#syncViewport();
+		};
+
 		const root = this.#options.scrollRoot?.current ?? null;
 		const scrollTarget = root ?? window;
-		scrollTarget.addEventListener('scroll', scheduleSync, { passive: true });
+		scrollTarget.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', scheduleSync);
 
+		// track ancestor block sizes so our own row/spacer height changes don't trigger redundant viewport syncs,
+		// while external layout shifts (e.g. a resizing ListHeaderComponent above the list) still wake us up.
+		const lastBlockSizes = new WeakMap<Element, number>();
 		const resizeObserver = new ResizeObserver((entries) => {
-			// a content-width change re-lays out every row; mounted rows self-refresh through their own observers,
-			// but offscreen rows keep stale wrong-width heights, so invalidate those when the width changes.
-			for (const entry of entries) {
-				if (entry.target === container) {
-					const width = entry.contentBoxSize?.[0]?.inlineSize ?? container.clientWidth;
+			let containerBlockDelta = 0;
+			let needsSync = false;
+
+			const containerEntry = entries.find((entry) => entry.target === container);
+			if (containerEntry !== undefined) {
+				const width = containerEntry.contentBoxSize?.[0]?.inlineSize ?? container.clientWidth;
+				const height = readBorderBoxHeight(containerEntry);
+				const prevHeight = lastBlockSizes.get(container);
+				if (prevHeight !== undefined) {
+					containerBlockDelta = height - prevHeight;
+				}
+				lastBlockSizes.set(container, height);
+
+				// ignore width === 0 (e.g. hidden off-chain screen) so hiding never wipes offscreen measurements.
+				if (width >= 0.5) {
 					if (this.#lastContentWidth !== 0 && Math.abs(width - this.#lastContentWidth) >= 0.5) {
+						this.#lastContentWidth = width;
 						this.#invalidateOffscreenMeasurements();
+						needsSync = true;
+					} else {
+						this.#lastContentWidth = width;
 					}
-					this.#lastContentWidth = width;
 				}
 			}
-			scheduleSync();
+
+			for (const entry of entries) {
+				if (entry.target === container) {
+					continue;
+				}
+				const height = readBorderBoxHeight(entry);
+				const prevHeight = lastBlockSizes.get(entry.target);
+				lastBlockSizes.set(entry.target, height);
+
+				if (
+					(entry.target === root && (prevHeight === undefined || Math.abs(height - prevHeight) >= 0.5)) ||
+					(prevHeight !== undefined && Math.abs(height - prevHeight - containerBlockDelta) >= 0.5)
+				) {
+					needsSync = true;
+				}
+			}
+
+			if (needsSync) {
+				scheduleSync();
+			}
 		});
+
 		let ancestor: HTMLElement | null = container;
 		while (ancestor) {
 			resizeObserver.observe(ancestor);
@@ -421,228 +455,103 @@ class VirtualizerStore<ItemT> {
 			if (animationFrame !== undefined) {
 				cancelAnimationFrame(animationFrame);
 			}
+			rowObserver.disconnect();
+			if (this.#rowResizeObserver === rowObserver) {
+				this.#rowResizeObserver = null;
+			}
 			resizeObserver.disconnect();
-			scrollTarget.removeEventListener('scroll', scheduleSync);
+			scrollTarget.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', scheduleSync);
 		};
 	}
 
 	observeRow = (node: HTMLElement, key: string): (() => void) => {
 		this.#rowKeys.set(node, key);
-		this.#rowResizeObserver ??= new ResizeObserver((entries) => {
-			const rows: { key: string; size: number }[] = [];
-			for (const entry of entries) {
-				const rowKey = this.#rowKeys.get(entry.target);
-				if (rowKey !== undefined && entry.target.isConnected) {
-					rows.push({
-						key: rowKey,
-						size: readBorderBoxHeight(entry),
-					});
-				}
-			}
-			this.#measureRows(rows);
-		});
-		this.#rowResizeObserver.observe(node);
-		// buffer rather than measure now: sibling rows mounting this commit batch into one recompute, and on a
-		// prepend their real heights fold into the queued anchor scroll before it drains.
-		this.#pendingMountMeasurements.push({ key, size: node.getBoundingClientRect().height });
-		this.#scheduleFlush();
+		this.#rowNodes.set(key, node);
+		this.#rowResizeObserver?.observe(node);
 
 		return () => {
 			this.#rowKeys.delete(node);
+			if (this.#rowNodes.get(key) === node) {
+				this.#rowNodes.delete(key);
+			}
 			this.#rowResizeObserver?.unobserve(node);
 		};
 	};
 
 	scrollToIndex = ({ index, offset = 0 }: { index: number; offset?: number }): boolean => {
-		if (!this.#snapshot.enabled || !this.#container || index < 0 || index >= this.#layout.keys.length) {
+		if (!this.#snapshot.enabled || !this.#container || index < 0 || index >= this.#keys.length) {
 			return false;
 		}
 
-		// this absolute scroll sets the position outright; drop any queued prepend adjustment that would replay
-		// on top.
-		this.#pendingScrollAdjustment = 0;
 		this.#pinnedToRow = true;
 
-		const viewport = readViewport({
-			container: this.#container,
-			scrollRoot: this.#options.scrollRoot,
-		});
-		const nextOffset = this.#layout.offsets[index]!;
-		const viewportTop = getViewportTop(this.#options.scrollRoot?.current ?? null);
-		scrollBy({
-			offset: this.#container.getBoundingClientRect().top + nextOffset - viewportTop - offset,
-			scrollRoot: this.#options.scrollRoot,
-		});
+		const key = this.#keys[index]!;
+		const { containerTop, viewport, viewportTop } = readContainerMetrics(
+			this.#container,
+			this.#options.scrollRoot,
+		);
+		const nextOffset = this.#offsets[index]!;
+		scrollBy(containerTop + nextOffset - viewportTop - offset, this.#options.scrollRoot);
 		this.#viewport = { offset: Math.max(0, nextOffset - offset), size: viewport.size };
-		this.#publish(true);
+		this.#pendingSnap = { key, targetTop: viewportTop + offset };
+		this.#publish(true, this.#computeFreshRange());
 		return true;
 	};
 
 	// the list drove an absolute scroll; the scroll event that refreshes the viewport is async, so read the new
-	// position now, before a data change can anchor against the stale offset, and drop any queued prepend
-	// adjustment that would replay against the pre-scroll position.
+	// position now before a data change can anchor against the stale offset.
 	syncViewportAfterScroll = (): void => {
-		this.#pendingScrollAdjustment = 0;
+		this.#pendingSnap = null;
 		this.#pinnedToRow = false;
 		this.#syncViewport();
 	};
 
-	#syncViewport(): void {
+	#refreshViewport(): boolean {
 		if (!this.#snapshot.enabled || !this.#container) {
-			return;
+			return false;
 		}
 
-		const next = readViewport({
-			container: this.#container,
-			scrollRoot: this.#options.scrollRoot,
-		});
+		const { viewport: next } = readContainerMetrics(this.#container, this.#options.scrollRoot);
 		if (
 			Math.abs(this.#viewport.offset - next.offset) < 0.5 &&
 			Math.abs(this.#viewport.size - next.size) < 0.5
 		) {
-			return;
+			return false;
+		}
+
+		if (next.offset <= 0.5) {
+			this.#scrollDirection = 1;
+		} else if (next.offset + next.size >= this.#totalSize - 0.5) {
+			this.#scrollDirection = -1;
+		} else if (next.offset > this.#viewport.offset + 1) {
+			this.#scrollDirection = 1;
+		} else if (next.offset < this.#viewport.offset - 1) {
+			this.#scrollDirection = -1;
 		}
 
 		this.#viewport = next;
 		if (next.offset > 0.5) {
 			this.#pinnedToRow = false;
 		}
+		return true;
+	}
 
-		// a scroll within the current window renders the identical range and spacers; keep the viewport fresh for
-		// anchoring but skip the publish (and the React render).
-		const range = this.#computeRange();
-		const rendered = this.#snapshot.range;
-		if (range.startIndex === rendered.startIndex && range.endIndex === rendered.endIndex) {
+	#syncViewport(): void {
+		if (!this.#refreshViewport()) {
 			return;
 		}
 
-		this.#publish(true);
-	}
-
-	// applies and clears the queued scroll compensation; zeroed before scrolling so a re-entrant event cannot replay it.
-	#flushPendingScrollAdjustment(): void {
-		const scrollAdjustment = this.#pendingScrollAdjustment;
-		this.#pendingScrollAdjustment = 0;
-
-		if (scrollAdjustment === 0 || !this.#snapshot.enabled || !this.#container) {
+		const current = this.#snapshot.range;
+		const nextRange = this.#computeNextRange();
+		if (nextRange.startIndex === current.startIndex && nextRange.endIndex === current.endIndex) {
 			return;
 		}
 
-		scrollBy({ offset: scrollAdjustment, scrollRoot: this.#options.scrollRoot });
+		this.#publish(true, nextRange);
 	}
 
-	// fold into the pending total while a flush is scheduled — scrolling now against a not-yet-applied position gets
-	// clamped away — otherwise scroll immediately.
-	#applyScrollAdjustment(offset: number): void {
-		if (this.#flushScheduled) {
-			this.#pendingScrollAdjustment += offset;
-		} else {
-			scrollBy({ offset, scrollRoot: this.#options.scrollRoot });
-		}
-	}
-
-	// shared by commit() and the microtask fallback; both are idempotent, so whichever drains a batch first wins.
-	#drainAndApply(): void {
-		this.#drainPendingMountMeasurements();
-		this.#flushPendingScrollAdjustment();
-		this.#syncViewport();
-	}
-
-	#drainPendingMountMeasurements(): void {
-		if (this.#pendingMountMeasurements.length === 0) {
-			return;
-		}
-
-		const rows = this.#pendingMountMeasurements;
-		this.#pendingMountMeasurements = [];
-		this.#measureRows(rows);
-	}
-
-	// microtask fallback (still before paint) for when commit() bails on a snapshot a measurement publish already
-	// moved. the flag clears only after the drain, so scrolls measured mid-drain fold into the same batch.
-	#scheduleFlush(): void {
-		if (this.#flushScheduled) {
-			return;
-		}
-
-		this.#flushScheduled = true;
-		queueMicrotask(() => {
-			this.#drainAndApply();
-			this.#flushScheduled = false;
-		});
-	}
-
-	#buildLayout(): Layout {
-		return createLayout({
-			data: this.#options.data,
-			estimateHeight: this.#options.estimateHeight,
-			keyExtractor: this.#options.keyExtractor,
-			measurements: this.#measurements,
-		});
-	}
-
-	#computeRange(): Range {
-		return getRange({
-			layout: this.#layout,
-			overscanCount: this.#options.overscanCount,
-			viewport: this.#viewport,
-		});
-	}
-
-	#invalidateOffscreenMeasurements(): void {
-		if (!this.#snapshot.enabled || this.#layout.keys.length === 0) {
-			return;
-		}
-
-		// keep measurements for mounted rows: they re-measure through their own observers (which fire before this
-		// one on the same resize), sidestepping that ordering race. drop every other key so its stale wrong-width
-		// height no longer feeds offsets, totalSize, or scrollToIndex.
-		const range = this.#computeRange();
-		const mounted = new Set(this.#layout.keys.slice(range.startIndex, range.endIndex + 1));
-		let dropped = false;
-		for (const key of this.#measurements.keys()) {
-			if (!mounted.has(key)) {
-				this.#measurements.delete(key);
-				dropped = true;
-			}
-		}
-		if (!dropped) {
-			return;
-		}
-
-		// dropped rows above the viewport revert to estimate and shift the prefix, so re-anchor on the first
-		// visible row to keep content under the viewport top from jumping.
-		const anchorIndex = findIndexAtOffset(this.#layout, this.#viewport.offset);
-		const previousAnchorOffset = this.#layout.offsets[anchorIndex]!;
-		this.#layout = recomputeOffsets({
-			estimateHeight: this.#options.estimateHeight,
-			layout: this.#layout,
-			measurements: this.#measurements,
-		});
-		const { nextOffset, scrollAdjustment } = computeAnchorShift({
-			nextAnchorOffset: this.#layout.offsets[anchorIndex]!,
-			previousAnchorOffset,
-			viewportOffset: this.#viewport.offset,
-		});
-		if (scrollAdjustment !== 0) {
-			this.#applyScrollAdjustment(scrollAdjustment);
-		}
-		this.#viewport = { offset: nextOffset, size: this.#viewport.size };
-		this.#publish(true);
-	}
-
-	#createSnapshot(enabled: boolean): VirtualizerSnapshot<ItemT> {
-		return {
-			data: this.#options.data,
-			enabled,
-			layout: this.#layout,
-			range: this.#computeRange(),
-			viewport: this.#viewport,
-		};
-	}
-
-	#measureRows(rows: readonly { key: string; size: number }[]): void {
+	#onRowResize(entries: ResizeObserverEntry[]): void {
 		if (!this.#snapshot.enabled) {
 			return;
 		}
@@ -650,29 +559,35 @@ class VirtualizerStore<ItemT> {
 		let minChangedIndex = Infinity;
 		let scrollAdjustment = 0;
 
-		for (const { key, size } of rows) {
+		for (const entry of entries) {
+			if (!entry.target.isConnected) {
+				continue;
+			}
+			const key = this.#rowKeys.get(entry.target);
+			if (key === undefined) {
+				continue;
+			}
+			const size = readBorderBoxHeight(entry);
 			if (size < 0) {
 				continue;
 			}
 
-			const previousSize = this.#measurements.get(key) ?? this.#options.estimateHeight;
-			if (Math.abs(previousSize - size) < 0.5) {
-				continue;
-			}
-
-			const index = this.#layout.indexByKey.get(key);
+			const index = this.#indexByKey.get(key);
 			if (index === undefined) {
 				continue;
 			}
 
-			const delta = size - previousSize;
-			// compensate for any row starting above the viewport top, including one straddling it: its growth
-			// pushes the anchor down by the full delta. testing the row's end would skip the straddling row.
-			if (this.#layout.offsets[index]! < this.#viewport.offset) {
-				scrollAdjustment += delta;
+			const previousSize = this.#sizes[index]!;
+			if (Math.abs(previousSize - size) < 0.5) {
+				continue;
+			}
+
+			if (!SUPPORTS_OVERFLOW_ANCHOR && this.#offsets[index]! < this.#viewport.offset) {
+				scrollAdjustment += size - previousSize;
 			}
 
 			this.#measurements.set(key, size);
+			this.#sizes[index] = size;
 			if (index < minChangedIndex) {
 				minChangedIndex = index;
 			}
@@ -682,38 +597,248 @@ class VirtualizerStore<ItemT> {
 			return;
 		}
 
-		if (scrollAdjustment !== 0) {
-			this.#applyScrollAdjustment(scrollAdjustment);
+		this.#recomputeOffsetsFrom(minChangedIndex);
+
+		if (!SUPPORTS_OVERFLOW_ANCHOR && scrollAdjustment !== 0) {
+			scrollBy(scrollAdjustment, this.#options.scrollRoot);
 			this.#viewport = {
 				offset: Math.max(0, this.#viewport.offset + scrollAdjustment),
 				size: this.#viewport.size,
 			};
 		}
 
-		this.#layout = recomputeOffsets({
-			estimateHeight: this.#options.estimateHeight,
-			fromIndex: minChangedIndex,
-			layout: this.#layout,
-			measurements: this.#measurements,
-		});
-		this.#publish(true);
+		const current = this.#snapshot.range;
+		const nextRange = this.#computeNextRange();
+		if (nextRange.startIndex !== current.startIndex || nextRange.endIndex !== current.endIndex) {
+			this.#publish(true, nextRange);
+		} else {
+			this.#syncSpacers();
+		}
 	}
 
-	#pruneMeasurements(): void {
-		if (this.#measurements.size <= this.#layout.keys.length * 2) {
+	// on browsers without native `overflow-anchor`, record heights of mounted rows before an already-snapped
+	// target so their initial ResizeObserver delivery doesn't double-apply scroll compensation.
+	#captureMountedSizesBefore(targetKey: string): void {
+		const targetIndex = this.#indexByKey.get(targetKey);
+		if (targetIndex === undefined) {
 			return;
 		}
 
-		const activeKeys = new Set(this.#layout.keys);
+		let minChangedIndex = Infinity;
+		for (let index = this.#snapshot.range.startIndex; index < targetIndex; index++) {
+			const key = this.#keys[index]!;
+			const node = this.#rowNodes.get(key);
+			if (node === undefined) {
+				continue;
+			}
+			const size = node.getBoundingClientRect().height;
+			if (Math.abs(this.#sizes[index]! - size) >= 0.5) {
+				this.#measurements.set(key, size);
+				this.#sizes[index] = size;
+				if (index < minChangedIndex) {
+					minChangedIndex = index;
+				}
+			}
+		}
+
+		if (minChangedIndex !== Infinity) {
+			this.#recomputeOffsetsFrom(minChangedIndex);
+		}
+	}
+
+	#invalidateOffscreenMeasurements(): void {
+		if (!this.#snapshot.enabled || this.#keys.length === 0) {
+			return;
+		}
+
+		// keep measurements for mounted rows: they re-measure through their own observers on the same resize.
+		// drop every other key so stale wrong-width heights no longer feed offsets, totalSize, or scrollToIndex.
+		const { endIndex, startIndex } = this.#snapshot.range;
+		let minDroppedIndex = Infinity;
+		let dropped = false;
+
 		for (const key of this.#measurements.keys()) {
-			if (!activeKeys.has(key)) {
+			const index = this.#indexByKey.get(key);
+			if (index === undefined) {
+				this.#measurements.delete(key);
+				continue;
+			}
+			if (index < startIndex || index > endIndex) {
+				this.#measurements.delete(key);
+				this.#sizes[index] = this.#options.estimateHeight;
+				if (index < minDroppedIndex) {
+					minDroppedIndex = index;
+				}
+				dropped = true;
+			}
+		}
+		if (!dropped) {
+			return;
+		}
+
+		// CSS scroll anchoring suppresses on width changes by spec, so re-anchor explicitly while in view.
+		const anchorIndex = findIndexAtOffset(this.#offsets, this.#keys.length, this.#viewport.offset);
+		const previousAnchorOffset = this.#offsets[anchorIndex]!;
+		this.#recomputeOffsetsFrom(minDroppedIndex);
+		this.#syncSpacers();
+
+		if (this.#viewport.size > 0) {
+			const nextOffset = Math.max(
+				0,
+				this.#offsets[anchorIndex]! + (this.#viewport.offset - previousAnchorOffset),
+			);
+			const scrollAdjustment = nextOffset - this.#viewport.offset;
+			if (scrollAdjustment !== 0) {
+				scrollBy(scrollAdjustment, this.#options.scrollRoot);
+			}
+			this.#viewport = { offset: nextOffset, size: this.#viewport.size };
+		}
+	}
+
+	#rebuildLayout(): void {
+		this.#indexByKey.clear();
+		this.#keys = [];
+		this.#sizes = [];
+		this.#offsets = [0];
+		this.#totalSize = 0;
+		this.#appendFrom(0);
+	}
+
+	#appendFrom(startIndex: number): void {
+		const { data, estimateHeight, keyExtractor } = this.#options;
+		let offset = this.#totalSize;
+
+		for (let index = startIndex; index < data.length; index++) {
+			const key = keyExtractor(data[index]!, index);
+			const size = this.#measurements.get(key) ?? estimateHeight;
+			this.#indexByKey.set(key, index);
+			this.#keys.push(key);
+			this.#sizes.push(size);
+			offset += size;
+			this.#offsets.push(offset);
+		}
+		this.#totalSize = offset;
+	}
+
+	#recomputeOffsetsFrom(fromIndex: number): void {
+		let offset = this.#offsets[fromIndex]!;
+		for (let index = fromIndex; index < this.#sizes.length; index++) {
+			offset += this.#sizes[index]!;
+			this.#offsets[index + 1] = offset;
+		}
+		this.#totalSize = offset;
+	}
+
+	#resolveDirection(vpStart: number, vpEnd: number): 1 | -1 {
+		if (vpStart <= 0.5) {
+			return 1;
+		}
+		if (vpEnd >= this.#totalSize - 0.5) {
+			return -1;
+		}
+		return this.#scrollDirection;
+	}
+
+	#computeNextRange(): Range {
+		const count = this.#keys.length;
+		const vpSize = this.#viewport.size;
+		const current = this.#snapshot.range;
+
+		if (count > 0 && vpSize > 0 && current.endIndex >= current.startIndex && current.endIndex < count) {
+			const vpStart = Math.max(0, this.#viewport.offset);
+			const vpEnd = clamp(vpStart + vpSize, 0, this.#totalSize);
+			const direction = this.#resolveDirection(vpStart, vpEnd);
+			const topMin = direction === -1 ? vpSize * 0.75 : vpSize * 0.35;
+			const botMin = direction === 1 ? vpSize * 0.75 : vpSize * 0.35;
+			const curTop = this.#offsets[current.startIndex]!;
+			const curBot = this.#offsets[current.endIndex + 1]!;
+			const topOk = current.startIndex === 0 || vpStart - curTop >= topMin;
+			const botOk = current.endIndex === count - 1 || curBot - vpEnd >= botMin;
+
+			// hold the mounted window while both buffers exceed their minimum margin so steady scrolling and
+			// back-and-forth reading skip React re-renders and row mount/unmount churn.
+			if (topOk && botOk && curBot - curTop <= vpSize * 4.5) {
+				return current;
+			}
+		}
+
+		return this.#computeFreshRange();
+	}
+
+	#computeFreshRange(): Range {
+		const count = this.#keys.length;
+		if (count === 0) {
+			return EMPTY_RANGE;
+		}
+
+		const overscanRows = Math.max(0, Math.floor(this.#options.overscanCount));
+		const vpStart = Math.max(0, this.#viewport.offset);
+		const vpSize = this.#viewport.size;
+		const vpEnd = clamp(vpStart + vpSize, 0, this.#totalSize);
+
+		// when the list is off-screen, keep only a small row-count edge buffer ready.
+		if (vpSize === 0) {
+			const visibleStart = findIndexAtOffset(this.#offsets, count, vpStart);
+			return {
+				startIndex: Math.max(0, visibleStart - overscanRows),
+				endIndex: Math.min(count - 1, visibleStart + overscanRows),
+			};
+		}
+
+		const direction = this.#resolveDirection(vpStart, vpEnd);
+		const topTarget = direction === -1 ? vpSize * 1.5 : vpSize * 0.75;
+		const botTarget = direction === 1 ? vpSize * 1.5 : vpSize * 0.75;
+
+		const visibleStart = findIndexAtOffset(this.#offsets, count, vpStart);
+		const visibleEnd = findIndexAtOffset(this.#offsets, count, vpEnd);
+		const pixelStart = findIndexAtOffset(this.#offsets, count, Math.max(0, vpStart - topTarget));
+		const pixelEnd = findIndexAtOffset(this.#offsets, count, clamp(vpEnd + botTarget, 0, this.#totalSize));
+
+		return {
+			startIndex: Math.min(pixelStart, Math.max(0, visibleStart - overscanRows)),
+			endIndex: Math.max(pixelEnd, Math.min(count - 1, visibleEnd + overscanRows)),
+		};
+	}
+
+	#syncSpacers(): void {
+		const { endIndex, startIndex } = this.#snapshot.range;
+		const beforeSize = this.#offsets[startIndex] ?? 0;
+		const afterSize =
+			endIndex === -1 ? this.#totalSize : Math.max(0, this.#totalSize - (this.#offsets[endIndex + 1] ?? 0));
+
+		if (this.#beforeSpacer !== null && beforeSize !== this.#lastBeforeSize) {
+			this.#lastBeforeSize = beforeSize;
+			this.#beforeSpacer.style.height = `${beforeSize}px`;
+		}
+		if (this.#afterSpacer !== null && afterSize !== this.#lastAfterSize) {
+			this.#lastAfterSize = afterSize;
+			this.#afterSpacer.style.height = `${afterSize}px`;
+		}
+	}
+
+	#pruneMeasurements(): void {
+		if (this.#measurements.size <= this.#keys.length * 2) {
+			return;
+		}
+
+		for (const key of this.#measurements.keys()) {
+			if (!this.#indexByKey.has(key)) {
 				this.#measurements.delete(key);
 			}
 		}
 	}
 
-	#publish(enabled: boolean): void {
-		this.#snapshot = this.#createSnapshot(enabled);
+	#createSnapshot(enabled: boolean, range: Range): VirtualizerSnapshot<ItemT> {
+		return {
+			data: this.#options.data,
+			enabled,
+			keys: this.#keys,
+			range,
+		};
+	}
+
+	#publish(enabled: boolean, range: Range): void {
+		this.#snapshot = this.#createSnapshot(enabled, range);
 		this.#emitter.emit();
 	}
 }
@@ -767,7 +892,7 @@ export function Virtualizer<ItemT>({
 
 	for (let index = range.startIndex; index <= range.endIndex; index++) {
 		const item = snapshot.data[index]!;
-		const key = snapshot.layout.keys[index]!;
+		const key = snapshot.keys[index]!;
 		rows.push(
 			<VirtualRow
 				key={key}
@@ -781,17 +906,11 @@ export function Virtualizer<ItemT>({
 		);
 	}
 
-	const beforeSize = snapshot.layout.offsets[range.startIndex] ?? 0;
-	const afterSize =
-		range.endIndex === -1
-			? snapshot.layout.totalSize
-			: snapshot.layout.totalSize - snapshot.layout.offsets[range.endIndex + 1]!;
-
 	return (
-		<div ref={(node) => store.setContainer(node)} className={css.virtualizer}>
-			<div aria-hidden className={css.spacer} style={{ height: beforeSize }} />
+		<div ref={store.setContainer} className={css.virtualizer}>
+			<div aria-hidden ref={store.setBeforeSpacer} className={css.spacer} />
 			{rows}
-			<div aria-hidden className={css.spacer} style={{ height: afterSize }} />
+			<div aria-hidden ref={store.setAfterSpacer} className={css.spacer} />
 		</div>
 	);
 }
@@ -815,14 +934,25 @@ const VirtualRow = memo(function VirtualRow<ItemT>({
 	renderItem,
 }: VirtualRowProps<ItemT>) {
 	const seen = use(ItemSeenContext);
+	const nodeRef = useRef<HTMLDivElement | null>(null);
 
+	// keep the row registered across `enabled` flips and `item` updates so focus-return anchors and
+	// ResizeObserver bindings don't churn; `store.connect()` toggles observation on focus.
 	const setRow = (node: HTMLDivElement | null) => {
-		if (!enabled || node === null) {
+		nodeRef.current = node;
+		if (node === null) {
 			return;
 		}
-
-		return unregister([observeRow(node, itemKey), seen?.register(node, item)]);
+		return observeRow(node, itemKey);
 	};
+
+	useEffect(() => {
+		const node = nodeRef.current;
+		if (!enabled || seen === null || node === null) {
+			return;
+		}
+		return seen.register(node, item);
+	}, [enabled, item, seen]);
 
 	return (
 		<div ref={setRow} className={css.row}>
@@ -830,25 +960,3 @@ const VirtualRow = memo(function VirtualRow<ItemT>({
 		</div>
 	);
 }) as <ItemT>(props: VirtualRowProps<ItemT>) => ReactNode;
-
-const noop = () => {};
-
-const cleanup = (fns: Array<() => void>) => {
-	for (let idx = 0, len = fns.length; idx < len; idx++) {
-		const fn = fns[idx]!;
-		fn();
-	}
-};
-
-const unregister = (fns: Array<(() => void) | FalsyValue>): (() => void) => {
-	const cleanups = definite(fns);
-
-	if (cleanups.length === 0) {
-		return noop;
-	}
-	if (cleanups.length === 1) {
-		return cleanups[0]!;
-	}
-
-	return cleanup.bind(null, cleanups);
-};
