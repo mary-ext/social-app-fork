@@ -2,7 +2,7 @@ import type { Command } from 'wordgard/command';
 import type { Pos } from 'wordgard/doc';
 import { GardSelection, GardState, Transaction } from 'wordgard/state';
 
-import { endOfLastLine, findPost, getPostParam, type ThreadPost } from './schema';
+import { endOfLastLine, findPost, getPostParam, getPosts, startOfFirstLine, type ThreadPost } from './schema';
 
 // #region caret
 
@@ -51,7 +51,7 @@ export const findSelectedPost = (state: GardState): Pos.Plot | null => {
 	return post && findPost(sel.to)?.before === post.before ? post : null;
 };
 
-/** selects the current post's text; returns false when already selected so select-all can continue. */
+/** selects the current post's text; returns false when already selected so select-all can select the thread. */
 export const selectPost: Command = (wg) => {
 	const { sel } = wg.state;
 	const post = findSelectedPost(wg.state);
@@ -59,10 +59,11 @@ export const selectPost: Command = (wg) => {
 		return false;
 	}
 
-	const from = post.start + 1;
-	const to = post.end - 1;
+	const from = startOfFirstLine(post.before);
+	const to = endOfLastLine(post.after);
 	if (sel.selection.from === from && sel.selection.to === to) {
-		return false;
+		// keep a single-post thread selected inside text rather than selecting outside the post.
+		return getPosts(wg.state.doc).length < 2;
 	}
 
 	return { selection: GardSelection.range(from, to) };
