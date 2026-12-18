@@ -134,7 +134,7 @@ export const getPostParam = (post: Plot): PostParam => {
 const ThreadDoc = Plot.defineDoc({ blockContent: Post });
 
 // replace only the opening tag to preserve the post's text.
-const setPostParamChange = (pos: number, param: PostParam): ChangeSet.Spec => {
+const setPostParamChange = (pos: number, param: PostParam): ChangeSet.Change => {
 	return { from: pos, to: pos + 1, insert: [Post.of({ ...param, media: sortMedia(param.media) })] };
 };
 
@@ -146,14 +146,18 @@ const setPostParamChange = (pos: number, param: PostParam): ChangeSet.Spec => {
  * @param media the new media
  * @returns the media replacement change
  */
-export const setPostMediaChange = (pos: number, post: Plot, media: readonly PostMedia[]): ChangeSet.Spec => {
+export const setPostMediaChange = (
+	pos: number,
+	post: Plot,
+	media: readonly PostMedia[],
+): ChangeSet.Change => {
 	return setPostParamChange(pos, { ...getPostParam(post), media });
 };
 
 // repair within the edit so language inheritance sees unique post ids.
 const normalizePostIds = Correction.onChildList(ThreadDoc, (doc) => {
 	const seen = new Set<string>();
-	const changes: ChangeSet.Spec[] = [];
+	const changes: ChangeSet.Change[] = [];
 
 	let pos = doc.start;
 	for (const node of getChildPlots(doc.node)) {

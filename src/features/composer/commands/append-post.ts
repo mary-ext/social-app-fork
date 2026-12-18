@@ -17,7 +17,7 @@ export const appendPost = (
 		userEvent,
 		media = [],
 		changes = [],
-	}: { userEvent: string; media?: readonly PostMedia[]; changes?: readonly ChangeSet.Spec[] },
+	}: { userEvent: string; media?: readonly PostMedia[]; changes?: readonly ChangeSet.Change[] },
 ): void => {
 	const posts = getPosts(wg.state.doc);
 	const last = posts[posts.length - 1];

@@ -15,7 +15,7 @@ import { type CaretContext, getCaretContext } from '../model/selection';
  * @param joined the post being merged into it
  * @returns changes giving the surviving post both posts' media
  */
-const joinMedia = (pos: number, kept: Plot, joined: Plot): ChangeSet.Spec[] => {
+const joinMedia = (pos: number, kept: Plot, joined: Plot): ChangeSet.Change[] => {
 	const media = getPostParam(joined).media;
 	if (media.length === 0) {
 		return [];
@@ -24,7 +24,7 @@ const joinMedia = (pos: number, kept: Plot, joined: Plot): ChangeSet.Spec[] => {
 	return [setPostMediaChange(pos, kept, [...getPostParam(kept).media, ...media])];
 };
 
-const joinSpec = (changes: ChangeSet.Spec[], head: number): Transaction.Spec => {
+const joinSpec = (changes: ChangeSet.Change[], head: number): Transaction.Spec => {
 	return {
 		changes,
 		selection: (_context, mapping) => GardSelection.cursor(mapping.mapPos(head, 1)),
@@ -95,7 +95,7 @@ export const preserveJoinedMedia = (tr: Transaction): Transaction.Spec | null =>
 
 	const doc = tr.startState.doc;
 	const posts = getPosts(doc);
-	const changes: ChangeSet.Spec[] = [];
+	const changes: ChangeSet.Change[] = [];
 
 	tr.changes.iterChanges((fromA, toA) => {
 		// replacing only the opening tag updates post data without joining posts.

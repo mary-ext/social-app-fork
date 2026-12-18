@@ -64,7 +64,7 @@
 		"mediabunny": "^1.66.8",
 		"tldts": "^7.6.9",
 		"valibot": "^1.6.0",
-		"wordgard": "0.7.0"
+		"wordgard": "0.8.0"
 	},
 	"devDependencies": {
 		"@cloudflare/vite-plugin": "^2.1.1",

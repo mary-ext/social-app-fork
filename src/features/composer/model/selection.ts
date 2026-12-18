@@ -84,7 +84,7 @@ export const caretInLines: GardState.Extension = Transaction.extender.of((tr) =>
 	// search inward at post boundaries to avoid moving the caret to another post.
 	const bias = resolved.index === 0 ? 1 : -1;
 	// sequential avoids remapping a head already in tr.newDoc coordinates.
-	return { selection: (cx) => GardSelection.near(cx, selection.head, bias), sequential: true };
+	return { selection: (cx) => GardSelection.near(cx, selection.head, bias, bias), sequential: true };
 });
 
 // #endregion

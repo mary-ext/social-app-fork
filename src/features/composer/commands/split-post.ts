@@ -27,7 +27,7 @@ const BLANK_LINES_TO_SPLIT = { atPostEnd: 3, insidePost: 4 };
 const divideMedia = (
 	post: Pos.Plot,
 	hasTextBelow: boolean,
-): { changes: ChangeSet.Spec[]; lower: Plot.Tag } => {
+): { changes: ChangeSet.Change[]; lower: Plot.Tag } => {
 	const param = getPostParam(post.node);
 	if (!hasTextBelow || param.media.length === 0) {
 		return { changes: [], lower: newPost() };

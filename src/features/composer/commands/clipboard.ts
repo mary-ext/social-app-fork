@@ -51,13 +51,8 @@ const parsePlainText = Wordgard.clipboardTextParser.of((text) => {
 });
 
 // built-in paste prefers HTML; shift-paste bypasses the text parser.
-const pastePlainTextHandler = Wordgard.pasteHandler.of((wg, event) => {
-	// programmatic pastes have no event; the default handling still runs the text parser.
-	if (!event) {
-		return false;
-	}
-
-	const files = event.dataTransfer?.files;
+const pastePlainTextHandler = Wordgard.pasteHandler.of((wg, event, _slice, _html, text) => {
+	const files = event.clipboardData?.files;
 	if (files?.length) {
 		const post = findPost(wg.state.sel.head);
 		if (post) {
@@ -68,12 +63,11 @@ const pastePlainTextHandler = Wordgard.pasteHandler.of((wg, event) => {
 		return true;
 	}
 
-	const text = event.dataTransfer?.getData('text/plain');
 	if (!text) {
 		return false;
 	}
 
-	const { from, to } = wg.state.selection.replacementRange;
+	const { from, to } = wg.state.selection;
 
 	let insert = tokenizePastedText(text);
 	// outside a paragraph, wrap the tokens so fitting preserves a leading empty post.
@@ -82,8 +76,8 @@ const pastePlainTextHandler = Wordgard.pasteHandler.of((wg, event) => {
 	}
 
 	wg.dispatch({
-		changes: { from, to, insert, fit: true },
-		selection: (cx, changes) => GardSelection.near(cx, changes.mapPos(to, 1), -1),
+		changes: { from, to, fit: insert },
+		selection: (cx, changes) => GardSelection.near(cx, changes.mapPos(to, 1), -1, -1),
 		scrollIntoView: true,
 		userEvent: 'input.paste',
 	});

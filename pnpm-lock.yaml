@@ -10,7 +10,7 @@ overrides:
 patchedDependencies:
   '@cloudflare/vite-plugin': 77970d1f489ebeecb12312626eefc1991eb16a449307192a9dfc838935a1feae
   '@vanilla-extract/css': db5f4b15486aaa4226da06516bfb01460b8d79a52973e5b8695b3a3bbc9a4a98
-  wordgard: 389bf3199e21151e588ad67d53e0cf43360df944dd0eb698193b81bbf8442ad9
+  wordgard: 4cf6debba92cc5d8ec4fe5db89cfc7f9efcb34c0fb67c6bd8da50455b18a957d
 
 importers:
 
@@ -158,8 +158,8 @@ importers:
         specifier: ^1.6.0
         version: 1.6.0
       wordgard:
-        specifier: 0.7.0
-        version: 0.7.0(patch_hash=389bf3199e21151e588ad67d53e0cf43360df944dd0eb698193b81bbf8442ad9)
+        specifier: 0.8.0
+        version: 0.8.0(patch_hash=4cf6debba92cc5d8ec4fe5db89cfc7f9efcb34c0fb67c6bd8da50455b18a957d)
     devDependencies:
       '@cloudflare/vite-plugin':
         specifier: ^2.1.1
@@ -2231,8 +2231,8 @@ packages:
   webpack-virtual-modules@0.6.2:
     resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
 
-  wordgard@0.7.0:
-    resolution: {integrity: sha512-hibVW6PD5STci3QpMGgbbse/xbiUNhCuMznFwl8FoJKW7qJs3+ZISwU815B6Xs6KaJsNuC6v04k3RrqX7TuBxg==}
+  wordgard@0.8.0:
+    resolution: {integrity: sha512-4IoYzmxgLViIFbuMeNCU3LyQI2AdZTSBp3xI/G3fMl4sBwUIFwYdOZyzXymZe1m4a1NYRe4oBPoYnzoDMp9AsQ==}
     engines: {node: '>=22'}
 
   workerd@1.20261210.1:
@@ -3846,7 +3846,7 @@ snapshots:
 
   webpack-virtual-modules@0.6.2: {}
 
-  wordgard@0.7.0(patch_hash=389bf3199e21151e588ad67d53e0cf43360df944dd0eb698193b81bbf8442ad9):
+  wordgard@0.8.0(patch_hash=4cf6debba92cc5d8ec4fe5db89cfc7f9efcb34c0fb67c6bd8da50455b18a957d):
     dependencies:
       '@codemirror/legacy-modes': 6.5.5
       '@codemirror/streamparser': 6.0.0

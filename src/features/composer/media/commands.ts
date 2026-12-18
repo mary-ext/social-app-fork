@@ -173,7 +173,7 @@ export const removeMedia = (wg: Wordgard, { postId, mediaId }: MediaRef): void =
 
 // #region moving
 
-type LiftedMedia = { item: PostMedia; changes: ChangeSet.Spec[] };
+type LiftedMedia = { item: PostMedia; changes: ChangeSet.Change[] };
 
 const liftMedia = (wg: Wordgard, { postId, mediaId }: MediaRef): LiftedMedia | null => {
 	const source = findPostById(wg.state.doc, postId);
@@ -186,7 +186,7 @@ const liftMedia = (wg: Wordgard, { postId, mediaId }: MediaRef): LiftedMedia | n
 	return { item, changes: [setPostMediaChange(source.pos, source.node, remaining)] };
 };
 
-const dispatchMove = (wg: Wordgard, changes: ChangeSet.Spec[], selection?: { anchor: number }): void => {
+const dispatchMove = (wg: Wordgard, changes: ChangeSet.Change[], selection?: { anchor: number }): void => {
 	dispatchMediaChange(wg, { changes, selection, userEvent: 'media.move', annotations: ISOLATE_HISTORY });
 };
 
