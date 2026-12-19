@@ -1,7 +1,7 @@
-diff --git a/dist/websockets-8hlL3-Og.mjs b/dist/websockets-8hlL3-Og.mjs
-index b5902eca26ad6385912d3c27f6c41fabf47622e8..6597f0cdeb44a0e7f58151d9f6d5ac986e279f50 100644
---- a/dist/websockets-8hlL3-Og.mjs
-+++ b/dist/websockets-8hlL3-Og.mjs
+diff --git a/dist/websockets-e86gE6Xi.mjs b/dist/websockets-e86gE6Xi.mjs
+index 61c2a10d3b0e7340bae0e510bdc304fffb865da1..17e981e99eaf150c3fff28a975647e0d2da609af 100644
+--- a/dist/websockets-e86gE6Xi.mjs
++++ b/dist/websockets-e86gE6Xi.mjs
 @@ -2176,7 +2176,7 @@ async function getDevMiniflareOptions(ctx, viteDevServer) {
  								}
  								const bundledDev = viteDevServer.environments.client.bundledDev;
