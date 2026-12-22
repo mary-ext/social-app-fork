@@ -20,7 +20,12 @@ import {
 	resumeOAuthSession,
 } from './agent';
 import type { Clients } from './clients';
-import { deleteStoredSession, IS_OAUTH_CALLBACK, isSessionRejectedError, startOAuthSignIn } from './oauth';
+import {
+	IS_OAUTH_CALLBACK,
+	isSessionRejectedError,
+	signOut as revokeOAuthSession,
+	startOAuthSignIn,
+} from './oauth';
 
 // #region snapshot
 
@@ -173,7 +178,8 @@ export function updateAccountProfile(profile: AnyProfileView): void {
 }
 
 export function removeAccount(account: SessionAccount) {
-	deleteStoredSession(account.did);
+	// deletes the stored session synchronously; revoking the grant is best-effort.
+	void revokeOAuthSession(account.did);
 	clearPersistedQueryCache(account.did);
 	const nextAccounts = snapshot.accounts.filter((a) => a.did !== account.did);
 	if (account.did === snapshot.currentDid) {
