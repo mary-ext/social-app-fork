@@ -10,6 +10,7 @@ import { mergeProps } from '../merge-props';
 import { useTransitionsSettled } from '../presence';
 import { type RenderProps, useRender } from '../render';
 import { getDisplacement, resist, SWIPE_IGNORE_ATTRIBUTE, type SwipeDirection } from '../swipe';
+import { isUnclaimedEscape } from '../top-layer';
 import * as vars from './css-vars';
 import type { ToastObject } from './manager';
 import { RootContext, type RootContextValue, useProviderContext } from './shared';
@@ -258,7 +259,9 @@ export const Root = ({
 		'aria-labelledby': labels.title > 0 ? titleId : undefined,
 		'aria-describedby': labels.description > 0 ? descriptionId : undefined,
 		onKeyDown(event) {
-			if (event.key === 'Escape') {
+			if (isUnclaimedEscape(event.nativeEvent)) {
+				// keep Escape from closing a dialog hosting the toasts.
+				event.preventDefault();
 				manager.close(toast.id);
 			}
 		},
