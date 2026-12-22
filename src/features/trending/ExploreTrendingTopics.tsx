@@ -1,5 +1,10 @@
 import type { AppBskyUnspeccedDefs } from '@atcute/bluesky';
-import { moderateProfile, type ModerationContext, resolveProfile } from '@atcute/bluesky-moderation';
+import {
+	moderateProfile,
+	type ModerationContext,
+	resolveProfile,
+	shouldFilter,
+} from '@atcute/bluesky-moderation';
 
 import type { TrendingTopic } from '#/lib/trending';
 
@@ -122,7 +127,7 @@ function moderateTrendingActors(
 	return actors
 		.filter((actor) => {
 			const decision = moderateProfile(actor, moderationOpts);
-			return resolveProfile(decision, 'view').media === null;
+			return !shouldFilter(decision, 'profile') && resolveProfile(decision, 'view').media === null;
 		})
 		.slice(0, 3);
 }
