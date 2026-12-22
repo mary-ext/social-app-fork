@@ -9,6 +9,7 @@ import { useTimeout } from '#/lib/hooks/use-timeout';
 
 import { HOVERABLE_GRACE, isWithinPopup, listenForOutsideClick } from '../anchored-popup';
 import { createChangeDetails } from '../change-details';
+import { useAttachHandle } from '../popup-handle';
 import { usePresence } from '../presence';
 import { isUnclaimedEscape } from '../top-layer';
 import {
@@ -18,7 +19,7 @@ import {
 	type OpenChangeRequest,
 	RootContext,
 	type RootContextValue,
-	useAttachRoot,
+	isUnchanged,
 } from './shared';
 
 const PATIENT_CLICK_THRESHOLD = 500;
@@ -191,7 +192,7 @@ export const Root = ({
 		onTransitionSettled,
 	};
 
-	useAttachRoot(handle, value);
+	useAttachHandle(handle, value, isUnchanged);
 
 	return <RootContext.Provider value={value}>{children}</RootContext.Provider>;
 };

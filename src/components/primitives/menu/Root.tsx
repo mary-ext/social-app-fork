@@ -9,6 +9,7 @@ import { useScrollLock } from '#/lib/hooks/use-scroll-lock';
 
 import { isWithinPopup, listenForOutsideClick } from '../anchored-popup';
 import { createChangeDetails } from '../change-details';
+import { useAttachHandle } from '../popup-handle';
 import { usePresence } from '../presence';
 import {
 	type Handle,
@@ -17,7 +18,6 @@ import {
 	type OpenEntry,
 	RootContext,
 	type RootContextValue,
-	useAttachRoot,
 } from './shared';
 
 export type RootProps = {
@@ -153,7 +153,7 @@ export const Root = ({
 		],
 	);
 
-	useAttachRoot(handle, ctx);
+	useAttachHandle(handle, ctx);
 
 	return <RootContext.Provider value={ctx}>{children}</RootContext.Provider>;
 };

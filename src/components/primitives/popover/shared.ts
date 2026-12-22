@@ -3,7 +3,7 @@ import { createContext, type RefObject, useContext } from 'react';
 import type { Timeout } from '#/lib/hooks/use-timeout';
 
 import type { ChangeDetails } from '../change-details';
-import { HandleStore } from '../handle-store';
+import { PopupHandle, useRootOrEnclosing } from '../popup-handle';
 
 export type OpenChangeReason =
 	| 'close-press'
@@ -67,20 +67,8 @@ export const useRootContext = (): RootContextValue => {
 	return ctx;
 };
 
-const handles = new HandleStore<RootContextValue>();
-
 /** connects detached triggers to a `Root` and provides imperative control. */
-export class Handle {
-	/** whether the popover is open; `false` while no root is attached. */
-	get isOpen(): boolean {
-		return handles.get(this)?.open ?? false;
-	}
-
-	/** closes the popover; ignored while no root is attached. */
-	close(): void {
-		handles.get(this)?.setOpen(false, { reason: 'imperative-action', event: new Event('close') });
-	}
-}
+export class Handle extends PopupHandle<RootContextValue> {}
 
 /** @returns a handle to pass to a `Root` and its detached triggers */
 export const createHandle = (): Handle => {
@@ -88,7 +76,12 @@ export const createHandle = (): Handle => {
 };
 
 // every other field is stable for the lifetime of a root.
-const isUnchanged = (prev: RootContextValue, next: RootContextValue): boolean => {
+/**
+ * @param prev state a handle was last given
+ * @param next current state
+ * @returns whether the change is irrelevant to detached triggers
+ */
+export const isUnchanged = (prev: RootContextValue, next: RootContextValue): boolean => {
 	return (
 		prev.open === next.open &&
 		prev.mounted === next.mounted &&
@@ -99,22 +92,12 @@ const isUnchanged = (prev: RootContextValue, next: RootContextValue): boolean =>
 };
 
 /**
- * attaches a handle for this root's lifetime.
- *
- * @param handle handle passed to the root, if any
- * @param root the root's state
- */
-export const useAttachRoot = (handle: Handle | undefined, root: RootContextValue): void => {
-	handles.useAttach(handle, root, isUnchanged);
-};
-
-/**
  * @param handle handle of a detached root; the enclosing root is used otherwise
  * @returns the popover's state, or `null` while a detached root is unmounted
  * @throws if neither a handle nor an enclosing `Root` is present
  */
 export const useTriggerRootContext = (handle: Handle | undefined): RootContextValue | null => {
-	return handles.useRootOrEnclosing(
+	return useRootOrEnclosing(
 		handle,
 		useContext(RootContext),
 		`<Popover.Trigger> requires <Popover.Root> or a handle`,

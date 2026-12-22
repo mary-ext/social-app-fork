@@ -7,6 +7,7 @@ import { useNonReactiveCallback } from '#/lib/hooks/use-non-reactive-callback';
 import { useScrollLock } from '#/lib/hooks/use-scroll-lock';
 
 import { createChangeDetails } from '../change-details';
+import { useAttachHandle } from '../popup-handle';
 import { usePresence } from '../presence';
 import {
 	type Handle,
@@ -14,7 +15,7 @@ import {
 	type OpenChangeRequest,
 	RootContext,
 	type RootContextValue,
-	useAttachRoot,
+	isUnchanged,
 } from './shared';
 
 export type RootProps<Payload = void> = {
@@ -116,7 +117,7 @@ export const Root = <Payload = void,>({
 		onTransitionSettled,
 	};
 
-	useAttachRoot(handle, value);
+	useAttachHandle(handle, value, isUnchanged);
 
 	return (
 		<RootContext.Provider value={value}>

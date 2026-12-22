@@ -1,7 +1,7 @@
 import { createContext, type RefObject, useContext } from 'react';
 
 import type { ChangeDetails } from '../change-details';
-import { HandleStore } from '../handle-store';
+import { PopupHandle, useRootOrEnclosing } from '../popup-handle';
 
 export type OpenChangeReason =
 	| 'escape-key'
@@ -66,27 +66,15 @@ export const useRootContext = (): RootContextValue => {
 
 // #region handle
 
-const handles = new HandleStore<RootContextValue>();
-
 /** connects detached triggers to a `Root` and provides imperative control. */
-export class Handle {
-	/** whether the menu is open; `false` while no root is attached. */
-	get isOpen(): boolean {
-		return handles.get(this)?.open ?? false;
-	}
-
+export class Handle extends PopupHandle<RootContextValue> {
 	/**
 	 * opens the menu anchored to a trigger; ignored while no root is attached.
 	 *
 	 * @param triggerId `id` of a `Trigger` sharing this handle
 	 */
 	open(triggerId: string): void {
-		handles.get(this)?.setOpen(true, { reason: 'imperative-action', event: new Event('open'), triggerId });
-	}
-
-	/** closes the menu; ignored while no root is attached. */
-	close(): void {
-		handles.get(this)?.setOpen(false, { reason: 'imperative-action', event: new Event('close') });
+		this.root?.setOpen(true, { reason: 'imperative-action', event: new Event('open'), triggerId });
 	}
 }
 
@@ -96,22 +84,12 @@ export const createHandle = (): Handle => {
 };
 
 /**
- * attaches a handle for this root's lifetime.
- *
- * @param handle handle passed to the root, if any
- * @param root the root's state
- */
-export const useAttachRoot = (handle: Handle | undefined, root: RootContextValue): void => {
-	handles.useAttach(handle, root);
-};
-
-/**
  * @param handle handle of a detached root; the enclosing root is used otherwise
  * @returns the menu's state, or `null` while a detached root is unmounted
  * @throws if neither a handle nor an enclosing `Root` is present
  */
 export const useTriggerRootContext = (handle: Handle | undefined): RootContextValue | null => {
-	return handles.useRootOrEnclosing(
+	return useRootOrEnclosing(
 		handle,
 		useContext(RootContext),
 		`<Menu.Trigger> requires <Menu.Root> or a handle`,

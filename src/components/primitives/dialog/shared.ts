@@ -1,7 +1,7 @@
 import { createContext, type RefObject, useContext } from 'react';
 
 import type { ChangeDetails } from '../change-details';
-import { HandleStore } from '../handle-store';
+import { PopupHandle, useHandleSelector } from '../popup-handle';
 
 /** `escape-key` includes platform close requests, such as Android back. */
 export type OpenChangeReason =
@@ -65,19 +65,12 @@ export const useRootContext = (): RootContextValue => {
 	return ctx;
 };
 
-const handles = new HandleStore<RootContextValue>();
-
 /** controls a `Root` and connects detached triggers. methods have no effect without an attached root. */
 // oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- ties the payload type of a root to its triggers
-export class Handle<Payload = void> {
-	/** whether the dialog is open; `false` while no root is attached. */
-	get isOpen(): boolean {
-		return handles.get(this)?.open ?? false;
-	}
-
+export class Handle<Payload = void> extends PopupHandle<RootContextValue> {
 	/** opens the dialog without a payload. */
 	open(): void {
-		handles.get(this)?.setOpen(true, { reason: 'imperative-action', event: new Event('open') });
+		this.root?.setOpen(true, { reason: 'imperative-action', event: new Event('open') });
 	}
 
 	/**
@@ -86,12 +79,7 @@ export class Handle<Payload = void> {
 	 * @param payload value exposed to the root's render function
 	 */
 	openWithPayload(payload: Payload): void {
-		handles.get(this)?.setOpen(true, { reason: 'imperative-action', event: new Event('open'), payload });
-	}
-
-	/** closes the dialog. */
-	close(): void {
-		handles.get(this)?.setOpen(false, { reason: 'imperative-action', event: new Event('close') });
+		this.root?.setOpen(true, { reason: 'imperative-action', event: new Event('open'), payload });
 	}
 }
 
@@ -101,18 +89,13 @@ export const createHandle = <Payload = void>(): Handle<Payload> => {
 };
 
 // only open and activeTriggerId affect detached triggers; handles use the stable setOpen callback.
-const isUnchanged = (prev: RootContextValue, next: RootContextValue): boolean => {
-	return prev.open === next.open && prev.activeTriggerId === next.activeTriggerId;
-};
-
 /**
- * attaches a handle for this root's lifetime.
- *
- * @param handle handle passed to the root, if any
- * @param root the root's state
+ * @param prev state a handle was last given
+ * @param next current state
+ * @returns whether the change is irrelevant to detached triggers
  */
-export const useAttachRoot = (handle: Handle<unknown> | undefined, root: RootContextValue): void => {
-	handles.useAttach(handle, root, isUnchanged);
+export const isUnchanged = (prev: RootContextValue, next: RootContextValue): boolean => {
+	return prev.open === next.open && prev.activeTriggerId === next.activeTriggerId;
 };
 
 export type TriggerRoot = {
@@ -138,11 +121,11 @@ export const useTriggerRoot = (handle: Handle<unknown> | undefined, triggerId: s
 	const selectControls = (root: RootContextValue | null): string | null => {
 		return root?.open && root.activeTriggerId === triggerId ? root.popupId : null;
 	};
-	const attached = handles.useSelector(handle, (root) => root !== null);
-	const attachedControls = handles.useSelector(handle, selectControls);
+	const attached = useHandleSelector(handle, (root) => root !== null);
+	const attachedControls = useHandleSelector(handle, selectControls);
 
 	if (handle) {
-		return { attached, controls: attachedControls, getRoot: () => handles.get(handle) };
+		return { attached, controls: attachedControls, getRoot: () => PopupHandle.getRoot(handle) };
 	}
 	if (enclosing === null) {
 		throw new Error(`<Dialog.Trigger> requires <Dialog.Root> or a handle`);
