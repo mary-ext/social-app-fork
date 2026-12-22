@@ -188,7 +188,7 @@ function MessageInputPostEmbed({ uri, onRemove }: { uri: ResourceUri; onRemove: 
 								numberOfLines={3}
 							/>
 						)}
-						<MediaPreview.Embed className={css.embed} embed={post.embed} />
+						<MediaPreview.Embed className={css.embed} embed={post.embed} moderation={modui.media} />
 					</ContentHider>
 				</div>
 			);
