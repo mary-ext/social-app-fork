@@ -285,14 +285,19 @@ export function PickStepShell({
 	title,
 }: {
 	children: ReactNode;
-	items: readonly unknown[];
+	items: readonly { key: string }[];
 	onSearchTextChange: (value: string) => void;
 	placeholder: string;
 	searchText: string;
 	title: string;
 }) {
 	return (
-		<Autocomplete.Root items={items} onValueChange={onSearchTextChange} value={searchText}>
+		<Autocomplete.Root
+			isItemEqualToValue={(a, b) => a.key === b.key}
+			items={items}
+			onValueChange={onSearchTextChange}
+			value={searchText}
+		>
 			<StepHeader title={title} />
 
 			<SearchSlot overlap>

@@ -69,7 +69,13 @@ const DialogInner = ({
 	}
 
 	return (
-		<Autocomplete.Root autoHighlight="always" items={visible} onValueChange={setSearch} value={search}>
+		<Autocomplete.Root
+			autoHighlight="always"
+			isItemEqualToValue={(a, b) => a.id === b.id}
+			items={visible}
+			onValueChange={setSearch}
+			value={search}
+		>
 			<Dialog.Header.Root>
 				<Dialog.Header.Close />
 				<Dialog.Header.Title>{titleText}</Dialog.Header.Title>

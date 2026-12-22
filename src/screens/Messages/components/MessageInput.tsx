@@ -211,6 +211,7 @@ export function MessageInput({
 	return (
 		<Autocomplete.Root
 			autoHighlight
+			isItemEqualToValue={(a, b) => a.key === b.key}
 			items={items}
 			open={autocompleteOpen}
 			onItemPress={selectItem}

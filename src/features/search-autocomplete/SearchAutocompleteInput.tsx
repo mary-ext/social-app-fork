@@ -553,6 +553,7 @@ export function SearchAutocompleteInput({
 			// preselect matches, but let the date picker manage its own highlight.
 			autoHighlight={result.kind !== 'date' && query.trim() !== '' ? 'always' : false}
 			grid={result.kind === 'date'}
+			isItemEqualToValue={(a, b) => a.key === b.key}
 			items={items}
 			onItemHighlighted={(_item, details) => {
 				highlightedIndexRef.current = details.index;

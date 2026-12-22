@@ -70,7 +70,10 @@ export type RootProps<Item> = SelectionProps<Item> & {
 	onItemHighlighted?: (item: Item | undefined, details: HighlightDetails) => void;
 	/** called on click or Enter, after any selection change. Enter also activates unmounted virtualized items. */
 	onItemPress?: (item: Item, details: ItemPressDetails) => void;
-	/** matches item values against `items` and the selection; defaults to `Object.is`. */
+	/**
+	 * matches item values against `items` and the selection, and keeps the highlight on its item when `items`
+	 * change; defaults to `Object.is`.
+	 */
 	isItemEqualToValue?: (item: Item, value: Item) => boolean;
 	actionsRef?: Ref<Actions>;
 };
@@ -88,6 +91,29 @@ type Matcher = (item: unknown, value: unknown) => boolean;
 
 const toMatcher = (isEqual: Matcher): Matcher => {
 	return (item, value) => (item == null || value == null ? Object.is(item, value) : isEqual(item, value));
+};
+
+/**
+ * @param items items to search
+ * @param from index to search outward from
+ * @param predicate whether an item matches
+ * @returns the matching index closest to `from`, or `-1`
+ */
+const findNearestIndex = <Item,>(
+	items: readonly Item[],
+	from: number,
+	predicate: (item: Item) => boolean,
+): number => {
+	let nearest = -1;
+	for (const [index, item] of items.entries()) {
+		if (nearest !== -1 && Math.abs(index - from) >= Math.abs(nearest - from)) {
+			continue;
+		}
+		if (predicate(item)) {
+			nearest = index;
+		}
+	}
+	return nearest;
 };
 
 /**
@@ -129,12 +155,30 @@ export const Root = <Item,>({
 	const highlight = useConstant(createHighlightStore);
 
 	const [rawIndex, setRawIndex] = useState(-1);
+	// item highlighted by keyboard or pointer, wrapped since items may be nullish. automatic highlights keep
+	// their index instead.
+	const [pinned, setPinned] = useState<{ item: Item } | null>(null);
+
+	// follow the pinned item when results change, so Enter can't activate whatever took its place.
+	const [prevItems, setPrevItems] = useState(items);
+	if (items !== prevItems) {
+		setPrevItems(items);
+		if (pinned && items.length > 0) {
+			// values may repeat, so stay close to the previous position.
+			const index = findNearestIndex(items, rawIndex, (item) => isItemEqualToValue(item, pinned.item));
+			if (index === -1) {
+				setPinned(null);
+			}
+			setRawIndex(index === -1 && autoHighlight ? 0 : index);
+		}
+	}
 
 	const [prevExpanded, setPrevExpanded] = useState(expanded);
 	if (expanded !== prevExpanded) {
 		setPrevExpanded(expanded);
 		if (expanded) {
 			setRawIndex(-1);
+			setPinned(null);
 		}
 	}
 	// keep the index while items are empty, so an auto-highlight survives pending results.
@@ -164,6 +208,8 @@ export const Root = <Item,>({
 		reasonRef.current = reason;
 		scrollRequestRef.current = reason === 'keyboard' ? index : -1;
 		setRawIndex(index);
+		const item = items[index];
+		setPinned(reason !== 'none' && item !== undefined ? { item } : null);
 	});
 
 	useImperativeHandle(

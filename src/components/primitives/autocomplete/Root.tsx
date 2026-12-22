@@ -5,7 +5,7 @@ import type { InputValueChangeDetails } from '../combobox/shared';
 
 export type RootProps<Item> = Omit<
 	ComboboxRootProps<Item>,
-	'inputValue' | 'isItemEqualToValue' | 'multiple' | 'onInputValueChange' | 'onValueChange' | 'value'
+	'inputValue' | 'multiple' | 'onInputValueChange' | 'onValueChange' | 'value'
 > & {
 	value: string;
 	/** alias of {@link ComboboxRootProps.onInputValueChange}. */
