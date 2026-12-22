@@ -1,8 +1,15 @@
 'use no memo'; // composition props usually invalidate the generated wrapper caches
 
-import type { Ref } from 'react';
+import type { HTMLAttributes, Ref } from 'react';
 
-import { getPositionerProps, type PlacementProps, useAnchoredPositioner } from '../anchored-popup';
+import { isMouseLike } from '#/lib/browser/input-modality';
+
+import {
+	getPositionerProps,
+	HOVERABLE_GRACE,
+	type PlacementProps,
+	useAnchoredPositioner,
+} from '../anchored-popup';
 import { mergeProps } from '../merge-props';
 import { type RenderProps, useRender } from '../render';
 import { getHintProps, showInTopLayer } from '../top-layer';
@@ -33,10 +40,25 @@ const MountedPositioner = ({
 	sideOffset = 0,
 	...elementProps
 }: PositionerProps) => {
-	const { open, disableHoverablePopup, triggerRef, positionerRef, setOpen, onTransitionSettled } =
+	const { open, disableHoverablePopup, triggerRef, positionerRef, timeout, setOpen, onTransitionSettled } =
 		useRootContext();
 
 	useAnchoredPositioner(positionerRef, open, onTransitionSettled);
+
+	let hoverProps: HTMLAttributes<HTMLDivElement> | undefined;
+	if (!disableHoverablePopup) {
+		hoverProps = {
+			className: styles.hoverBridge,
+			onPointerEnter() {
+				timeout.clear();
+			},
+			onPointerLeave(event) {
+				if (isMouseLike(event)) {
+					timeout.start(HOVERABLE_GRACE, () => setOpen(false, 'trigger-hover', event.nativeEvent));
+				}
+			},
+		};
+	}
 
 	return useRender({
 		tag: 'div',
@@ -51,6 +73,7 @@ const MountedPositioner = ({
 				inert: !open || disableHoverablePopup,
 				className: styles.positioner,
 			},
+			hoverProps,
 			elementProps,
 		),
 	});

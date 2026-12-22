@@ -1,8 +1,6 @@
 'use no memo';
 
-import { type HTMLAttributes, useLayoutEffect } from 'react';
-
-import { isMouseLike } from '#/lib/browser/input-modality';
+import { useLayoutEffect } from 'react';
 
 import { mergeProps } from '../merge-props';
 import { getOpenAttributes } from '../presence';
@@ -18,7 +16,7 @@ export type PopupProps = RenderProps<'div'>;
  * @returns the popup element; a `<div>` by default
  */
 export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
-	const { open, blockedRef, triggerRef, positionerRef, startHoverClose, timeout } = useRootContext();
+	const { open, blockedRef, triggerRef, positionerRef } = useRootContext();
 
 	// restore focus from the closing card; suppress the resulting focus-open request.
 	useLayoutEffect(() => {
@@ -29,21 +27,10 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 		triggerRef.current?.focus({ preventScroll: true });
 	}, [open, blockedRef, triggerRef, positionerRef]);
 
-	const internalProps: HTMLAttributes<HTMLDivElement> = {
-		onPointerEnter() {
-			timeout.clear();
-		},
-		onPointerLeave(event) {
-			if (isMouseLike(event)) {
-				startHoverClose(event.nativeEvent);
-			}
-		},
-	};
-
 	return useRender({
 		tag: 'div',
 		render,
 		refs: [ref],
-		props: mergeProps<'div'>(getOpenAttributes(open), internalProps, elementProps),
+		props: mergeProps<'div'>(getOpenAttributes(open), elementProps),
 	});
 };

@@ -2,8 +2,6 @@
 
 import type { HTMLAttributes, SyntheticEvent } from 'react';
 
-import { isMouseLike } from '#/lib/browser/input-modality';
-
 import { type FocusTarget, focusTarget, getFirstTabbable } from '../focus';
 import { mergeProps } from '../merge-props';
 import { getOpenAttributes } from '../presence';
@@ -37,7 +35,7 @@ export const Popup = ({
 	...elementProps
 }: PopupProps) => {
 	const ctx = useRootContext();
-	const { open, openReason, popupRef, timeout } = ctx;
+	const { open, openReason, popupRef } = ctx;
 	const managesFocus = openReason !== 'trigger-hover';
 
 	useModalFocus(open, ctx.positionerRef, {
@@ -66,16 +64,6 @@ export const Popup = ({
 		onFocusCapture: markInside,
 		onKeyDownCapture: markInside,
 		onPointerDownCapture: markInside,
-		onPointerEnter() {
-			if (openReason === 'trigger-hover') {
-				timeout.clear();
-			}
-		},
-		onPointerLeave(event) {
-			if (openReason === 'trigger-hover' && isMouseLike(event)) {
-				ctx.startHoverClose(event.nativeEvent);
-			}
-		},
 	};
 
 	return useRender({

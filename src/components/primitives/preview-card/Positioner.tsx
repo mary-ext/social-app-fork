@@ -2,6 +2,8 @@
 
 import type { Ref } from 'react';
 
+import { isMouseLike } from '#/lib/browser/input-modality';
+
 import {
 	COLLISION_PADDING,
 	getPositionerProps,
@@ -39,7 +41,8 @@ const MountedPositioner = ({
 	collisionPadding = COLLISION_PADDING,
 	...elementProps
 }: PositionerProps) => {
-	const { open, triggerRef, positionerRef, setOpen, onTransitionSettled } = useRootContext();
+	const { open, triggerRef, positionerRef, timeout, setOpen, startHoverClose, onTransitionSettled } =
+		useRootContext();
 
 	useAnchoredPositioner(positionerRef, open, onTransitionSettled);
 
@@ -54,6 +57,14 @@ const MountedPositioner = ({
 				...getHintProps((event) => setOpen(false, 'light-dismiss', event)),
 				inert: !open,
 				className: styles.positioner,
+				onPointerEnter() {
+					timeout.clear();
+				},
+				onPointerLeave(event) {
+					if (isMouseLike(event)) {
+						startHoverClose(event.nativeEvent);
+					}
+				},
 			},
 			elementProps,
 		),

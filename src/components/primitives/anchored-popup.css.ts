@@ -47,6 +47,25 @@ export const manualPositioner = style([basePositioner]);
 /** anchors by `data-side` and `data-align`, flipping or shifting to fit the viewport. */
 export const autoPositioner = style([basePositioner]);
 
+/** keeps the pointer inside the positioner while it crosses the gap to the anchor. */
+export const hoverBridge = style({
+	selectors: {
+		'&::before': {
+			position: 'absolute',
+			zIndex: -1,
+			inset: 0,
+			vars: { [sideOffsetVar]: 'inherit' },
+			content: '""',
+		},
+		"&:is([data-side='top'], [data-side='bottom'])::before": {
+			insetBlock: `calc(-1 * ${sideOffsetVar})`,
+		},
+		"&:is([data-side='left'], [data-side='right'])::before": {
+			insetInline: `calc(-1 * ${sideOffsetVar})`,
+		},
+	},
+});
+
 /** popup size limits supplied by `useAvailableSize`. */
 export const availableSizeVars = {
 	height: createVar('availableHeight'),

@@ -1,6 +1,8 @@
 'use no memo'; // composition props usually invalidate the generated wrapper caches
 
-import type { Ref } from 'react';
+import type { DialogHTMLAttributes, Ref } from 'react';
+
+import { isMouseLike } from '#/lib/browser/input-modality';
 
 import {
 	COLLISION_PADDING,
@@ -44,8 +46,18 @@ const MountedPositioner = ({
 	children,
 	...elementProps
 }: PositionerProps) => {
-	const { open, modal, anchorName, activeTrigger, positionerRef, setOpen, onTransitionSettled } =
-		useRootContext();
+	const {
+		open,
+		modal,
+		openReason,
+		anchorName,
+		activeTrigger,
+		positionerRef,
+		timeout,
+		setOpen,
+		startHoverClose,
+		onTransitionSettled,
+	} = useRootContext();
 	const shown = useShownForContent();
 
 	useAnchoredPositioner(positionerRef, open, onTransitionSettled);
@@ -60,6 +72,21 @@ const MountedPositioner = ({
 		className = styles.shrinkingPositioner;
 	}
 
+	let hoverProps: DialogHTMLAttributes<HTMLDialogElement> | undefined;
+	if (openReason === 'trigger-hover') {
+		hoverProps = {
+			className: styles.hoverBridge,
+			onPointerEnter() {
+				timeout.clear();
+			},
+			onPointerLeave(event) {
+				if (isMouseLike(event)) {
+					startHoverClose(event.nativeEvent);
+				}
+			},
+		};
+	}
+
 	return useRender({
 		tag: 'dialog',
 		render,
@@ -72,6 +99,7 @@ const MountedPositioner = ({
 				className,
 				children: shown ? children : null,
 			},
+			hoverProps,
 			elementProps,
 		),
 	});
