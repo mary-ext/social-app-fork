@@ -71,7 +71,7 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 					}
 					// prevent Escape from also closing an enclosing dialog.
 					event.preventDefault();
-					setOpen(false, { reason: 'escape-key', method: 'keyboard' });
+					setOpen(false, { method: 'keyboard' });
 					return;
 				}
 				case 'Tab': {
@@ -79,7 +79,7 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 					if (event.shiftKey) {
 						event.preventDefault();
 					}
-					setOpen(false, { reason: 'focus-out', method: 'keyboard' });
+					setOpen(false, { method: 'keyboard' });
 					return;
 				}
 			}

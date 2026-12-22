@@ -11,7 +11,6 @@ import { isWithinPopup, listenForOutsideClick } from '../anchored-popup';
 import { createTypeahead } from '../list-navigation';
 import { usePresence } from '../presence';
 import {
-	type OpenChangeReason,
 	type OpenChangeRequest,
 	type OpenEntry,
 	RootContext,
@@ -50,20 +49,9 @@ export const Root = <Value,>({
 
 	const [openMethod, setOpenMethod] = useState<InteractionType>('');
 	const [openEntry, setOpenEntry] = useState<OpenEntry>();
-	const closeReasonRef = useRef<OpenChangeReason | null>(null);
 	const closeMethodRef = useRef<InteractionType>('');
 
-	const onSettled = useNonReactiveCallback((settledOpen: boolean) => {
-		// outside presses on non-focusable content leave focus on the body.
-		if (
-			!settledOpen &&
-			closeReasonRef.current === 'outside-press' &&
-			document.activeElement === document.body
-		) {
-			triggerRef.current?.focus({ preventScroll: true, focusVisible: false });
-		}
-	});
-	const { mounted, onTransitionSettled } = usePresence(open, onSettled);
+	const { mounted, onTransitionSettled } = usePresence(open, undefined);
 
 	const id = useId();
 	const anchorName = `--select-${CSS.escape(id)}`;
@@ -83,7 +71,6 @@ export const Root = <Value,>({
 			setOpenMethod(method);
 			setOpenEntry(request.entry);
 		} else {
-			closeReasonRef.current = request.reason;
 			closeMethodRef.current = method;
 		}
 		setOpenState(next);
@@ -98,7 +85,7 @@ export const Root = <Value,>({
 			// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- items carry `Root`'s `Value`; context erases it
 			onValueChange(next as Value);
 		}
-		setOpen(false, { reason: 'item-press', method: '' });
+		setOpen(false, { method: '' });
 	});
 
 	useEffect(() => {
@@ -112,7 +99,7 @@ export const Root = <Value,>({
 			isInside: ({ target }) =>
 				(target instanceof Node && !!triggerRef.current?.contains(target)) ||
 				isWithinPopup(positionerRef.current, target),
-			onOutside: () => setOpen(false, { reason: 'outside-press', method: '' }),
+			onOutside: () => setOpen(false, { method: '' }),
 			dismissTouchOnContact: false,
 		});
 		return () => controller.abort();

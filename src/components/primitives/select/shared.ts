@@ -4,18 +4,9 @@ import type { InteractionType } from '#/lib/browser/input-modality';
 
 import type { Typeahead } from '../list-navigation';
 
-export type OpenChangeReason =
-	| 'escape-key'
-	| 'focus-out'
-	| 'item-press'
-	| 'list-navigation'
-	| 'outside-press'
-	| 'trigger-press';
-
 export type OpenEntry = 'first' | 'last';
 
 export type OpenChangeRequest = {
-	reason: OpenChangeReason;
 	method: InteractionType;
 	/** item to focus when opening without a selection. */
 	entry?: OpenEntry;
@@ -47,7 +38,7 @@ export type RootContextValue = {
 	typeahead: Typeahead;
 	/**
 	 * @param open requested open state
-	 * @param request reason and interaction details
+	 * @param request interaction details
 	 * @returns whether the change was accepted
 	 */
 	setOpen: (open: boolean, request: OpenChangeRequest) => boolean;

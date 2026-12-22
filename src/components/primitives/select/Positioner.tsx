@@ -154,7 +154,7 @@ const MountedPositioner = ({
 		props: mergeProps<'dialog'>(
 			positionerProps,
 			{
-				...getDialogProps(open, () => setOpen(false, { reason: 'escape-key', method: '' })),
+				...getDialogProps(open, () => setOpen(false, { method: '' })),
 				inert: !open,
 			},
 			elementProps,

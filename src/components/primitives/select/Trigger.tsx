@@ -50,13 +50,13 @@ export const Trigger = ({ render, ref, ...elementProps }: TriggerProps) => {
 		open,
 		positionerRef: ctx.positionerRef,
 		onPress(_event, method) {
-			setOpen(!open, { reason: 'trigger-press', method });
+			setOpen(!open, { method });
 		},
 		onArrowOpen(_event, entry) {
-			setOpen(true, { reason: 'list-navigation', method: 'keyboard', entry });
+			setOpen(true, { method: 'keyboard', entry });
 		},
 		onOutsideRelease(event) {
-			setOpen(false, { reason: 'outside-press', method: toInteractionType(event.pointerType) });
+			setOpen(false, { method: toInteractionType(event.pointerType) });
 		},
 	});
 
