@@ -13,6 +13,7 @@ import { truncateAndInvalidate } from '#/lib/query/truncate-and-invalidate';
 import { useModerationOpts } from '#/state/moderation/moderation-opts';
 import { NOTIFICATION_FEED_RQKEY_ROOT } from '#/state/queries/notifications/keys';
 import { getClients, useSession } from '#/state/session';
+import { useHiddenReplyUris } from '#/state/threadgate-hidden-replies';
 
 const UPDATE_INTERVAL = 30 * 1e3; // 30sec
 
@@ -61,6 +62,7 @@ export function Provider({ children }: PropsWithChildren<{}>) {
 	const { appview } = getClients();
 	const queryClient = useQueryClient();
 	const moderationOpts = useModerationOpts();
+	const hiddenReplyUris = useHiddenReplyUris();
 
 	const [numUnread, setNumUnread] = useState('');
 	const unreadCountRef = useRef(0);
@@ -138,7 +140,10 @@ export function Provider({ children }: PropsWithChildren<{}>) {
 
 				let unreadCount = 0;
 				for (const notification of data.notifications) {
-					if (!notification.isRead && !shouldFilterNotification(notification, moderationOpts)) {
+					if (
+						!notification.isRead &&
+						!shouldFilterNotification(notification, { moderationOpts, hiddenReplyUris })
+					) {
 						unreadCount++;
 					}
 				}
