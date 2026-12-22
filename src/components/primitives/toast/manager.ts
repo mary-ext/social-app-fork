@@ -9,7 +9,6 @@ import { getInputModality } from '#/lib/browser/input-modality';
 export type ToastObject<Data extends object = object> = {
 	id: string;
 	title?: ReactNode;
-	description?: ReactNode;
 	/** exposed as `data-type` for styling. */
 	type?: string;
 	/** auto-dismiss time in ms; `0` disables it. defaults to the manager's timeout. */

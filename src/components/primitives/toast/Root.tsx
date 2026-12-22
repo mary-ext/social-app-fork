@@ -1,6 +1,6 @@
 'use no memo';
 
-import { type HTMLAttributes, useCallback, useId, useLayoutEffect, useRef, useState } from 'react';
+import { type HTMLAttributes, useCallback, useLayoutEffect, useRef } from 'react';
 
 import { INTERACTIVE_SELECTOR } from '#/lib/browser/interactive';
 import { useNonReactiveCallback } from '#/lib/hooks/use-non-reactive-callback';
@@ -8,6 +8,7 @@ import { useNonReactiveCallback } from '#/lib/hooks/use-non-reactive-callback';
 import { dataAttributes } from '../data-attributes';
 import { mergeProps } from '../merge-props';
 import { useTransitionsSettled } from '../presence';
+import { useRegisteredId } from '../registered-id';
 import { type RenderProps, useRender } from '../render';
 import { getDisplacement, resist, SWIPE_IGNORE_ATTRIBUTE, type SwipeDirection } from '../swipe';
 import { isUnclaimedEscape } from '../top-layer';
@@ -76,9 +77,7 @@ export const Root = ({
 	const rootRef = useRef<HTMLDivElement | null>(null);
 	const gestureRef = useRef<Gesture | null>(null);
 
-	const titleId = useId();
-	const descriptionId = useId();
-	const [labels, setLabels] = useState({ description: 0, title: 0 });
+	const [titleId, setTitleId] = useRegisteredId();
 
 	const directions = Array.isArray(swipeDirection) ? swipeDirection : [swipeDirection];
 	const horizontal = directions.includes('left') || directions.includes('right');
@@ -244,20 +243,12 @@ export const Root = ({
 
 	// #endregion
 
-	const registerLabel = useCallback((part: 'description' | 'title') => {
-		setLabels((prev) => ({ ...prev, [part]: prev[part] + 1 }));
-		return () => {
-			setLabels((prev) => ({ ...prev, [part]: prev[part] - 1 }));
-		};
-	}, []);
-
 	const internalProps: HTMLAttributes<HTMLDivElement> = {
 		role: 'dialog',
 		tabIndex: 0,
 		inert: toast.limited || undefined,
 		'aria-modal': false,
-		'aria-labelledby': labels.title > 0 ? titleId : undefined,
-		'aria-describedby': labels.description > 0 ? descriptionId : undefined,
+		'aria-labelledby': titleId,
 		onKeyDown(event) {
 			if (isUnclaimedEscape(event.nativeEvent)) {
 				// keep Escape from closing a dialog hosting the toasts.
@@ -291,9 +282,7 @@ export const Root = ({
 		toast,
 		expanded,
 		behind: placement.index > 0,
-		titleId,
-		descriptionId,
-		registerLabel,
+		setTitleId,
 	};
 
 	return <RootContext value={ctx}>{element}</RootContext>;

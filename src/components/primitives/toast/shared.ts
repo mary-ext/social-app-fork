@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
 
+import type { SetRegisteredId } from '../registered-id';
 import type { ToastManager, ToastObject } from './manager';
 
 export type ToastPlacement = {
@@ -38,13 +39,7 @@ export type RootContextValue = {
 	toast: ToastObject;
 	expanded: boolean;
 	behind: boolean;
-	titleId: string;
-	descriptionId: string;
-	/**
-	 * @param part rendered label
-	 * @returns a function that unregisters the label
-	 */
-	registerLabel: (part: 'description' | 'title') => () => void;
+	setTitleId: SetRegisteredId;
 };
 
 export const RootContext = createContext<RootContextValue | null>(null);

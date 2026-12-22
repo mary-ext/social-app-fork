@@ -2,6 +2,7 @@ import { createContext, type RefObject, useContext } from 'react';
 
 import type { ChangeDetails } from '../change-details';
 import { PopupHandle, useRootOrEnclosing } from '../popup-handle';
+import type { SetRegisteredId } from '../registered-id';
 
 export type OpenChangeReason =
 	| 'escape-key'
@@ -115,20 +116,15 @@ export const useChecked = (): boolean => {
 	return checked;
 };
 
-export type GroupContextValue = {
-	labelId: string;
-	/** @returns a cleanup that unregisters the group's label */
-	registerLabel: () => () => void;
-};
-
-export const GroupContext = createContext<GroupContextValue | null>(null);
+/** registers the enclosing group's label. */
+export const GroupContext = createContext<SetRegisteredId | null>(null);
 GroupContext.displayName = 'MenuGroupContext';
 
 /**
- * @returns the enclosing group's label state
+ * @returns the enclosing group's label setter
  * @throws if called outside `Group`
  */
-export const useGroupContext = (): GroupContextValue => {
+export const useGroupContext = (): SetRegisteredId => {
 	const ctx = useContext(GroupContext);
 	if (ctx === null) {
 		throw new Error(`<Menu.GroupLabel> requires <Menu.Group>`);

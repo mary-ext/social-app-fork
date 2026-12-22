@@ -1,6 +1,6 @@
 'use no memo'; // composition props usually invalidate the generated wrapper caches
 
-import { type ReactNode, useCallback, useId, useRef, useState } from 'react';
+import { type ReactNode, useId, useRef, useState } from 'react';
 
 import { useControlled } from '#/lib/hooks/use-controlled';
 import { useNonReactiveCallback } from '#/lib/hooks/use-non-reactive-callback';
@@ -9,6 +9,7 @@ import { useScrollLock } from '#/lib/hooks/use-scroll-lock';
 import { createChangeDetails } from '../change-details';
 import { useAttachHandle } from '../popup-handle';
 import { usePresence } from '../presence';
+import { useRegisteredId } from '../registered-id';
 import {
 	type Handle,
 	type OpenChangeDetails,
@@ -56,7 +57,8 @@ export const Root = <Payload = void,>({
 
 	const [activeTrigger, setActiveTrigger] = useState<OpenChangeRequest['trigger'] | null>(null);
 	const [payload, setPayload] = useState<Payload | undefined>(undefined);
-	const [labels, setLabels] = useState({ description: 0, title: 0 });
+	const [titleId, setTitleId] = useRegisteredId();
+	const [descriptionId, setDescriptionId] = useRegisteredId();
 
 	const id = useId();
 	const popupId = `${id}popup`;
@@ -86,13 +88,6 @@ export const Root = <Payload = void,>({
 		return true;
 	});
 
-	const registerLabel = useCallback((part: 'description' | 'title') => {
-		setLabels((prev) => ({ ...prev, [part]: prev[part] + 1 }));
-		return () => {
-			setLabels((prev) => ({ ...prev, [part]: prev[part] - 1 }));
-		};
-	}, []);
-
 	useScrollLock(open);
 
 	const value: RootContextValue = {
@@ -101,16 +96,16 @@ export const Root = <Payload = void,>({
 		activeTrigger: activeTrigger?.element ?? null,
 		activeTriggerId: activeTrigger?.id ?? null,
 		popupId,
-		titleId: `${id}title`,
-		descriptionId: `${id}description`,
-		labels: { description: labels.description > 0, title: labels.title > 0 },
+		titleId,
+		descriptionId,
 		disablePointerDismissal,
 		viewportRef,
 		popupRef,
 		backdropRef,
 		returnFocusRef,
 		setOpen,
-		registerLabel,
+		setTitleId,
+		setDescriptionId,
 		onTransitionSettled,
 	};
 

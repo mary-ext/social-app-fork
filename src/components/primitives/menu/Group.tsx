@@ -1,10 +1,9 @@
 'use no memo'; // composition props usually invalidate the generated wrapper caches
 
-import { useId, useMemo, useState } from 'react';
-
 import { mergeProps } from '../merge-props';
+import { useRegisteredId } from '../registered-id';
 import { type RenderProps, useRender } from '../render';
-import { GroupContext, type GroupContextValue } from './shared';
+import { GroupContext } from './shared';
 
 export type GroupProps = RenderProps<'div'>;
 
@@ -15,31 +14,14 @@ export type GroupProps = RenderProps<'div'>;
  * @returns the group element; a `<div>` by default
  */
 export const Group = ({ render, ref, ...elementProps }: GroupProps) => {
-	const labelId = useId();
-	const [labelled, setLabelled] = useState(false);
-
-	const ctx = useMemo(
-		(): GroupContextValue => ({
-			labelId,
-			registerLabel() {
-				setLabelled(true);
-				return () => {
-					setLabelled(false);
-				};
-			},
-		}),
-		[labelId],
-	);
+	const [labelId, setLabelId] = useRegisteredId();
 
 	const element = useRender({
 		tag: 'div',
 		render,
 		refs: [ref],
-		props: mergeProps<'div'>(
-			{ role: 'group', 'aria-labelledby': labelled ? labelId : undefined },
-			elementProps,
-		),
+		props: mergeProps<'div'>({ role: 'group', 'aria-labelledby': labelId }, elementProps),
 	});
 
-	return <GroupContext value={ctx}>{element}</GroupContext>;
+	return <GroupContext value={setLabelId}>{element}</GroupContext>;
 };

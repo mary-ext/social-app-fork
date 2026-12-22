@@ -2,6 +2,7 @@ import { createContext, type RefObject, useContext } from 'react';
 
 import type { ChangeDetails } from '../change-details';
 import { PopupHandle, useHandleSelector } from '../popup-handle';
+import type { SetRegisteredId } from '../registered-id';
 
 /** `escape-key` includes platform close requests, such as Android back. */
 export type OpenChangeReason =
@@ -29,10 +30,10 @@ export type RootContextValue = {
 	activeTrigger: HTMLElement | null;
 	activeTriggerId: string | null;
 	popupId: string;
-	titleId: string;
-	descriptionId: string;
-	/** whether `Title` and `Description` are mounted. */
-	labels: { description: boolean; title: boolean };
+	/** id of the mounted `Title`, if any. */
+	titleId: string | undefined;
+	/** id of the mounted `Description`, if any. */
+	descriptionId: string | undefined;
 	disablePointerDismissal: boolean;
 	viewportRef: RefObject<HTMLDialogElement | null>;
 	popupRef: RefObject<HTMLDivElement | null>;
@@ -45,8 +46,8 @@ export type RootContextValue = {
 	 * @returns whether the change was accepted
 	 */
 	setOpen: (open: boolean, request: OpenChangeRequest) => boolean;
-	/** registers a rendered title or description; returns a cleanup. */
-	registerLabel: (part: 'description' | 'title') => () => void;
+	setTitleId: SetRegisteredId;
+	setDescriptionId: SetRegisteredId;
 	onTransitionSettled: (open: boolean) => void;
 };
 

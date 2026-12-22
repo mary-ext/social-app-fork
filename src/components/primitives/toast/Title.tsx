@@ -1,7 +1,8 @@
 'use no memo';
 
+import { useRegisterId } from '../registered-id';
 import { type RenderProps, useRender } from '../render';
-import { useLabel } from './use-label';
+import { useRootContext } from './shared';
 
 export type TitleProps = RenderProps<'h2'>;
 
@@ -12,14 +13,17 @@ export type TitleProps = RenderProps<'h2'>;
  * @returns an `<h2>` by default, or `null` for nullish, false, or empty-string content
  */
 export const Title = ({ render, ref, children, ...elementProps }: TitleProps) => {
-	const label = useLabel('title', children);
+	const { toast, setTitleId } = useRootContext();
+	const content = children ?? toast.title;
+	const present = content != null && content !== false && content !== '';
+	const id = useRegisterId(present ? setTitleId : undefined);
 
 	const element = useRender({
 		tag: 'h2',
 		render,
 		refs: [ref],
-		props: { ...elementProps, id: label.id, children: label.children },
+		props: { ...elementProps, id, children: content },
 	});
 
-	return label.present ? element : null;
+	return present ? element : null;
 };

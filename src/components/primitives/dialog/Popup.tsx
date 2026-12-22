@@ -52,8 +52,8 @@ export const Popup = ({ render, ref, initialFocus, finalFocus = true, ...element
 		role: 'dialog',
 		tabIndex: -1,
 		'aria-modal': true,
-		'aria-labelledby': ctx.labels.title ? ctx.titleId : undefined,
-		'aria-describedby': ctx.labels.description ? ctx.descriptionId : undefined,
+		'aria-labelledby': ctx.titleId,
+		'aria-describedby': ctx.descriptionId,
 	};
 
 	return useRender({

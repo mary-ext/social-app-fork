@@ -1,8 +1,7 @@
 'use no memo'; // composition props usually invalidate the generated wrapper caches
 
-import { useLayoutEffect } from 'react';
-
 import { mergeProps } from '../merge-props';
+import { useRegisterId } from '../registered-id';
 import { type RenderProps, useRender } from '../render';
 import { useGroupContext } from './shared';
 
@@ -15,14 +14,12 @@ export type GroupLabelProps = RenderProps<'div'>;
  * @returns the label element; a `<div>` by default
  */
 export const GroupLabel = ({ render, ref, ...elementProps }: GroupLabelProps) => {
-	const { labelId, registerLabel } = useGroupContext();
-
-	useLayoutEffect(registerLabel, [registerLabel]);
+	const id = useRegisterId(useGroupContext());
 
 	return useRender({
 		tag: 'div',
 		render,
 		refs: [ref],
-		props: mergeProps<'div'>({ id: labelId }, elementProps),
+		props: mergeProps<'div'>({ id }, elementProps),
 	});
 };
