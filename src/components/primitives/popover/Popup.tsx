@@ -44,12 +44,12 @@ export const Popup = ({
 		initial() {
 			const popup = popupRef.current;
 			if (popup && managesFocus) {
-				focusTarget(initialFocus, ctx.openMethod, () => getFirstTabbable(popup));
+				focusTarget(initialFocus, () => getFirstTabbable(popup));
 			}
 		},
 		final() {
 			if (managesFocus) {
-				focusTarget(finalFocus, ctx.closeMethodRef.current, () => ctx.activeTrigger);
+				focusTarget(finalFocus, () => ctx.activeTrigger);
 			}
 		},
 	});

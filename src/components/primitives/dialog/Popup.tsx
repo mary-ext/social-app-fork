@@ -40,10 +40,10 @@ export const Popup = ({ render, ref, initialFocus, finalFocus = true, ...element
 				return;
 			}
 			const target = initialFocus ?? ((type) => (type === 'touch' ? popup : true));
-			focusTarget(target, ctx.openMethod, () => getFirstTabbable(popup), { preventScroll: true });
+			focusTarget(target, () => getFirstTabbable(popup), { preventScroll: true });
 		},
 		final() {
-			focusTarget(finalFocus, ctx.closeMethodRef.current, () => findReturnFocus(ctx.returnFocusRef.current));
+			focusTarget(finalFocus, () => findReturnFocus(ctx.returnFocusRef.current));
 		},
 	});
 

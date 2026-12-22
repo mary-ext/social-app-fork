@@ -4,7 +4,7 @@ import { type HTMLAttributes, useRef } from 'react';
 
 import { useConstant } from '#/lib/hooks/use-constant';
 
-import { focusWithVisibility } from '../focus';
+import { focusWithModality } from '../focus';
 import { createTypeahead, getListItems, getListNavigationProps } from '../list-navigation';
 import { mergeProps } from '../merge-props';
 import { getOpenAttributes } from '../presence';
@@ -42,18 +42,11 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 				}
 			}
 			// `showModal()` may have already focused the popup with a focus ring.
-			focusWithVisibility(popup, {
-				preventScroll: true,
-				focusVisible: ctx.openMethodRef.current === 'keyboard',
-			});
+			focusWithModality(popup, { preventScroll: true });
 		},
 		final() {
-			const trigger = ctx.activeTrigger;
-			if (trigger) {
-				focusWithVisibility(trigger, {
-					preventScroll: true,
-					focusVisible: ctx.closeMethodRef.current === 'keyboard',
-				});
+			if (ctx.activeTrigger) {
+				focusWithModality(ctx.activeTrigger, { preventScroll: true });
 			}
 		},
 	});

@@ -1,6 +1,5 @@
 import { createContext, type RefObject, useContext } from 'react';
 
-import type { InteractionType } from '#/lib/browser/input-modality';
 import type { Timeout } from '#/lib/hooks/use-timeout';
 
 import type { ChangeDetails } from '../change-details';
@@ -22,8 +21,6 @@ export type OpenChangeRequest = {
 	event: Event;
 	/** trigger to anchor to; keeps the current one when omitted. */
 	trigger?: HTMLElement;
-	/** overrides the interaction type derived from `event`. */
-	method?: InteractionType;
 	/** for hover opens, the delay before a hover-driven close. */
 	hoverCloseDelay?: number;
 };
@@ -34,13 +31,11 @@ export type RootContextValue = {
 	/** effective modality for the current open reason. */
 	modal: boolean;
 	openReason: OpenChangeReason | null;
-	openMethod: InteractionType;
 	anchorName: string;
 	popupId: string;
 	activeTrigger: HTMLElement | null;
 	positionerRef: RefObject<HTMLDialogElement | null>;
 	popupRef: RefObject<HTMLDivElement | null>;
-	closeMethodRef: RefObject<InteractionType>;
 	/** records React-tree membership, including events from nested portals. */
 	markInside: (event: Event) => void;
 	/** shared hover timer; opening and closing cancel each other's pending work. */
@@ -99,7 +94,6 @@ const isUnchanged = (prev: RootContextValue, next: RootContextValue): boolean =>
 		prev.mounted === next.mounted &&
 		prev.modal === next.modal &&
 		prev.openReason === next.openReason &&
-		prev.openMethod === next.openMethod &&
 		prev.activeTrigger === next.activeTrigger
 	);
 };

@@ -6,7 +6,7 @@ import type { Typeahead } from '../list-navigation';
 
 export type OpenEntry = 'first' | 'last';
 
-export type OpenChangeRequest = {
+export type OpenRequest = {
 	method: InteractionType;
 	/** item to focus when opening without a selection. */
 	entry?: OpenEntry;
@@ -33,15 +33,13 @@ export type RootContextValue = {
 	triggerRef: RefObject<HTMLElement | null>;
 	positionerRef: RefObject<HTMLDialogElement | null>;
 	popupRef: RefObject<HTMLDivElement | null>;
-	/** input that last closed the select. */
-	closeMethodRef: RefObject<InteractionType>;
 	typeahead: Typeahead;
 	/**
 	 * @param open requested open state
-	 * @param request interaction details
+	 * @param request details of an opening interaction
 	 * @returns whether the change was accepted
 	 */
-	setOpen: (open: boolean, request: OpenChangeRequest) => boolean;
+	setOpen: (open: boolean, request?: OpenRequest) => boolean;
 	/** commits a value and closes the popup. */
 	select: (value: unknown) => void;
 	onTransitionSettled: (open: boolean) => void;

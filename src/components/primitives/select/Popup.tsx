@@ -2,7 +2,7 @@
 
 import type { HTMLAttributes } from 'react';
 
-import { focusWithVisibility } from '../focus';
+import { focusWithModality, focusWithVisibility } from '../focus';
 import { getListItems, getListNavigationProps } from '../list-navigation';
 import { mergeProps } from '../merge-props';
 import { getOpenAttributes } from '../presence';
@@ -48,10 +48,7 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 		final() {
 			const trigger = triggerRef.current;
 			if (trigger) {
-				focusWithVisibility(trigger, {
-					preventScroll: true,
-					focusVisible: ctx.closeMethodRef.current === 'keyboard',
-				});
+				focusWithModality(trigger, { preventScroll: true });
 			}
 		},
 	});
@@ -71,7 +68,7 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 					}
 					// prevent Escape from also closing an enclosing dialog.
 					event.preventDefault();
-					setOpen(false, { method: 'keyboard' });
+					setOpen(false);
 					return;
 				}
 				case 'Tab': {
@@ -79,7 +76,7 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 					if (event.shiftKey) {
 						event.preventDefault();
 					}
-					setOpen(false, { method: 'keyboard' });
+					setOpen(false);
 					return;
 				}
 			}

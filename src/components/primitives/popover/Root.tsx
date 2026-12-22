@@ -2,7 +2,6 @@
 
 import { type ReactNode, type RefObject, useEffect, useId, useRef, useState } from 'react';
 
-import { type InteractionType, resolveInteractionType } from '#/lib/browser/input-modality';
 import { useControlled } from '#/lib/hooks/use-controlled';
 import { useNonReactiveCallback } from '#/lib/hooks/use-non-reactive-callback';
 import { useScrollLock } from '#/lib/hooks/use-scroll-lock';
@@ -66,7 +65,6 @@ export const Root = ({
 	const { mounted, onTransitionSettled } = usePresence(open, onOpenChangeComplete);
 
 	const [openReason, setOpenReason] = useState<OpenChangeReason | null>(null);
-	const [openMethod, setOpenMethod] = useState<InteractionType>('');
 	const [activeTrigger, setActiveTrigger] = useState<HTMLElement | null>(null);
 	const modal = modalProp && openReason !== 'trigger-hover';
 
@@ -76,7 +74,6 @@ export const Root = ({
 
 	const positionerRef = useRef<HTMLDialogElement | null>(null);
 	const popupRef = useRef<HTMLDivElement | null>(null);
-	const closeMethodRef = useRef<InteractionType>('');
 	const hoverCloseDelayRef = useRef(0);
 	const insideEventRef = useRef<Event | null>(null);
 	const stickUntilRef = useRef(0);
@@ -98,18 +95,14 @@ export const Root = ({
 			return false;
 		}
 
-		const method = request.method ?? resolveInteractionType(request.event);
 		if (next) {
 			setOpenReason(request.reason);
-			setOpenMethod(method);
 			if (request.trigger) {
 				setActiveTrigger(request.trigger);
 			}
 			stickUntilRef.current =
 				request.reason === 'trigger-hover' ? performance.now() + PATIENT_CLICK_THRESHOLD : 0;
 			hoverCloseDelayRef.current = request.hoverCloseDelay ?? 0;
-		} else {
-			closeMethodRef.current = method;
 		}
 		setOpenState(next);
 		return true;
@@ -185,13 +178,11 @@ export const Root = ({
 		mounted,
 		modal,
 		openReason,
-		openMethod,
 		anchorName,
 		popupId,
 		activeTrigger,
 		positionerRef,
 		popupRef,
-		closeMethodRef,
 		markInside,
 		timeout,
 		setOpen,

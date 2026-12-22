@@ -1,8 +1,8 @@
 'use no memo'; // composition props usually invalidate the generated wrapper caches
 
-import { type HTMLAttributes, type Ref, useCallback, useRef, useState } from 'react';
+import { type HTMLAttributes, type Ref, useCallback, useState } from 'react';
 
-import { type InteractionType, isMouseLike, toInteractionType } from '#/lib/browser/input-modality';
+import { isMouseLike } from '#/lib/browser/input-modality';
 
 import { useAnchorName } from '../anchored-popup';
 import { dataAttributes } from '../data-attributes';
@@ -45,7 +45,6 @@ export const Trigger = ({
 }: TriggerProps) => {
 	const ctx = useTriggerRootContext(handle);
 	const [element, setElement] = useState<HTMLElement | null>(null);
-	const pointerTypeRef = useRef<InteractionType>('');
 
 	const active = element !== null && element === ctx?.activeTrigger;
 	const open = !!ctx?.open && active;
@@ -75,16 +74,11 @@ export const Trigger = ({
 
 		if (!disabled) {
 			pressProps = {
-				onPointerDown(event) {
-					pointerTypeRef.current = toInteractionType(event.pointerType);
-				},
 				onClick(event) {
-					const method = event.detail === 0 ? 'keyboard' : pointerTypeRef.current || 'mouse';
 					setOpen(!ctx.open, {
 						reason: 'trigger-press',
 						event: event.nativeEvent,
 						trigger: event.currentTarget,
-						method,
 					});
 				},
 			};
@@ -137,7 +131,6 @@ export const Trigger = ({
 			getTriggerAttributes(open),
 			dataAttributes({ disabled }),
 			ariaProps,
-			// oxlint-disable-next-line react/refs -- the handlers only read refs when events fire
 			pressProps,
 			hoverProps,
 			elementProps,

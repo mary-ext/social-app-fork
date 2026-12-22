@@ -1,8 +1,6 @@
 'use no memo'; // composition props usually invalidate the generated wrapper caches
 
-import { type HTMLAttributes, type Ref, useId, useRef } from 'react';
-
-import { type InteractionType, toInteractionType } from '#/lib/browser/input-modality';
+import { type HTMLAttributes, type Ref, useId } from 'react';
 
 import { dataAttributes } from '../data-attributes';
 import { mergeProps } from '../merge-props';
@@ -35,7 +33,6 @@ export const Trigger = <Payload = void,>({
 	...elementProps
 }: TriggerProps<Payload>) => {
 	const id = useId();
-	const pointerTypeRef = useRef<InteractionType>('');
 	const { attached, controls, getRoot } = useTriggerRoot(handle, id);
 
 	const open = controls !== null;
@@ -47,17 +44,12 @@ export const Trigger = <Payload = void,>({
 		triggerProps['aria-controls'] = controls ?? undefined;
 
 		if (!disabled) {
-			triggerProps.onPointerDown = (event) => {
-				pointerTypeRef.current = toInteractionType(event.pointerType);
-			};
 			triggerProps.onClick = (event) => {
-				const method = event.detail === 0 ? 'keyboard' : pointerTypeRef.current || 'mouse';
 				getRoot()?.setOpen(true, {
 					reason: 'trigger-press',
 					event: event.nativeEvent,
 					trigger: { element: event.currentTarget, id },
 					payload,
-					method,
 				});
 			};
 		}
@@ -70,7 +62,6 @@ export const Trigger = <Payload = void,>({
 		props: mergeProps<'button'>(
 			getTriggerAttributes(open),
 			dataAttributes({ disabled }),
-			// oxlint-disable-next-line react/refs -- the handlers only read refs when events fire
 			triggerProps,
 			elementProps,
 		),

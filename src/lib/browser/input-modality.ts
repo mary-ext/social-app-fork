@@ -33,31 +33,6 @@ export const toInteractionType = (pointerType: string): InteractionType => {
 };
 
 /**
- * @param event event that triggered an interaction
- * @returns the input that produced it, or `''` if unknown
- */
-export const getInteractionType = (event: Event): InteractionType => {
-	if (event instanceof KeyboardEvent) {
-		return 'keyboard';
-	}
-	// keyboard activation dispatches a click without a press.
-	if (event.type === 'click' && event instanceof MouseEvent && event.detail === 0) {
-		return 'keyboard';
-	}
-	if (event instanceof PointerEvent && event.pointerType !== '') {
-		return toInteractionType(event.pointerType);
-	}
-	// desktop Firefox leaves `TouchEvent` undefined.
-	if (typeof TouchEvent !== 'undefined' && event instanceof TouchEvent) {
-		return 'touch';
-	}
-	if (event instanceof MouseEvent) {
-		return 'mouse';
-	}
-	return '';
-};
-
-/**
  * @param event pointer event to classify
  * @returns whether the pointer is a mouse or pen
  */
@@ -137,17 +112,6 @@ const subscribe = (listener: () => void) => {
  */
 export const getInputModality = (): InputModality => {
 	return modality;
-};
-
-/**
- * classifies interactions whose events may lack input information, such as imperative calls or native
- * dismissals.
- *
- * @param event event that triggered an interaction
- * @returns the event's input type, falling back to {@link getInputModality} if unknown
- */
-export const resolveInteractionType = (event: Event): InputModality => {
-	return getInteractionType(event) || getInputModality();
 };
 
 /** starts input tracking and mirrors pointer modality onto `<html>` for input-aware styles */

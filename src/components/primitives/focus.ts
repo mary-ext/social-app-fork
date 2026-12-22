@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 
-import type { InteractionType } from '#/lib/browser/input-modality';
+import { getInputModality, type InputModality } from '#/lib/browser/input-modality';
 
 /**
  * where focus moves when the popup opens or closes.
@@ -14,7 +14,7 @@ import type { InteractionType } from '#/lib/browser/input-modality';
 export type FocusTarget =
 	| boolean
 	| RefObject<HTMLElement | null>
-	| ((type: InteractionType) => boolean | HTMLElement | null | void);
+	| ((type: InputModality) => boolean | HTMLElement | null | void);
 
 const CANDIDATES = [
 	'a[href]',
@@ -97,29 +97,36 @@ export const focusWithVisibility = (
 };
 
 /**
+ * sets focus, showing a focus ring only while the keyboard is in use.
+ *
+ * @param el element to focus
+ * @param options focus options
+ */
+export const focusWithModality = (el: HTMLElement, options?: FocusOptions): void => {
+	focusWithVisibility(el, { ...options, focusVisible: getInputModality() === 'keyboard' });
+};
+
+/**
  * applies {@link FocusTarget}, showing a focus ring only for keyboard input.
  *
  * @param target focus target option
- * @param type interaction type that opened or closed the popup
  * @param getDefault resolves the default target; `null` leaves focus unchanged
  * @param options additional focus options
  */
 export const focusTarget = (
 	target: FocusTarget,
-	type: InteractionType,
 	getDefault: () => HTMLElement | null,
-	options?: Omit<FocusOptions, 'focusVisible'>,
+	options?: FocusOptions,
 ): void => {
-	const el = resolveFocusTarget(target, type, getDefault);
+	const el = resolveFocusTarget(target, getDefault);
 	// programmatic focus can inherit an editable field's focus ring.
 	if (el) {
-		focusWithVisibility(el, { ...options, focusVisible: type === 'keyboard' });
+		focusWithModality(el, options);
 	}
 };
 
 const resolveFocusTarget = (
 	target: FocusTarget,
-	type: InteractionType,
 	getDefault: () => HTMLElement | null,
 ): HTMLElement | null => {
 	if (typeof target === 'boolean') {
@@ -129,7 +136,7 @@ const resolveFocusTarget = (
 		return target.current ?? getDefault();
 	}
 
-	const result = target(type);
+	const result = target(getInputModality());
 	if (result === true || result === null) {
 		return getDefault();
 	}

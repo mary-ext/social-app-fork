@@ -11,7 +11,7 @@ import { isWithinPopup, listenForOutsideClick } from '../anchored-popup';
 import { createTypeahead } from '../list-navigation';
 import { usePresence } from '../presence';
 import {
-	type OpenChangeRequest,
+	type OpenRequest,
 	type OpenEntry,
 	RootContext,
 	type RootContextValue,
@@ -49,7 +49,6 @@ export const Root = <Value,>({
 
 	const [openMethod, setOpenMethod] = useState<InteractionType>('');
 	const [openEntry, setOpenEntry] = useState<OpenEntry>();
-	const closeMethodRef = useRef<InteractionType>('');
 
 	const { mounted, onTransitionSettled } = usePresence(open, undefined);
 
@@ -61,17 +60,14 @@ export const Root = <Value,>({
 	const popupRef = useRef<HTMLDivElement | null>(null);
 	const typeahead = useConstant(createTypeahead);
 
-	const setOpen = useNonReactiveCallback((next: boolean, request: OpenChangeRequest) => {
+	const setOpen = useNonReactiveCallback((next: boolean, request?: OpenRequest) => {
 		if (next === open || (next && disabled)) {
 			return false;
 		}
 
-		const method = request.method || getInputModality();
 		if (next) {
-			setOpenMethod(method);
-			setOpenEntry(request.entry);
-		} else {
-			closeMethodRef.current = method;
+			setOpenMethod(request?.method || getInputModality());
+			setOpenEntry(request?.entry);
 		}
 		setOpenState(next);
 		return true;
@@ -85,7 +81,7 @@ export const Root = <Value,>({
 			// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- items carry `Root`'s `Value`; context erases it
 			onValueChange(next as Value);
 		}
-		setOpen(false, { method: '' });
+		setOpen(false);
 	});
 
 	useEffect(() => {
@@ -99,7 +95,7 @@ export const Root = <Value,>({
 			isInside: ({ target }) =>
 				(target instanceof Node && !!triggerRef.current?.contains(target)) ||
 				isWithinPopup(positionerRef.current, target),
-			onOutside: () => setOpen(false, { method: '' }),
+			onOutside: () => setOpen(false),
 			dismissTouchOnContact: false,
 		});
 		return () => controller.abort();
@@ -130,7 +126,6 @@ export const Root = <Value,>({
 			triggerRef,
 			positionerRef,
 			popupRef,
-			closeMethodRef,
 			typeahead,
 			setOpen,
 			select,

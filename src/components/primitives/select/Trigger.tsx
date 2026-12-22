@@ -2,8 +2,6 @@
 
 import type { HTMLAttributes, Ref } from 'react';
 
-import { toInteractionType } from '#/lib/browser/input-modality';
-
 import { useAnchorName } from '../anchored-popup';
 import { dataAttributes } from '../data-attributes';
 import { isTypeaheadKey } from '../list-navigation';
@@ -55,8 +53,8 @@ export const Trigger = ({ render, ref, ...elementProps }: TriggerProps) => {
 		onArrowOpen(_event, entry) {
 			setOpen(true, { method: 'keyboard', entry });
 		},
-		onOutsideRelease(event) {
-			setOpen(false, { method: toInteractionType(event.pointerType) });
+		onOutsideRelease() {
+			setOpen(false);
 		},
 	});
 

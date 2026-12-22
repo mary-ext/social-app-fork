@@ -1,7 +1,5 @@
 import { createContext, type RefObject, useContext } from 'react';
 
-import type { InteractionType } from '#/lib/browser/input-modality';
-
 import type { ChangeDetails } from '../change-details';
 import { HandleStore } from '../handle-store';
 
@@ -23,14 +21,11 @@ export type OpenChangeRequest = {
 	trigger?: { element: HTMLElement; id: string };
 	/** payload exposed to the root's render function; replaces the previous one on open. */
 	payload?: unknown;
-	/** overrides the interaction type derived from `event`. */
-	method?: InteractionType;
 };
 
 export type RootContextValue = {
 	open: boolean;
 	mounted: boolean;
-	openMethod: InteractionType;
 	activeTrigger: HTMLElement | null;
 	activeTriggerId: string | null;
 	popupId: string;
@@ -42,7 +37,6 @@ export type RootContextValue = {
 	viewportRef: RefObject<HTMLDialogElement | null>;
 	popupRef: RefObject<HTMLDivElement | null>;
 	backdropRef: RefObject<HTMLDivElement | null>;
-	closeMethodRef: RefObject<InteractionType>;
 	/** focus-return candidates captured before opening. */
 	returnFocusRef: RefObject<HTMLElement[]>;
 	/**

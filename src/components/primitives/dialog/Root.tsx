@@ -2,7 +2,6 @@
 
 import { type ReactNode, useCallback, useId, useRef, useState } from 'react';
 
-import { type InteractionType, resolveInteractionType } from '#/lib/browser/input-modality';
 import { useControlled } from '#/lib/hooks/use-controlled';
 import { useNonReactiveCallback } from '#/lib/hooks/use-non-reactive-callback';
 import { useScrollLock } from '#/lib/hooks/use-scroll-lock';
@@ -57,7 +56,6 @@ export const Root = <Payload = void,>({
 
 	const { mounted, onTransitionSettled } = usePresence(open, onOpenChangeComplete);
 
-	const [openMethod, setOpenMethod] = useState<InteractionType>('');
 	const [activeTrigger, setActiveTrigger] = useState<OpenChangeRequest['trigger'] | null>(null);
 	const [payload, setPayload] = useState<Payload | undefined>(undefined);
 	const [labels, setLabels] = useState({ description: 0, title: 0 });
@@ -68,7 +66,6 @@ export const Root = <Payload = void,>({
 	const viewportRef = useRef<HTMLDialogElement | null>(null);
 	const popupRef = useRef<HTMLDivElement | null>(null);
 	const backdropRef = useRef<HTMLDivElement | null>(null);
-	const closeMethodRef = useRef<InteractionType>('');
 	const returnFocusRef = useRef<HTMLElement[]>([]);
 
 	const setOpen = useNonReactiveCallback((next: boolean, request: OpenChangeRequest) => {
@@ -82,14 +79,10 @@ export const Root = <Payload = void,>({
 			return false;
 		}
 
-		const method = request.method ?? resolveInteractionType(request.event);
 		if (next) {
-			setOpenMethod(method);
 			setActiveTrigger(request.trigger ?? null);
 			// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- handles and triggers share the root's `Payload`
 			setPayload(() => request.payload as Payload | undefined);
-		} else {
-			closeMethodRef.current = method;
 		}
 		setOpenState(next);
 		return true;
@@ -107,7 +100,6 @@ export const Root = <Payload = void,>({
 	const value: RootContextValue = {
 		open,
 		mounted,
-		openMethod,
 		activeTrigger: activeTrigger?.element ?? null,
 		activeTriggerId: activeTrigger?.id ?? null,
 		popupId,
@@ -118,7 +110,6 @@ export const Root = <Payload = void,>({
 		viewportRef,
 		popupRef,
 		backdropRef,
-		closeMethodRef,
 		returnFocusRef,
 		setOpen,
 		registerLabel,
