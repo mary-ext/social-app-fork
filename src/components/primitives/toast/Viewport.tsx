@@ -138,6 +138,10 @@ export const Viewport = ({ render, ref, ...elementProps }: ViewportProps) => {
 			}
 		},
 		onFocus(event) {
+			const previous = event.relatedTarget;
+			if (previous instanceof HTMLElement && !event.currentTarget.contains(previous)) {
+				manager.setReturnFocus(previous);
+			}
 			if (event.target.matches(':focus-visible')) {
 				setFocused(true);
 			}
@@ -145,6 +149,10 @@ export const Viewport = ({ render, ref, ...elementProps }: ViewportProps) => {
 		onBlur(event) {
 			if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) {
 				setFocused(false);
+				// window blur keeps the toast active; only a real exit makes the target stale.
+				if (!event.currentTarget.contains(document.activeElement)) {
+					manager.setReturnFocus(undefined);
+				}
 			}
 		},
 		style: {

@@ -2,6 +2,8 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
 import { SimpleEventEmitter } from '@mary-ext/simple-event-emitter';
 
+import { getInputModality } from '#/lib/browser/input-modality';
+
 // #region types
 
 export type ToastObject<Data extends object = object> = {
@@ -230,10 +232,17 @@ export class ToastManager<Data extends object = object> {
 		if (!el) {
 			return false;
 		}
-		const active = document.activeElement;
-		this.#returnFocusTarget = active instanceof HTMLElement ? new WeakRef(active) : undefined;
 		el.focus({ preventScroll: true });
 		return true;
+	}
+
+	/**
+	 * remembers where focus was before entering the stack.
+	 *
+	 * @param el element to focus once the stack no longer needs focus, or `undefined` to forget it
+	 */
+	setReturnFocus(el: HTMLElement | undefined): void {
+		this.#returnFocusTarget = el && new WeakRef(el);
 	}
 
 	// #endregion
@@ -316,12 +325,13 @@ export class ToastManager<Data extends object = object> {
 		const candidates = [...this.#toasts.slice(0, index).reverse(), ...this.#toasts.slice(index + 1)];
 		const next = candidates.find((toast) => toast.transitionStatus !== 'ending' && !toast.limited);
 		const el = next && this.#elements.get(next.id);
-		if (el) {
+		const target = this.#returnFocusTarget?.deref();
+		// pointer users did not mean to enter the stack; send them back even while other toasts remain.
+		if (el && (!target?.isConnected || getInputModality() === 'keyboard')) {
 			// a toast promoted from the limited set is still inert until the next render.
 			el.inert = false;
 			el.focus();
 		} else {
-			const target = this.#returnFocusTarget?.deref();
 			this.#returnFocusTarget = undefined;
 			target?.focus({ preventScroll: true });
 		}
