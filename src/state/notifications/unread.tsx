@@ -123,7 +123,8 @@ export function Provider({ children }: PropsWithChildren<{}>) {
 				return;
 			}
 
-			if (isFetchingRef.current) {
+			// wait for moderation, so notifications the list hides are never counted. a new count starts once it loads
+			if (!moderationOpts || isFetchingRef.current) {
 				return;
 			}
 
