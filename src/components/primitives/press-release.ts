@@ -1,6 +1,6 @@
 import { type HTMLAttributes, type RefObject, useRef } from 'react';
 
-import { type InteractionType, toInteractionType } from '#/lib/browser/input-modality';
+import { getInputModality, type InputModality } from '#/lib/browser/input-modality';
 
 import { isWithinPopup } from './anchored-popup';
 import { getListItems } from './list-navigation';
@@ -97,7 +97,7 @@ export type ListTriggerPressOptions = {
 	 * @param event source event
 	 * @param method input type
 	 */
-	onPress: (event: Event, method: InteractionType) => void;
+	onPress: (event: Event, method: InputModality) => void;
 	/**
 	 * requests opening with Up or Down.
 	 *
@@ -126,16 +126,14 @@ export const useListTriggerPress = ({
 	onArrowOpen,
 	onOutsideRelease,
 }: ListTriggerPressOptions): HTMLAttributes<HTMLElement> => {
-	const pointerTypeRef = useRef<InteractionType>('');
 	const pressToggledRef = useRef(false);
 
 	return {
-		onPointerDown(event) {
-			pointerTypeRef.current = toInteractionType(event.pointerType);
+		onPointerDown() {
 			pressToggledRef.current = false;
 		},
 		onMouseDown(event) {
-			if (event.button !== 0 || pointerTypeRef.current === 'touch') {
+			if (event.button !== 0 || getInputModality() === 'touch') {
 				return;
 			}
 			// preventing mousedown would cancel a native drag, so draggable triggers open on click.
@@ -146,7 +144,7 @@ export const useListTriggerPress = ({
 			event.preventDefault();
 			pressToggledRef.current = true;
 
-			onPress(event.nativeEvent, pointerTypeRef.current || 'mouse');
+			onPress(event.nativeEvent, getInputModality());
 			if (!open && positionerRef) {
 				listenForRelease(event.nativeEvent, {
 					trigger: event.currentTarget,
@@ -162,7 +160,7 @@ export const useListTriggerPress = ({
 				pressToggledRef.current = false;
 				return;
 			}
-			onPress(event.nativeEvent, keyboard ? 'keyboard' : pointerTypeRef.current || 'mouse');
+			onPress(event.nativeEvent, keyboard ? 'keyboard' : getInputModality());
 		},
 		onKeyDown(event) {
 			if (!open && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {

@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react';
 
-import { getInputModality, type InteractionType } from '#/lib/browser/input-modality';
+import type { InputModality } from '#/lib/browser/input-modality';
 import { useConstant } from '#/lib/hooks/use-constant';
 import { useNonReactiveCallback } from '#/lib/hooks/use-non-reactive-callback';
 import { useScrollLock } from '#/lib/hooks/use-scroll-lock';
@@ -47,7 +47,7 @@ export const Root = <Value,>({
 	// oxlint-disable-next-line react/hook-use-state -- `setOpen` wraps the setter with the open request
 	const [open, setOpenState] = useState(false);
 
-	const [openMethod, setOpenMethod] = useState<InteractionType>('');
+	const [openMethod, setOpenMethod] = useState<InputModality | null>(null);
 	const [openEntry, setOpenEntry] = useState<OpenEntry>();
 
 	const { mounted, onTransitionSettled } = usePresence(open, undefined);
@@ -65,9 +65,9 @@ export const Root = <Value,>({
 			return false;
 		}
 
-		if (next) {
-			setOpenMethod(request?.method || getInputModality());
-			setOpenEntry(request?.entry);
+		if (request) {
+			setOpenMethod(request.method);
+			setOpenEntry(request.entry);
 		}
 		setOpenState(next);
 		return true;

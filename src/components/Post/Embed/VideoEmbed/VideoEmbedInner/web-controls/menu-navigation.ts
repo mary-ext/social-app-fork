@@ -1,6 +1,6 @@
 import { type RefObject, useEffect } from 'react';
 
-import { type InputModality, type InteractionType, useInputModality } from '#/lib/browser/input-modality';
+import { type InputModality, useInputModality } from '#/lib/browser/input-modality';
 import { useConstant } from '#/lib/hooks/use-constant';
 
 import { getListItems, getListNavigationProps, listItemProps } from '#/components/primitives/list-navigation';
@@ -45,7 +45,7 @@ export const menuRowProps = (active: boolean) => ({
  * @param openType how the popup was opened
  * @returns the entry row for keyboard opens, otherwise the panel
  */
-export const menuInitialFocus = (panel: HTMLElement | null, openType: InteractionType) => {
+export const menuInitialFocus = (panel: HTMLElement | null, openType: InputModality) => {
 	if (openType !== 'keyboard') {
 		return panel;
 	}

@@ -48,7 +48,7 @@ export const Trigger = ({ render, ref, ...elementProps }: TriggerProps) => {
 		open,
 		positionerRef: ctx.positionerRef,
 		onPress(_event, method) {
-			setOpen(!open, { method });
+			setOpen(!open, open ? undefined : { method });
 		},
 		onArrowOpen(_event, entry) {
 			setOpen(true, { method: 'keyboard', entry });

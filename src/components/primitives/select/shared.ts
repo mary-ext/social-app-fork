@@ -1,13 +1,13 @@
 import { createContext, type RefObject, useContext } from 'react';
 
-import type { InteractionType } from '#/lib/browser/input-modality';
+import type { InputModality } from '#/lib/browser/input-modality';
 
 import type { Typeahead } from '../list-navigation';
 
 export type OpenEntry = 'first' | 'last';
 
 export type OpenRequest = {
-	method: InteractionType;
+	method: InputModality;
 	/** item to focus when opening without a selection. */
 	entry?: OpenEntry;
 };
@@ -25,7 +25,8 @@ export type RootContextValue = {
 	items: readonly SelectItem<unknown>[] | undefined;
 	selectedItem: SelectItem<unknown> | undefined;
 	placeholder: boolean;
-	openMethod: InteractionType;
+	/** input that last opened the select. */
+	openMethod: InputModality | null;
 	openEntry: OpenEntry | undefined;
 	anchorName: string;
 	triggerId: string;
@@ -36,7 +37,7 @@ export type RootContextValue = {
 	typeahead: Typeahead;
 	/**
 	 * @param open requested open state
-	 * @param request details of an opening interaction
+	 * @param request details of the opening interaction; omitted on close
 	 * @returns whether the change was accepted
 	 */
 	setOpen: (open: boolean, request?: OpenRequest) => boolean;
