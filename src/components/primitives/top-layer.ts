@@ -155,7 +155,9 @@ export const useModalFocus = (
  * @returns whether the event is an Escape press that no other handler has claimed
  */
 export const isUnclaimedEscape = (event: KeyboardEvent): boolean => {
-	return event.key === 'Escape' && !event.isComposing && !event.defaultPrevented;
+	// Safari ends composition before the keydown that canceled it, leaving only the legacy key code.
+	const composing = event.isComposing || event.keyCode === 229;
+	return event.key === 'Escape' && !composing && !event.defaultPrevented;
 };
 
 const closeVerdicts = new WeakMap<HTMLDialogElement, boolean>();
