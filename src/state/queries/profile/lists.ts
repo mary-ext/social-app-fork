@@ -1,15 +1,11 @@
 import type { AppBskyGraphGetLists } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderateList,
-	ModerationCauseType,
-} from '@atcute/bluesky-moderation';
+import { moderateList, shouldFilter } from '@atcute/bluesky-moderation';
 import { ok } from '@atcute/client';
 import type { Did } from '@atcute/lexicons';
 
 import { type InfiniteData, type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
 
+import { withoutMutes } from '#/lib/moderation/causes';
 import { STALE } from '#/lib/query/const';
 
 import { useModerationOpts } from '#/state/moderation/moderation-opts';
@@ -50,9 +46,7 @@ export function useProfileListsQuery(did: Did) {
 						...page,
 						lists: page.lists.filter((list) => {
 							const decision = moderateList(list, moderationOpts!);
-							return !getDisplayRestrictions(decision, DisplayContext.ContentList).filters.some(
-								(cause) => cause.type !== ModerationCauseType.MutedPermanent,
-							);
+							return !shouldFilter(withoutMutes(decision), 'content');
 						}),
 					};
 				}),

@@ -1,16 +1,12 @@
 import type { AppBskyActorDefs, AppBskyFeedDefs } from '@atcute/bluesky';
 import {
-	DisplayContext,
-	getDisplayRestrictions,
 	moderatePost,
 	moderateProfile,
-	type ModerationDecision,
-	type ModerationOptions,
+	type ModerationContext,
+	shouldFilter,
 } from '@atcute/bluesky-moderation';
 
-import { getPostRecord } from '#/lib/api/record-casts';
 import { labelIsHideableOffense } from '#/lib/moderation/causes';
-import { hasMutedWord } from '#/lib/moderation/muted-words';
 import { isNonEmpty, type NotificationView } from '#/lib/notifications/types';
 
 // actors loaded with "show more" come from `getProfiles`, which returns detailed views
@@ -19,7 +15,7 @@ type PostView = AppBskyFeedDefs.PostView;
 
 export interface NotificationModerationArgs {
 	/** when unset, only rules that don't need preferences apply (hideable offenses, hidden replies). */
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 	/** replies the viewer has hidden with a threadgate. */
 	hiddenReplyUris: ReadonlySet<string>;
 }
@@ -95,7 +91,7 @@ export const moderateNotification = (
 			if (notification.type === 'reply' && hiddenReplyUris.has(notification.post.uri)) {
 				return undefined;
 			}
-			if (moderationOpts && isFiltered(moderatePost(notification.post, moderationOpts))) {
+			if (moderationOpts && shouldFilter(moderatePost(notification.post, moderationOpts), 'content')) {
 				return undefined;
 			}
 			return notification;
@@ -110,39 +106,27 @@ export const moderateNotification = (
  * @param moderationOpts active moderation options
  * @returns whether the actor is left out of notification lists
  */
-export const isActorHidden = (actor: ProfileView, moderationOpts: ModerationOptions | undefined): boolean => {
+export const isActorHidden = (actor: ProfileView, moderationOpts: ModerationContext | undefined): boolean => {
 	if (actor.labels?.some((label) => labelIsHideableOffense(label))) {
 		return true;
 	}
 	if (!moderationOpts || actor.viewer?.following) {
 		return false;
 	}
-	return isFiltered(moderateProfile(actor, moderationOpts));
+	return shouldFilter(moderateProfile(actor, moderationOpts), 'content');
 };
 
 /** subscribed posts are someone else's content, so muted words and the post's own labels apply too. */
-const isSubscribedPostHidden = (post: PostView, moderationOpts: ModerationOptions | undefined): boolean => {
+const isSubscribedPostHidden = (post: PostView, moderationOpts: ModerationContext | undefined): boolean => {
 	if (!moderationOpts) {
 		return false;
 	}
-	const record = getPostRecord(post);
-	if (
-		hasMutedWord({
-			keywordFilters: moderationOpts.prefs.keywordFilters ?? [],
-			text: record.text,
-			facets: record.facets,
-			outlineTags: record.tags,
-			actor: post.author,
-		})
-	) {
+	const decision = moderatePost(post, moderationOpts);
+	if (decision.some((cause) => cause.type === 'muted-keyword')) {
 		return true;
 	}
 	if (post.author.viewer?.following) {
 		return false;
 	}
-	return isFiltered(moderatePost(post, moderationOpts));
-};
-
-const isFiltered = (decision: ModerationDecision): boolean => {
-	return getDisplayRestrictions(decision, DisplayContext.ContentList).filters.length > 0;
+	return shouldFilter(decision, 'content');
 };

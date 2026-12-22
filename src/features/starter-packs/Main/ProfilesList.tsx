@@ -1,5 +1,5 @@
 import type { AppBskyGraphDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import type { ResourceUri } from '@atcute/lexicons';
 import { parseCanonicalResourceUri } from '@atcute/lexicons/syntax';
 
@@ -30,7 +30,7 @@ function keyExtractor(item: AppBskyGraphDefs.ListItemView) {
 
 interface ProfilesListProps {
 	listUri: ResourceUri;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 }
 
 export function ProfilesList({ listUri, moderationOpts }: ProfilesListProps) {

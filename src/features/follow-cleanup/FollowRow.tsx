@@ -1,4 +1,4 @@
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import type { Did } from '@atcute/lexicons';
 
 import { useClaimedHandleQuery } from '#/state/queries/identity/claimed-handle';
@@ -36,7 +36,7 @@ export const FollowRow = ({
 }: {
 	follow: FlaggedFollow;
 	isUnfollowing: boolean;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	onToggle: (did: Did) => void;
 	selected: boolean;
 }) => {

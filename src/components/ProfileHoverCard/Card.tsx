@@ -1,14 +1,13 @@
 import type { AnyProfileView, AppBskyActorDefs } from '@atcute/bluesky';
 import {
-	DisplayContext,
-	getDisplayRestrictions,
+	getBadgeKey,
 	moderateProfile,
-	type ModerationOptions,
+	type ModerationContext,
+	resolveProfile,
 } from '@atcute/bluesky-moderation';
 import type { ActorIdentifier } from '@atcute/lexicons';
 
 import { cleanError } from '#/lib/errors';
-import { getModerationCauseKey } from '#/lib/moderation/causes';
 import { profileTarget } from '#/lib/routes/targets';
 
 import { useProfileShadow } from '#/state/cache/profile-shadow';
@@ -106,7 +105,7 @@ function Inner({
 }: {
 	/** detailed profile, once loaded; detail-only content is left out until then. */
 	detailed: AppBskyActorDefs.ProfileViewDetailed | undefined;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AnyProfileView;
 }) {
 	const { currentAccount } = useSession();
@@ -129,7 +128,7 @@ function Inner({
 				<Link className={css.avatarLink} label={m['common.profile.action.view']()} to={target}>
 					<UserAvatar
 						avatar={profile.avatar}
-						moderation={getDisplayRestrictions(moderation, DisplayContext.ProfileMedia)}
+						moderation={resolveProfile(moderation, 'view').media}
 						size={64}
 						type={isLabeler ? 'labeler' : 'user'}
 					/>
@@ -176,16 +175,15 @@ function Inner({
 
 			{isBlockedUser ? (
 				<div className={css.pills}>
-					{getDisplayRestrictions(moderation, DisplayContext.ProfileView).alerts.map((cause) => (
-						<Pills.Label cause={cause} disableDetailsDialog key={getModerationCauseKey(cause)} size="lg" />
+					{resolveProfile(moderation, 'view').alerts.map((cause) => (
+						<Pills.Label cause={cause} disableDetailsDialog key={getBadgeKey(cause)} size="lg" />
 					))}
 				</div>
 			) : (
 				<>
 					{detailed && <StatsRow profile={detailed} />}
 
-					{description &&
-					getDisplayRestrictions(moderation, DisplayContext.ProfileView).blurs.length === 0 ? (
+					{description && resolveProfile(moderation, 'view').cover === null ? (
 						<div className={css.description}>
 							<RichText disableHoverCards numberOfLines={8} value={description} />
 						</div>

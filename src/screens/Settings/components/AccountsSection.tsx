@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { AppBskyActorDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { profileTarget } from '#/lib/routes/targets';
 
@@ -69,7 +69,7 @@ function CurrentAccountRow({
 	moderationOpts,
 	profile,
 }: {
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AppBskyActorDefs.ProfileViewDetailed;
 }) {
 	const shadow = useProfileShadow(profile);
@@ -100,7 +100,7 @@ function SwitchAccountDisclosure({
 	others,
 	pendingDid,
 }: {
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 	onOpenChange: (open: boolean) => void;
 	onPressSwitchAccount: (account: SessionAccount) => void;
 	open: boolean;
@@ -149,7 +149,7 @@ function OtherAccountRow({
 	profile,
 }: {
 	account: SessionAccount;
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 	onPressSwitchAccount: (account: SessionAccount) => void;
 	pendingDid: string | null;
 	profile?: AppBskyActorDefs.ProfileViewDetailed;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import type { Did } from '@atcute/lexicons';
 
 import { mapDefined } from '@mary-ext/array-fns';
@@ -128,7 +128,7 @@ function ChatRow({
 	row,
 }: {
 	canCreateGroups: boolean;
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 	onSelectRecipient: (did: Did) => void;
 	onStartGroup: () => void;
 	row: ChatListRow;

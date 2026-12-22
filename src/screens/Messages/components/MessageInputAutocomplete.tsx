@@ -1,4 +1,4 @@
-import { DisplayContext, getDisplayRestrictions, moderateProfile } from '@atcute/bluesky-moderation';
+import { moderateProfile, resolveProfile } from '@atcute/bluesky-moderation';
 
 import type { AutocompleteEmoji, AutocompleteItem, AutocompleteProfile } from '#/lib/autocomplete';
 
@@ -66,7 +66,7 @@ export function MessageInputAutocomplete({
 function ProfileItem({ item }: { item: AutocompleteProfile }) {
 	const moderationOpts = useModerationOpts();
 	const moderation = moderationOpts
-		? getDisplayRestrictions(moderateProfile(item.profile, moderationOpts), DisplayContext.ProfileMedia)
+		? resolveProfile(moderateProfile(item.profile, moderationOpts), 'view').media
 		: undefined;
 
 	return (

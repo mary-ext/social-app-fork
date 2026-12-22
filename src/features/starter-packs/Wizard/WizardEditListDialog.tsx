@@ -1,5 +1,5 @@
 import type { AnyProfileView, AppBskyActorDefs, AppBskyFeedDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { WizardFeedCard, WizardProfileCard } from '#/features/starter-packs/Wizard/WizardListCard';
 
@@ -29,7 +29,7 @@ export function WizardEditListDialog({
 	handle: Dialog.DialogHandle;
 	state: WizardState;
 	dispatch: (action: WizardAction) => void;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AppBskyActorDefs.ProfileViewDetailed;
 }) {
 	const data: ListItem[] =

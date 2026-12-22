@@ -1,5 +1,5 @@
 import type { AppBskyFeedDefs } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderatePost } from '@atcute/bluesky-moderation';
+import { moderatePost, resolveContent, resolveProfile } from '@atcute/bluesky-moderation';
 import type { ResourceUri } from '@atcute/lexicons';
 
 import { getPostRecord } from '#/lib/api/record-casts';
@@ -54,11 +54,9 @@ function ParentPost({ post }: { post: AppBskyFeedDefs.PostView }) {
 
 	const moderationOpts = useModerationOpts();
 	const moderation = moderationOpts ? moderatePost(post, moderationOpts) : undefined;
-	const bodyModui = moderation ? getDisplayRestrictions(moderation, DisplayContext.ContentView) : undefined;
+	const bodyModui = moderation ? resolveContent(moderation, 'view') : undefined;
 	const pronouns =
-		moderation && getDisplayRestrictions(moderation, DisplayContext.ProfileView).blurs.length > 0
-			? undefined
-			: author.pronouns?.trim();
+		moderation && resolveProfile(moderation, 'view').cover !== null ? undefined : author.pronouns?.trim();
 
 	return (
 		<article
@@ -68,9 +66,7 @@ function ParentPost({ post }: { post: AppBskyFeedDefs.PostView }) {
 			<div className={css.rail}>
 				<Avatar
 					profile={author}
-					moderation={
-						moderation ? getDisplayRestrictions(moderation, DisplayContext.ProfileMedia) : undefined
-					}
+					moderation={moderation ? resolveProfile(moderation, 'view').media : undefined}
 				/>
 				<div className={css.line} />
 			</div>
@@ -88,14 +84,14 @@ function ParentPost({ post }: { post: AppBskyFeedDefs.PostView }) {
 				)}
 			</div>
 
-			<ContentHider modui={bodyModui}>
+			<ContentHider cover={bodyModui?.cover}>
 				{bodyModui && <PostAlerts className={css.alerts} modui={bodyModui} />}
 				{text.trim() && (
 					<RichText disableLinks numberOfLines={20} size="md" color="primary" value={{ text, facets }} />
 				)}
 				{embed && (
 					<NavigationDisabled>
-						<Embed embed={embed} moderation={moderation} postAuthorDid={author.did} />
+						<Embed embed={embed} moderation={moderation} post={post} />
 					</NavigationDisabled>
 				)}
 			</ContentHider>

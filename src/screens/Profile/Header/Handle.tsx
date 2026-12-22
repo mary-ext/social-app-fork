@@ -1,5 +1,5 @@
 import type { AnyProfileView } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, type ModerationDecision } from '@atcute/bluesky-moderation';
+import { type ModerationDecision, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { clsx } from 'clsx';
 
@@ -24,10 +24,7 @@ export function ProfileHeaderHandle({
 	const blockHide = profile.viewer?.blocking || profile.viewer?.blockedBy;
 	// chat profile views lack pronouns.
 	const pronouns = 'pronouns' in profile ? profile.pronouns?.trim() : undefined;
-	const showPronouns =
-		!!pronouns &&
-		!blockHide &&
-		getDisplayRestrictions(moderation, DisplayContext.ProfileView).blurs.length === 0;
+	const showPronouns = !!pronouns && !blockHide && resolveProfile(moderation, 'view').cover === null;
 
 	return (
 		<div className={clsx(styles.row, disableTaps && styles.noTaps)}>

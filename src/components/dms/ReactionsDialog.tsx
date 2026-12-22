@@ -1,7 +1,7 @@
 import { type Dispatch, type SetStateAction, useState } from 'react';
 
 import type { AnyProfileView, ChatBskyConvoDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { type ActiveConvoStates, useConvoActive } from '#/state/messages/convo';
 import { useModerationOpts } from '#/state/moderation/moderation-opts';
@@ -163,7 +163,7 @@ function ReactionRow({
 	convo: ActiveConvoStates;
 	currentAccount?: SessionAccount;
 	message: ChatBskyConvoDefs.MessageView;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AnyProfileView;
 	reaction: ChatBskyConvoDefs.ReactionView;
 	selected: string;

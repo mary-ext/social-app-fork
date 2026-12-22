@@ -1,5 +1,5 @@
 import type { AppBskyGraphDefs } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderateList } from '@atcute/bluesky-moderation';
+import { moderateList, resolveContent } from '@atcute/bluesky-moderation';
 
 import { useModerationOpts } from '#/state/moderation/moderation-opts';
 
@@ -26,7 +26,7 @@ export function ListEmbed({
 					<ListCard.Avatar src={view.avatar} size={40} />
 					<ListCard.TitleAndByline
 						creator={view.creator}
-						modUi={moderation ? getDisplayRestrictions(moderation, DisplayContext.ContentView) : undefined}
+						cover={moderation && resolveContent(moderation, 'view').cover}
 						purpose={view.purpose}
 						title={view.name}
 					/>
@@ -46,7 +46,7 @@ export function ModeratedListEmbed({
 	const moderation = moderationOpts ? moderateList(embed, moderationOpts) : undefined;
 	return (
 		<ContentHider
-			modui={moderation ? getDisplayRestrictions(moderation, DisplayContext.ContentList) : undefined}
+			cover={moderation && resolveContent(moderation, 'list').cover}
 			childContainerClassName={css.revealedPad}
 		>
 			<ListEmbed embed={embed} />

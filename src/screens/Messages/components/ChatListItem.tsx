@@ -2,10 +2,10 @@ import { useId } from 'react';
 
 import type { ChatBskyConvoDefs } from '@atcute/bluesky';
 import {
-	DisplayContext,
-	getDisplayRestrictions,
 	moderateProfile,
-	type ModerationOptions,
+	type ModerationContext,
+	resolveContent,
+	resolveProfile,
 } from '@atcute/bluesky-moderation';
 
 import { conversationTarget } from '#/lib/routes/targets';
@@ -19,7 +19,7 @@ import { useActorStatus } from '#/features/live-now/use-actor-status';
 
 import { AvatarBubbles } from '#/components/AvatarBubbles';
 import { ConvoMenu } from '#/components/dms/ConvoMenu';
-import { type ConvoWithDetails, parseConvoView } from '#/components/dms/util';
+import { type ConvoWithDetails, getBlockInfo, isBlockedAccount, parseConvoView } from '#/components/dms/util';
 import * as Menu from '#/components/Menu';
 import { PostAlerts } from '#/components/moderation/PostAlerts';
 import { UserAvatar } from '#/components/UserAvatar';
@@ -30,14 +30,7 @@ import { m } from '#/paraglide/messages';
 
 import * as ChatRow from './ChatRow';
 import * as css from './ChatRow.css';
-import {
-	getBlockInfo,
-	getLastMessagePreview,
-	hasUnread,
-	isBlockedAccount,
-	isDimmed,
-	usePrecacheConvo,
-} from './ChatRowData';
+import { getLastMessagePreview, hasUnread, isDimmed, usePrecacheConvo } from './ChatRowData';
 import { useIsWithinSplitView } from './splitView/context';
 
 // use a factory so `render` clones the Button rather than a wrapper.
@@ -91,7 +84,7 @@ function DirectChatItem({
 	selected,
 }: {
 	convo: Extract<ConvoWithDetails, { kind: 'direct' }>;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	selected: boolean;
 }) {
 	const { currentAccount } = useSession();
@@ -146,7 +139,7 @@ function DirectChatItem({
 				<UserAvatar
 					avatar={profile.avatar}
 					live={status.isActive}
-					moderation={getDisplayRestrictions(moderation, DisplayContext.ProfileMedia)}
+					moderation={resolveProfile(moderation, 'view').media}
 					size={40}
 					type={profile.associated?.labeler ? 'labeler' : 'user'}
 				/>
@@ -162,11 +155,7 @@ function DirectChatItem({
 					</ChatRow.TitleRow>
 
 					{!isWithinLeftPanel && (
-						<PostAlerts
-							className={css.postAlerts}
-							modui={getDisplayRestrictions(moderation, DisplayContext.ContentList)}
-							size="sm"
-						/>
+						<PostAlerts className={css.postAlerts} modui={resolveContent(moderation, 'list')} size="sm" />
 					)}
 
 					<ChatRow.LastMessage dim={dim} icon={preview.Icon} unread={unread}>
@@ -198,7 +187,7 @@ function GroupChatItem({
 	selected,
 }: {
 	convo: Extract<ConvoWithDetails, { kind: 'group' }>;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	selected: boolean;
 }) {
 	const { currentAccount } = useSession();

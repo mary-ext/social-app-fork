@@ -1,5 +1,5 @@
 import type { AppBskyActorDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import type { Did } from '@atcute/lexicons';
 
 import { difference, mapDefined, uniqueBy } from '@mary-ext/array-fns';
@@ -72,7 +72,7 @@ export const createGroupActorsPage = (dids: Did[], profiles: ProfileView[]): Gro
 export const selectLoadedActors = (
 	pages: GroupActorsPage[],
 	unresolvedDids: Did[],
-	moderationOpts: ModerationOptions | undefined,
+	moderationOpts: ModerationContext | undefined,
 ): ProfileView[] => {
 	const unresolved = new Set<string>(unresolvedDids);
 	return uniqueBy(

@@ -1,11 +1,10 @@
 import type { AnyProfileView, AppBskyActorDefs, AppBskyFeedDefs } from '@atcute/bluesky';
 import {
-	DisplayContext,
-	type DisplayRestrictions,
-	getDisplayRestrictions,
+	type Cover,
 	moderateFeedGenerator,
 	moderateProfile,
-	type ModerationOptions,
+	type ModerationContext,
+	resolveProfile,
 } from '@atcute/bluesky-moderation';
 
 import { DISCOVER_FEED_URI } from '#/lib/constants/feeds';
@@ -36,7 +35,7 @@ function WizardListCard({
 	avatar,
 	included,
 	disabled,
-	moderationUi,
+	avatarCover,
 }: {
 	type: 'user' | 'algo';
 	btnType: 'checkbox' | 'remove';
@@ -49,11 +48,11 @@ function WizardListCard({
 	avatar?: string;
 	included?: boolean;
 	disabled?: boolean;
-	moderationUi: DisplayRestrictions;
+	avatarCover: Cover | null;
 }) {
 	const rowContent = (
 		<>
-			<UserAvatar size={40} avatar={avatar} moderation={moderationUi} type={type} />
+			<UserAvatar size={40} avatar={avatar} moderation={avatarCover} type={type} />
 			<div className={css.textCol}>
 				<Text color="primary" weight="semiBold" size="md" numberOfLines={1}>
 					{displayName}
@@ -120,7 +119,7 @@ export function WizardProfileCard({
 	state: WizardState;
 	dispatch: (action: WizardAction) => void;
 	profile: AnyProfileView;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 }) {
 	const { currentAccount } = useSession();
 
@@ -130,10 +129,7 @@ export function WizardProfileCard({
 	const optedOut = state.optedOutDids.has(profile.did);
 	const included = isTarget || state.profiles.some((p) => p.did === profile.did);
 	const disabled = optedOut || isTarget || (!included && state.profiles.length >= STARTER_PACK_MAX_SIZE);
-	const moderationUi = getDisplayRestrictions(
-		moderateProfile(profile, moderationOpts),
-		DisplayContext.ProfileMedia,
-	);
+	const avatarCover = resolveProfile(moderateProfile(profile, moderationOpts), 'view').media;
 	const displayName = profile.displayName ? sanitizeDisplayName(profile.displayName) : undefined;
 
 	const onPress = () => {
@@ -162,7 +158,7 @@ export function WizardProfileCard({
 			avatar={profile.avatar}
 			included={included}
 			disabled={disabled}
-			moderationUi={moderationUi}
+			avatarCover={avatarCover}
 		/>
 	);
 }
@@ -178,15 +174,12 @@ export function WizardFeedCard({
 	generator: AppBskyFeedDefs.GeneratorView;
 	state: WizardState;
 	dispatch: (action: WizardAction) => void;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 }) {
 	const isDiscover = generator.uri === DISCOVER_FEED_URI;
 	const included = isDiscover || state.feeds.some((f) => f.uri === generator.uri);
 	const disabled = isDiscover || (!included && state.feeds.length >= 3);
-	const moderationUi = getDisplayRestrictions(
-		moderateFeedGenerator(generator, moderationOpts),
-		DisplayContext.ProfileMedia,
-	);
+	const avatarCover = resolveProfile(moderateFeedGenerator(generator, moderationOpts), 'view').media;
 
 	const onPress = () => {
 		if (disabled) {
@@ -209,7 +202,7 @@ export function WizardFeedCard({
 			avatar={generator.avatar}
 			included={included}
 			disabled={disabled}
-			moderationUi={moderationUi}
+			avatarCover={avatarCover}
 		/>
 	);
 }

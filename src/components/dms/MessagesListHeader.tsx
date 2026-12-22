@@ -1,13 +1,6 @@
 import type { Ref } from 'react';
 
-import {
-	type BlockingModerationCause,
-	DisplayContext,
-	getDisplayRestrictions,
-	moderateProfile,
-	ModerationCauseType,
-	type ModerationOptions,
-} from '@atcute/bluesky-moderation';
+import { moderateProfile, type ModerationContext, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { profileTarget } from '#/lib/routes/targets';
 
@@ -32,7 +25,7 @@ import { m } from '#/paraglide/messages';
 import type { RouteTarget } from '#/router';
 
 import * as css from './MessagesListHeader.css';
-import type { ConvoWithDetails } from './util';
+import { type ConvoWithDetails, getBlockInfo, isBlockedAccount } from './util';
 
 const PFP_SIZE = 36;
 
@@ -71,19 +64,11 @@ function ProfileHeaderReady({
 	moderationOpts,
 }: {
 	convo: Extract<ConvoWithDetails, { kind: 'direct' }>;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 }) {
 	const profile = useProfileShadow(convo.primaryMember);
 
 	const moderation = moderateProfile(profile, moderationOpts);
-
-	const blocks = moderation.causes.filter(
-		(cause): cause is BlockingModerationCause => cause.type === ModerationCauseType.Blocking,
-	);
-	const blockInfo = {
-		listBlocks: blocks.filter((block) => block.source !== null),
-		userBlock: blocks.find((block) => block.source === null),
-	};
 
 	const isDeletedAccount = profile?.handle === 'missing.invalid';
 	const displayName = isDeletedAccount ? m['common.account.deleted']() : profile.handle;
@@ -100,10 +85,8 @@ function ProfileHeaderReady({
 				</Link>
 				<div className={css.avatarLayer}>
 					<PreviewableUserAvatar
-						disableHoverCard={moderation.causes.some(
-							(c) => c.type === ModerationCauseType.Blocking || c.type === ModerationCauseType.BlockedBy,
-						)}
-						moderation={getDisplayRestrictions(moderation, DisplayContext.ProfileMedia)}
+						disableHoverCard={isBlockedAccount(moderation)}
+						moderation={resolveProfile(moderation, 'view').media}
 						profile={profile}
 						size={PFP_SIZE}
 					/>
@@ -121,7 +104,7 @@ function ProfileHeaderReady({
 
 			<Layout.Header.EndSlot>
 				<ConvoMenu
-					blockInfo={blockInfo}
+					blockInfo={getBlockInfo(moderation)}
 					convo={convo}
 					currentScreen="conversation"
 					profile={profile}

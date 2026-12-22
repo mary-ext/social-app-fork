@@ -1,5 +1,5 @@
 import type { AppBskyActorDefs, AppBskyFeedDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import { parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { type InfiniteData, type QueryClient, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
@@ -49,7 +49,7 @@ export function useFeedPreviews(
 	// the page key, so we nest the page cache under the moderationOpts it was built with and drop stale
 	// entries when the opts change.
 	const processedPageCache = useConstant(
-		() => new Map<ModerationOptions | undefined, Map<FeedPreviewPage, FeedPreviewItem[]>>(),
+		() => new Map<ModerationContext | undefined, Map<FeedPreviewPage, FeedPreviewItem[]>>(),
 	);
 
 	const query = useInfiniteQuery({

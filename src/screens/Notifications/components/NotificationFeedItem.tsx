@@ -2,12 +2,12 @@ import { memo, type ReactElement, type ReactNode, useState } from 'react';
 
 import type { AnyProfileView, AnyStarterPackView, AppBskyFeedDefs } from '@atcute/bluesky';
 import {
-	DisplayContext,
-	getDisplayRestrictions,
 	moderatePost,
 	moderateProfile,
+	type ModerationContext,
 	type ModerationDecision,
-	type ModerationOptions,
+	resolveContent,
+	resolveProfile,
 } from '@atcute/bluesky-moderation';
 import { ok } from '@atcute/client';
 import { parseCanonicalResourceUri } from '@atcute/lexicons/syntax';
@@ -93,7 +93,7 @@ let NotificationFeedItem = ({
 	hideTopBorder,
 }: {
 	item: NotificationView;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	highlightUnread: boolean;
 	hideTopBorder?: boolean;
 }): ReactNode => {
@@ -127,7 +127,7 @@ function ActivityRow({
 	hideTopBorder,
 }: {
 	item: ActivityNotification;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	hideTopBorder: boolean | undefined;
 }) {
 	const queryClient = useQueryClient();
@@ -627,7 +627,7 @@ function Preview({
 	moderationOpts,
 }: {
 	item: ActivityNotification;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 }) {
 	switch (item.type) {
 		case 'like':
@@ -679,7 +679,7 @@ function AuthorsList({
 	totalCount: number;
 	/** set when the group has actors left to load on demand. */
 	loadableGroup: ActorGroupNotification | undefined;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	showDmButton: boolean;
 }) {
 	const [isExpanded, setIsExpanded] = useState(false);
@@ -692,7 +692,7 @@ function AuthorsList({
 				<PreviewableUserAvatar
 					size={css.NOTIF_AVI_SIZE}
 					profile={author.profile}
-					moderation={getDisplayRestrictions(author.moderation, DisplayContext.ProfileMedia)}
+					moderation={resolveProfile(author.moderation, 'view').media}
 					type={author.profile.associated?.labeler ? 'labeler' : 'user'}
 				/>
 				{showDmButton ? <SayHelloBtn profile={author.profile} /> : null}
@@ -728,7 +728,7 @@ function AuthorsList({
 								key={author.profile.did}
 								size={css.NOTIF_AVI_SIZE}
 								profile={author.profile}
-								moderation={getDisplayRestrictions(author.moderation, DisplayContext.ProfileMedia)}
+								moderation={resolveProfile(author.moderation, 'view').media}
 								type={author.profile.associated?.labeler ? 'labeler' : 'user'}
 							/>
 						))}
@@ -766,7 +766,7 @@ function LoadedAuthors({
 	moderationOpts,
 }: {
 	group: ActorGroupNotification;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 }) {
 	const { actors, hasMore, isFetching, fetchNextPage } = useGroupActorsQuery(group);
 
@@ -803,7 +803,7 @@ function ExpandedAuthorProfileCard({
 	isLast,
 }: {
 	profile: AnyProfileView;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	isLast: boolean;
 }) {
 	return (
@@ -984,7 +984,7 @@ function AdditionalPost({
 	moderationOpts,
 }: {
 	post: AppBskyFeedDefs.PostView;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 }) {
 	const record = getPostRecord(post);
 	const text = record.text;
@@ -999,7 +999,7 @@ function AdditionalPost({
 
 			<MediaPreview.Embed
 				embed={post.embed}
-				moderation={getDisplayRestrictions(moderatePost(post, moderationOpts), DisplayContext.ContentMedia)}
+				moderation={resolveContent(moderatePost(post, moderationOpts), 'view').media}
 				className={css.additionalPostEmbed}
 			/>
 		</div>

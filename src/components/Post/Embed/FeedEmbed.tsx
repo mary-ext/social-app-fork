@@ -1,5 +1,5 @@
 import type { AppBskyFeedDefs } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderateFeedGenerator } from '@atcute/bluesky-moderation';
+import { moderateFeedGenerator, resolveContent } from '@atcute/bluesky-moderation';
 
 import { useModerationOpts } from '#/state/moderation/moderation-opts';
 
@@ -38,7 +38,7 @@ export function ModeratedFeedEmbed({
 	const moderation = moderationOpts ? moderateFeedGenerator(embed, moderationOpts) : undefined;
 	return (
 		<ContentHider
-			modui={moderation ? getDisplayRestrictions(moderation, DisplayContext.ContentList) : undefined}
+			cover={moderation && resolveContent(moderation, 'list').cover}
 			childContainerClassName={css.revealedPad}
 		>
 			<FeedEmbed embed={embed} />

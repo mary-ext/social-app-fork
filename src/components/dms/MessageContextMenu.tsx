@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react';
 
 import type { AnyProfileView, ChatBskyConvoDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { richTextToCopyableText } from '#/lib/rich-text';
 
@@ -28,7 +28,7 @@ export const MessageContextMenu = ({
 }: {
 	message: ChatBskyConvoDefs.MessageView;
 	senderProfile?: AnyProfileView;
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 	/** menu trigger shown on message hover. */
 	render: ReactElement;
 }): ReactNode => {

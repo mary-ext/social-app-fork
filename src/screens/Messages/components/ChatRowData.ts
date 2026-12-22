@@ -1,11 +1,6 @@
 import type { ComponentType, SVGProps } from 'react';
 
 import type { AnyProfileView } from '@atcute/bluesky';
-import {
-	type BlockingModerationCause,
-	ModerationCauseType,
-	type ModerationDecision,
-} from '@atcute/bluesky-moderation';
 
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -33,32 +28,6 @@ export function usePrecacheConvo(convo: ConvoWithDetails) {
 		}
 		precacheConvoQuery(queryClient, convo.view);
 	};
-}
-
-export type BlockInfo = {
-	listBlocks: BlockingModerationCause[];
-	userBlock: BlockingModerationCause | undefined;
-};
-
-/** splits a profile's blocking causes into list-sourced blocks and a direct user block, for {@link ConvoMenu}. */
-export function getBlockInfo(moderation: ModerationDecision | undefined): BlockInfo {
-	if (!moderation) {
-		return { listBlocks: [], userBlock: undefined };
-	}
-	const blocks = moderation.causes.filter(
-		(cause): cause is BlockingModerationCause => cause.type === ModerationCauseType.Blocking,
-	);
-	return {
-		listBlocks: blocks.filter((block) => block.source !== null),
-		userBlock: blocks.find((block) => block.source === null),
-	};
-}
-
-/** true when the profile is blocking or blocked by the current user. */
-export function isBlockedAccount(moderation: ModerationDecision): boolean {
-	return moderation.causes.some(
-		(c) => c.type === ModerationCauseType.Blocking || c.type === ModerationCauseType.BlockedBy,
-	);
 }
 
 /**

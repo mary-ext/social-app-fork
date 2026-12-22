@@ -1,6 +1,6 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import { DisplayContext, getDisplayRestrictions, moderateProfile } from '@atcute/bluesky-moderation';
+import { moderateProfile, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { createPortal } from 'react-dom';
 
@@ -222,7 +222,7 @@ function SuggestionRow({ item }: { item: AutocompleteItem }) {
 	switch (item.type) {
 		case 'profile': {
 			const moderation = moderationOpts
-				? getDisplayRestrictions(moderateProfile(item.profile, moderationOpts), DisplayContext.ProfileMedia)
+				? resolveProfile(moderateProfile(item.profile, moderationOpts), 'view').media
 				: undefined;
 
 			return (

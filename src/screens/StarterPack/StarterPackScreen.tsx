@@ -1,7 +1,7 @@
 import { type Ref, useEffect, useState } from 'react';
 
 import type { AppBskyGraphDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { definite, mapDefined } from '@mary-ext/array-fns';
 
@@ -177,7 +177,7 @@ function StarterPackScreenLoaded({
 }: {
 	starterPack: AppBskyGraphDefs.StarterPackView;
 	routeParams: RouteParams<'StarterPack'>;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	onTabChange: (tab: StarterPackTabId) => void;
 }) {
 	const showPeopleTab = !!starterPack.list;

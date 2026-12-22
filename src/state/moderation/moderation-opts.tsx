@@ -1,16 +1,16 @@
 import { createContext, type PropsWithChildren, useContext } from 'react';
 
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { APP_LABELERS } from '#/lib/moderation/labelers';
-import { toModerationPreferences } from '#/lib/moderation/preferences';
+import { toModerationContext } from '#/lib/moderation/preferences';
 import { DEFAULT_LOGGED_OUT_LABEL_PREFERENCES } from '#/lib/preferences/const';
 
 import { useLabelDefinitions } from '#/state/moderation/label-defs';
 import { usePreferencesQuery } from '#/state/queries/preferences/preferences';
 import { useSession } from '#/state/session';
 
-export const moderationOptsContext = createContext<ModerationOptions | undefined>(undefined);
+export const moderationOptsContext = createContext<ModerationContext | undefined>(undefined);
 moderationOptsContext.displayName = 'ModerationOptsContext';
 
 export function useModerationOpts() {
@@ -24,7 +24,7 @@ export function Provider({ children }: PropsWithChildren<{}>) {
 
 	const userDid = currentAccount?.did;
 	const moderationPrefs = prefs.data?.moderationPrefs;
-	const value: ModerationOptions | undefined = (() => {
+	const value: ModerationContext | undefined = (() => {
 		if (!moderationPrefs) {
 			return undefined;
 		}
@@ -34,11 +34,7 @@ export function Provider({ children }: PropsWithChildren<{}>) {
 					did,
 					labels: DEFAULT_LOGGED_OUT_LABEL_PREFERENCES,
 				}));
-		return {
-			viewerDid: userDid,
-			prefs: toModerationPreferences({ ...moderationPrefs, labelers }),
-			labelDefs,
-		};
+		return toModerationContext({ ...moderationPrefs, labelers }, { viewerDid: userDid, labelDefs });
 	})();
 
 	return <moderationOptsContext.Provider value={value}>{children}</moderationOptsContext.Provider>;

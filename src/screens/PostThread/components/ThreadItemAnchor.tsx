@@ -4,14 +4,13 @@ import type {
 	AppBskyFeedPost,
 	AppBskyFeedThreadgate,
 } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions } from '@atcute/bluesky-moderation';
+import { resolveContent, resolveProfile } from '@atcute/bluesky-moderation';
 import { parseCanonicalResourceUri } from '@atcute/lexicons/syntax';
 
 import { clsx } from 'clsx';
 
 import { getPostRecord } from '#/lib/api/record-casts';
 import { useNonReactiveCallback } from '#/lib/hooks/use-non-reactive-callback';
-import type { AppModerationCause } from '#/lib/moderation/causes';
 import type { Richtext } from '#/lib/rich-text';
 import { profileTarget } from '#/lib/routes/targets';
 import { triangularRandom } from '#/lib/utils/numbers';
@@ -19,10 +18,10 @@ import { triangularRandom } from '#/lib/utils/numbers';
 import { POST_TOMBSTONE, type Shadow, usePostShadow } from '#/state/cache/post-shadow';
 import { useProfileShadow } from '#/state/cache/profile-shadow';
 import { FeedFeedbackProvider, useFeedFeedback } from '#/state/feed-feedback';
+import { useReplyModeration } from '#/state/moderation/use-reply-moderation';
 import type { PostSource } from '#/state/post-source';
 import type { ThreadItem } from '#/state/queries/thread/types';
 import { useSession } from '#/state/session';
-import { useIsReplyHidden } from '#/state/threadgate-hidden-replies';
 
 import { niceDate } from '#/locale/intl/datetime';
 import { formatPostStatCount } from '#/locale/intl/number';
@@ -146,7 +145,6 @@ function ThreadItemAnchorInner({
 
 	const post = postShadow;
 	const record = item.value.post.record;
-	const moderation = item.moderation;
 	const authorShadow = useProfileShadow(post.author as AnyProfileView);
 	const { isActive: live } = useActorStatus(post.author);
 	const richText: Richtext = {
@@ -164,20 +162,12 @@ function ThreadItemAnchorInner({
 	const quotesTarget: RouteTarget = { name: 'PostQuotes', ...engagement };
 	const repostsTarget: RouteTarget = { name: 'PostRepostedBy', ...engagement };
 
-	const isPostHiddenByThreadgate = useIsReplyHidden(post.uri, threadgateRecord);
-	let additionalPostAlerts: AppModerationCause[] = [];
-	{
-		const isControlledByViewer = parseCanonicalResourceUri(threadRootUri).repo === currentAccount?.did;
-		if (isControlledByViewer && isPostHiddenByThreadgate) {
-			additionalPostAlerts = [
-				{
-					type: 'replyHidden',
-					source: { type: 'user', did: currentAccount?.did },
-					priority: 6,
-				},
-			];
-		}
-	}
+	const moderation = useReplyModeration(item.moderation, {
+		uri: post.uri,
+		rootUri: threadRootUri,
+		threadgateRecord,
+	});
+	const modui = resolveContent(moderation, 'view');
 	const onlyFollowersCanReply = !!threadgateRecord?.allow?.find(
 		(rule) => rule.$type === 'app.bsky.feed.threadgate#followerRule',
 	);
@@ -235,7 +225,7 @@ function ThreadItemAnchorInner({
 							<PreviewableUserAvatar
 								size={LINEAR_AVI_WIDTH}
 								profile={post.author}
-								moderation={getDisplayRestrictions(moderation, DisplayContext.ProfileMedia)}
+								moderation={resolveProfile(moderation, 'view').media}
 								type={post.author.associated?.labeler ? 'labeler' : 'user'}
 								live={live}
 								onBeforePress={onOpenAuthor}
@@ -278,17 +268,8 @@ function ThreadItemAnchorInner({
 					</div>
 					<div className={css.body}>
 						<LabelsOnMyPost className={css.labelsOnMe} post={post} />
-						<ContentHider
-							modui={getDisplayRestrictions(moderation, DisplayContext.ContentView)}
-							ignoreMute
-							childContainerClassName={css.contentHiderChild}
-						>
-							<PostAlerts
-								additionalCauses={additionalPostAlerts}
-								className={css.postAlerts}
-								modui={getDisplayRestrictions(moderation, DisplayContext.ContentView)}
-								size="lg"
-							/>
+						<ContentHider cover={modui.cover} childContainerClassName={css.contentHiderChild}>
+							<PostAlerts className={css.postAlerts} modui={modui} size="lg" />
 							{richText?.text ? (
 								<RichText
 									enableTags
@@ -310,7 +291,7 @@ function ThreadItemAnchorInner({
 									<Embed
 										embed={post.embed}
 										moderation={moderation}
-										postAuthorDid={post.author.did}
+										post={post}
 										viewContext={PostEmbedViewContext.ThreadHighlighted}
 										onOpen={onOpenEmbed}
 									/>

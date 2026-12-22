@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react';
 
-import { DisplayContext, getDisplayRestrictions, moderatePost } from '@atcute/bluesky-moderation';
+import { moderatePost, resolveContent } from '@atcute/bluesky-moderation';
 import type { ResourceUri } from '@atcute/lexicons/syntax';
 
 import { clsx } from 'clsx';
@@ -159,6 +159,8 @@ function MessageInputPostEmbed({ uri, onRemove }: { uri: ResourceUri; onRemove: 
 				return null;
 			}
 
+			const modui = resolveContent(moderation, 'view');
+
 			return (
 				<div className={css.container}>
 					<div className={css.metaRow}>
@@ -174,12 +176,8 @@ function MessageInputPostEmbed({ uri, onRemove }: { uri: ResourceUri; onRemove: 
 						</div>
 						<RemoveButton onRemove={onRemove} />
 					</div>
-					<ContentHider modui={getDisplayRestrictions(moderation, DisplayContext.ContentView)}>
-						<PostAlerts
-							className={css.postAlerts}
-							modui={getDisplayRestrictions(moderation, DisplayContext.ContentView)}
-							size="sm"
-						/>
+					<ContentHider cover={modui.cover}>
+						<PostAlerts className={css.postAlerts} modui={modui} size="sm" />
 						{rt.text && (
 							<RichText
 								enableTags

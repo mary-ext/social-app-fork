@@ -1,10 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react';
 
 import type { AppBskyFeedDefs } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, type ModerationDecision } from '@atcute/bluesky-moderation';
+import { type ModerationDecision, resolveContent } from '@atcute/bluesky-moderation';
 
 import type { PostNumbering } from '#/lib/api/post-numbering';
-import type { AppModerationCause } from '#/lib/moderation/causes';
 import type { Richtext } from '#/lib/rich-text';
 
 import { ClampedPostText } from '#/components/ClampedPostText';
@@ -27,8 +26,6 @@ function PostContent({
 	postNumbering,
 	moderation,
 	displayContext,
-	additionalCauses,
-	ignoreMute,
 	onOpenEmbed,
 	embedStyle,
 }: {
@@ -38,15 +35,11 @@ function PostContent({
 	moderation: ModerationDecision;
 	/** Which moderation surface to gate against: the feed list vs. a focused post view. */
 	displayContext: 'list' | 'view';
-	additionalCauses?: AppModerationCause[];
-	ignoreMute?: boolean;
 	onOpenEmbed?: () => void;
 	/** Style applied to the embed wrapper div. */
 	embedStyle?: CSSProperties;
 }): ReactNode {
-	const listModui = getDisplayRestrictions(moderation, DisplayContext.ContentList);
-	const bodyModui =
-		displayContext === 'view' ? getDisplayRestrictions(moderation, DisplayContext.ContentView) : listModui;
+	const modui = resolveContent(moderation, displayContext);
 
 	let text: ReactNode;
 	if (richText.text) {
@@ -58,8 +51,8 @@ function PostContent({
 	}
 
 	return (
-		<ContentHider modui={bodyModui} ignoreMute={ignoreMute} childContainerClassName={css.childContainer}>
-			<PostAlerts additionalCauses={additionalCauses} className={css.alerts} modui={bodyModui} />
+		<ContentHider cover={modui.cover} childContainerClassName={css.childContainer}>
+			<PostAlerts className={css.alerts} modui={modui} />
 			{text}
 			{post.embed ? (
 				<div style={embedStyle}>
@@ -67,7 +60,7 @@ function PostContent({
 						embed={post.embed}
 						moderation={moderation}
 						onOpen={onOpenEmbed}
-						postAuthorDid={post.author.did}
+						post={post}
 						viewContext={PostEmbedViewContext.Feed}
 					/>
 				</div>

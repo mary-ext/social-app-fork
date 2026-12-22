@@ -1,4 +1,4 @@
-import { DisplayContext, getDisplayRestrictions } from '@atcute/bluesky-moderation';
+import { resolveProfile } from '@atcute/bluesky-moderation';
 
 import { sanitizeDisplayName } from '#/lib/display-names';
 import { useBreakpoints } from '#/lib/hooks/use-breakpoints';
@@ -22,10 +22,7 @@ export function ProfileHeaderDisplayName({ tight = false }: { tight?: boolean })
 			size={gtMobile ? '_4xl' : '_3xl'}
 			weight="bold"
 		>
-			{sanitizeDisplayName(
-				profile.displayName || profile.handle,
-				getDisplayRestrictions(moderation, DisplayContext.ProfileBio),
-			)}
+			{sanitizeDisplayName(profile.displayName || profile.handle, resolveProfile(moderation, 'view').text)}
 		</Text>
 	);
 }

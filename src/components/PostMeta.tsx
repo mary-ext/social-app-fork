@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 
 import type { AnyProfileView } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, type ModerationDecision } from '@atcute/bluesky-moderation';
+import { type ModerationDecision, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { useQueryClient } from '@tanstack/react-query';
 import { clsx } from 'clsx';
@@ -99,9 +99,7 @@ function PostMeta(opts: PostMetaOpts): ReactNode {
 					<PreviewableUserAvatar
 						size={opts.avatarSize || 16}
 						profile={author}
-						moderation={
-							opts.moderation && getDisplayRestrictions(opts.moderation, DisplayContext.ProfileMedia)
-						}
+						moderation={opts.moderation && resolveProfile(opts.moderation, 'view').media}
 						type={author.associated?.labeler ? 'labeler' : 'user'}
 						live={live}
 						hideLiveBadge

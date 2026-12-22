@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { AnyProfileView } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { useActorAutocompleteQuery } from '#/state/queries/search/actor-autocomplete';
 import { useActorSearch } from '#/state/queries/search/actor-search';
@@ -25,7 +25,7 @@ function keyExtractor(item: AnyProfileView) {
 	return item?.did ?? '';
 }
 
-export function StepProfiles({ moderationOpts }: { moderationOpts: ModerationOptions }) {
+export function StepProfiles({ moderationOpts }: { moderationOpts: ModerationContext }) {
 	const [state, dispatch] = useWizardState();
 	const [query, setQuery] = useState('');
 

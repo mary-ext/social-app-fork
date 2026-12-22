@@ -1,26 +1,14 @@
 import type { AnyProfileView, AppBskyActorDefs } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderateProfile,
-	type ModerationOptions,
-} from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import { ok } from '@atcute/client';
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
-import { isJustAMute, moduiContainsHideableOffense } from '#/lib/moderation/causes';
-import { toModerationPreferences } from '#/lib/moderation/preferences';
-import { DEFAULT_LOGGED_OUT_PREFERENCES } from '#/lib/preferences/const';
+import { isActorSuggestable } from '#/lib/moderation/actor-suggestions';
 import { STALE } from '#/lib/query/const';
 
 import { useModerationOpts } from '#/state/moderation/moderation-opts';
 import { getClients } from '#/state/session';
-
-const DEFAULT_MOD_OPTS = {
-	viewerDid: undefined,
-	prefs: toModerationPreferences(DEFAULT_LOGGED_OUT_PREFERENCES.moderationPrefs),
-};
 
 const RQKEY_ROOT = 'actor-autocomplete';
 const RQKEY = (prefix: string) => [RQKEY_ROOT, prefix];
@@ -55,7 +43,7 @@ export function useActorAutocompleteQuery(prefix: string, maintainData?: boolean
 			return computeSuggestions({
 				q: normalizedPrefix,
 				searched: data,
-				moderationOpts: moderationOpts || DEFAULT_MOD_OPTS,
+				moderationOpts,
 			});
 		},
 	});
@@ -107,7 +95,7 @@ export function useSearchActorAutocompleteQuery({
 			computeSuggestions({
 				q: normalizedPrefix,
 				searched: data,
-				moderationOpts: moderationOpts || DEFAULT_MOD_OPTS,
+				moderationOpts,
 			}),
 	});
 }
@@ -119,7 +107,7 @@ function computeSuggestions<T extends AnyProfileView>({
 }: {
 	q?: string;
 	searched?: T[];
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext | undefined;
 }): T[] {
 	const items: T[] = [];
 	for (const item of searched) {
@@ -127,16 +115,5 @@ function computeSuggestions<T extends AnyProfileView>({
 			items.push(item);
 		}
 	}
-	return items.filter((profile) => {
-		const modui = getDisplayRestrictions(
-			moderateProfile(profile, moderationOpts),
-			DisplayContext.ProfileList,
-		);
-		const isExactMatch = profile.handle.toLowerCase() === q;
-		return (
-			(isExactMatch && !moduiContainsHideableOffense(modui)) ||
-			modui.filters.length === 0 ||
-			isJustAMute(modui)
-		);
-	});
+	return items.filter((profile) => isActorSuggestable(profile, q, moderationOpts));
 }

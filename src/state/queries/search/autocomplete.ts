@@ -1,9 +1,3 @@
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderateProfile,
-	type ModerationOptions,
-} from '@atcute/bluesky-moderation';
 import { ok } from '@atcute/client';
 
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -13,21 +7,13 @@ import type {
 	AutocompleteEmoji,
 	AutocompleteItem,
 	AutocompleteItemType,
-	AutocompleteProfile,
 } from '#/lib/autocomplete';
-import { isJustAMute, moduiContainsHideableOffense } from '#/lib/moderation/causes';
-import { toModerationPreferences } from '#/lib/moderation/preferences';
-import { DEFAULT_LOGGED_OUT_PREFERENCES } from '#/lib/preferences/const';
+import { isActorSuggestable } from '#/lib/moderation/actor-suggestions';
 import { STALE } from '#/lib/query/const';
 
 import { useModerationOpts } from '#/state/moderation/moderation-opts';
 import { emojiDatasetQuery, emojiSearchQuery } from '#/state/queries/emoji';
 import { getClients } from '#/state/session';
-
-const DEFAULT_MOD_OPTS = {
-	viewerDid: undefined,
-	prefs: toModerationPreferences(DEFAULT_LOGGED_OUT_PREFERENCES.moderationPrefs),
-};
 
 export function useAutocomplete({
 	type,
@@ -95,13 +81,8 @@ export function useAutocomplete({
 				seen.add(item.key);
 
 				if (item.type === 'profile') {
-					const moderated = moderateProfileItem({
-						query: profileQuery,
-						item,
-						moderationOpts: moderationOpts || DEFAULT_MOD_OPTS,
-					});
-					if (moderated) {
-						results.push(moderated);
+					if (isActorSuggestable(item.profile, profileQuery, moderationOpts)) {
+						results.push(item);
 					}
 				} else {
 					results.push(item);
@@ -146,30 +127,4 @@ function useEmojiSearch(): (query: string, limit?: number) => Promise<Autocomple
 			value: dataset.natives[index]!,
 		}));
 	};
-}
-
-function moderateProfileItem({
-	query,
-	item,
-	moderationOpts,
-}: {
-	query: string;
-	item: AutocompleteProfile;
-	moderationOpts: ModerationOptions;
-}) {
-	const modui = getDisplayRestrictions(
-		moderateProfile(item.profile, moderationOpts),
-		DisplayContext.ProfileList,
-	);
-	const isExactMatch = item.profile.handle.toLowerCase() === query;
-
-	if (
-		(isExactMatch && !moduiContainsHideableOffense(modui)) ||
-		modui.filters.length === 0 ||
-		isJustAMute(modui)
-	) {
-		return item;
-	}
-
-	return null;
 }

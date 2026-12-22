@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
-import { moderateProfile, ModerationCauseType } from '@atcute/bluesky-moderation';
+import { moderateProfile } from '@atcute/bluesky-moderation';
 
 import { useMaybeProfileShadow } from '#/state/cache/profile-shadow';
 import { ConvoProvider, isConvoActive, useConvo } from '#/state/messages/convo';
@@ -15,7 +15,7 @@ import { RequestStatus } from '#/screens/Messages/components/RequestStatus';
 
 import { MessagesListBlockedFooter } from '#/components/dms/MessagesListBlockedFooter';
 import { MessagesListHeader } from '#/components/dms/MessagesListHeader';
-import type { ConvoWithDetails } from '#/components/dms/util';
+import { type ConvoWithDetails, isBlockedAccount } from '#/components/dms/util';
 import { ErrorState } from '#/components/ErrorState';
 import * as Layout from '#/components/web/Layout';
 
@@ -129,10 +129,8 @@ function InnerReady({
 		primaryMember &&
 		primaryMemberModeration &&
 		(convo.kind === 'group'
-			? primaryMemberModeration?.causes.some((c) => c.type === ModerationCauseType.Blocking)
-			: primaryMemberModeration?.causes.some(
-					(c) => c.type === ModerationCauseType.Blocking || c.type === ModerationCauseType.BlockedBy,
-				))
+			? primaryMemberModeration.some((cause) => cause.type === 'blocking')
+			: isBlockedAccount(primaryMemberModeration))
 	) {
 		footer = (
 			<MessagesListBlockedFooter

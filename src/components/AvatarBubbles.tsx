@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import type { AnyProfileView } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderateProfile } from '@atcute/bluesky-moderation';
+import { moderateProfile, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { clsx } from 'clsx';
@@ -131,10 +131,7 @@ function AvatarBubble({
 					type="user"
 					hideLiveBadge
 					noBorder
-					moderation={getDisplayRestrictions(
-						moderateProfile(profile, moderationOpts),
-						DisplayContext.ProfileMedia,
-					)}
+					moderation={resolveProfile(moderateProfile(profile, moderationOpts), 'view').media}
 				/>
 			) : (
 				<AvatarPlaceholder size={size} />

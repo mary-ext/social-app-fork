@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 
 import type { AppBskyFeedDefs, AppBskyFeedSearchPostsV2 } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderatePost } from '@atcute/bluesky-moderation';
+import { moderatePost, shouldFilter } from '@atcute/bluesky-moderation';
 import { ok } from '@atcute/client';
 import type { ActorIdentifier } from '@atcute/lexicons';
 import { parsePublicResourceUri } from '@atcute/lexicons/syntax';
@@ -132,7 +132,7 @@ export function useSearchPostsQuery({
 							...page,
 							posts: page.posts.filter((post) => {
 								const mod = moderatePost(post, moderationOpts!);
-								return getDisplayRestrictions(mod, DisplayContext.ContentList).filters.length === 0;
+								return !shouldFilter(mod, 'content');
 							}),
 						};
 					}),

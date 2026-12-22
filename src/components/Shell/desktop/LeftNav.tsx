@@ -1,7 +1,7 @@
 import { type ComponentType, type MouseEvent, type SVGProps, useState } from 'react';
 
 import type { AppBskyActorDefs } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderateProfile } from '@atcute/bluesky-moderation';
+import { moderateProfile, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { mapDefined } from '@mary-ext/array-fns';
 
@@ -72,7 +72,7 @@ function ProfileCard({ minimal }: { minimal: boolean }) {
 		profile && moderationOpts
 			? sanitizeDisplayName(
 					profile.displayName ?? '',
-					getDisplayRestrictions(moderateProfile(profile, moderationOpts), DisplayContext.ProfileBio),
+					resolveProfile(moderateProfile(profile, moderationOpts), 'view').text,
 				)
 			: '';
 	const otherAccounts = mapDefined(accounts, (account) => {

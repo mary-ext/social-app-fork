@@ -4,8 +4,7 @@ import type { AnyProfileView } from '@atcute/bluesky';
 
 import type { Shadow } from '#/state/cache/types';
 
-import type { BlockInfo } from '#/components/dms/ConvoMenu/ConvoMenuItems';
-import type { ConvoWithDetails } from '#/components/dms/util';
+import type { BlockInfo, ConvoWithDetails } from '#/components/dms/util';
 import * as Menu from '#/components/Menu';
 
 const importConvoMenuItems = () =>

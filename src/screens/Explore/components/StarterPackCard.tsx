@@ -1,5 +1,5 @@
 import type { AnyProfileView, AppBskyGraphDefs } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderateProfile } from '@atcute/bluesky-moderation';
+import { moderateProfile, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 
@@ -106,7 +106,7 @@ export function AvatarStack({
 						<UserAvatar
 							avatar={item.profile.avatar}
 							className={css.avatar}
-							moderation={getDisplayRestrictions(item.moderation, DisplayContext.ProfileMedia)}
+							moderation={resolveProfile(item.moderation, 'view').media}
 							// CSS sets dimensions; size controls thumbnail selection, borders, and badges
 							size={AVATAR_SIZE_HINT}
 							type={item.profile.associated?.labeler ? 'labeler' : 'user'}

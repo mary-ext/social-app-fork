@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { DisplayContext, getDisplayRestrictions } from '@atcute/bluesky-moderation';
+import { resolveProfile } from '@atcute/bluesky-moderation';
 
 import { clsx } from 'clsx';
 
@@ -34,17 +34,13 @@ export function ProfileHeaderShell({ children }: { children: ReactNode }): React
 	} = useProfileHeader();
 	const liveStatusHandle = Dialog.useDialogHandle();
 
-	const mediaModeration = getDisplayRestrictions(moderation, DisplayContext.ProfileMedia);
+	const mediaCover = resolveProfile(moderation, 'view').media;
 	const isLabeler = !!profile.associated?.labeler;
 
-	const canViewMedia = !(mediaModeration.blurs.length > 0 && mediaModeration.noOverride);
+	const canViewMedia = !mediaCover?.noOverride;
 
 	const bannerImage = (
-		<UserBanner
-			type={isLabeler ? 'labeler' : 'default'}
-			banner={profile.banner}
-			moderation={mediaModeration}
-		/>
+		<UserBanner type={isLabeler ? 'labeler' : 'default'} banner={profile.banner} moderation={mediaCover} />
 	);
 	const avatarLabel = m['screens.profile.avatar.a11y.view']({ handle: profile.handle });
 	const avatarBody = (
@@ -60,7 +56,7 @@ export function ProfileHeaderShell({ children }: { children: ReactNode }): React
 					type={isLabeler ? 'labeler' : 'user'}
 					size={live.isActive ? 88 : 90}
 					avatar={profile.avatar}
-					moderation={mediaModeration}
+					moderation={mediaCover}
 					noBorder
 				/>
 				{live.isActive && <LiveIndicator size="large" />}

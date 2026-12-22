@@ -1,4 +1,4 @@
-import type { DisplayRestrictions } from '@atcute/bluesky-moderation';
+import type { Cover } from '@atcute/bluesky-moderation';
 
 import { clsx } from 'clsx';
 
@@ -11,17 +11,13 @@ export function UserBanner({
 	type = 'default',
 }: {
 	banner?: string | null;
-	moderation?: DisplayRestrictions;
+	moderation?: Cover | null;
 	type?: 'default' | 'labeler';
 }) {
 	if (banner) {
 		return (
 			<div className={styles.banner}>
-				<img
-					alt=""
-					className={clsx(styles.image, (moderation?.blurs.length ?? 0) > 0 && styles.blurred)}
-					src={banner}
-				/>
+				<img alt="" className={clsx(styles.image, moderation && styles.blurred)} src={banner} />
 			</div>
 		);
 	}

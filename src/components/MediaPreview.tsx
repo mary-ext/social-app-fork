@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 
 import { unwrapEmbed, type AppBskyFeedDefs } from '@atcute/bluesky';
-import type { DisplayRestrictions } from '@atcute/bluesky-moderation';
+import type { Cover } from '@atcute/bluesky-moderation';
 
 import { clsx } from 'clsx';
 
@@ -23,7 +23,7 @@ export function Embed({
 }: {
 	className?: string;
 	embed: AppBskyFeedDefs.PostView['embed'];
-	moderation?: DisplayRestrictions;
+	moderation?: Cover | null;
 }) {
 	const { media } = unwrapEmbed(embed);
 
@@ -31,7 +31,7 @@ export function Embed({
 		return null;
 	}
 
-	const blurred = !!moderation?.blurs.length;
+	const blurred = !!moderation;
 
 	switch (media.$type) {
 		case 'app.bsky.embed.images#view': {

@@ -22,8 +22,8 @@ importers:
         specifier: ^5.0.3
         version: 5.0.3(@atcute/lexicons@3.0.1)
       '@atcute/bluesky-moderation':
-        specifier: ^5.0.0
-        version: 5.0.0(@atcute/atproto@5.0.0(@atcute/lexicons@3.0.1))(@atcute/bluesky@5.0.3(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1)
+        specifier: ^6.1.0
+        version: 6.1.0(@atcute/atproto@5.0.0(@atcute/lexicons@3.0.1))(@atcute/bluesky@5.0.3(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1)
       '@atcute/bluesky-richtext-builder':
         specifier: ^5.0.0
         version: 5.0.0(@atcute/lexicons@3.0.1)
@@ -228,8 +228,8 @@ packages:
     peerDependencies:
       '@atcute/lexicons': ^3.0.0
 
-  '@atcute/bluesky-moderation@5.0.0':
-    resolution: {integrity: sha512-wphjuZqGw5JHT9I5FuwLIWQfPebWqt4M0YqvmJyF+hXbxelIN7mfNmGqjo7ssBZYkELhAWl9naa1IyiIwV3q1A==}
+  '@atcute/bluesky-moderation@6.1.0':
+    resolution: {integrity: sha512-/pekT3Jmql1zuwfBGtaki2egX/tKzTZu25jtgAldLW+3NrImcFbgwp/4gSXaSQlC6OzOXQW6mZqmuLqXyjCOZQ==}
     peerDependencies:
       '@atcute/atproto': ^5.0.0
       '@atcute/bluesky': ^5.0.0
@@ -2261,7 +2261,7 @@ snapshots:
     dependencies:
       '@atcute/lexicons': 3.0.1
 
-  '@atcute/bluesky-moderation@5.0.0(@atcute/atproto@5.0.0(@atcute/lexicons@3.0.1))(@atcute/bluesky@5.0.3(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1)':
+  '@atcute/bluesky-moderation@6.1.0(@atcute/atproto@5.0.0(@atcute/lexicons@3.0.1))(@atcute/bluesky@5.0.3(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1)':
     dependencies:
       '@atcute/atproto': 5.0.0(@atcute/lexicons@3.0.1)
       '@atcute/bluesky': 5.0.3(@atcute/lexicons@3.0.1)

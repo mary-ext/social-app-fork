@@ -1,6 +1,6 @@
 import type { ComponentType, SVGProps } from 'react';
 
-import { DisplayContext, getDisplayRestrictions, moderateProfile } from '@atcute/bluesky-moderation';
+import { moderateProfile, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { clsx } from 'clsx';
 
@@ -159,7 +159,7 @@ function DrawerProfileCard({
 		profile && moderationOpts
 			? sanitizeDisplayName(
 					profile.displayName ?? '',
-					getDisplayRestrictions(moderateProfile(profile, moderationOpts), DisplayContext.ProfileBio),
+					resolveProfile(moderateProfile(profile, moderationOpts), 'view').text,
 				)
 			: '';
 

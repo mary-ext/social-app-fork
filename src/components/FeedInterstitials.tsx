@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import type { AnyProfileView } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import type { Did } from '@atcute/lexicons';
 
 import { clsx } from 'clsx';
@@ -48,7 +48,7 @@ function SuggestedFollowCard({
 	onDismiss,
 	profile,
 }: {
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	onDismiss?: (did: string) => void;
 	profile: AnyProfileView;
 }) {

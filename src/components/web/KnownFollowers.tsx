@@ -1,5 +1,5 @@
 import type { AnyProfileView, AppBskyActorDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { useConstant } from '#/lib/hooks/use-constant';
 
@@ -37,7 +37,7 @@ export function KnownFollowers({
 	showIfEmpty,
 	variant = 'default',
 }: {
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AnyProfileView;
 	showIfEmpty?: boolean;
 	variant?: KnownFollowersVariant;
@@ -76,7 +76,7 @@ function KnownFollowersInner({
 	variant,
 }: {
 	cachedKnownFollowers: AppBskyActorDefs.KnownFollowers;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AnyProfileView;
 	showIfEmpty?: boolean;
 	variant: KnownFollowersVariant;

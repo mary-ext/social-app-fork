@@ -1,10 +1,5 @@
 import type { AnyProfileView } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderateProfile,
-	type ModerationOptions,
-} from '@atcute/bluesky-moderation';
+import { moderateProfile, type ModerationContext, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 
@@ -21,7 +16,7 @@ export function AvatarStack({
 	profiles,
 	size = 30,
 }: {
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 	numPending?: number;
 	profiles: AnyProfileView[];
 	size?: number;
@@ -43,10 +38,7 @@ export function AvatarStack({
 					{item.profile && moderationOpts ? (
 						<UserAvatar
 							avatar={item.profile.avatar}
-							moderation={getDisplayRestrictions(
-								moderateProfile(item.profile, moderationOpts),
-								DisplayContext.ProfileMedia,
-							)}
+							moderation={resolveProfile(moderateProfile(item.profile, moderationOpts), 'view').media}
 							noBorder
 							size={size}
 							type={item.profile.associated?.labeler ? 'labeler' : 'user'}

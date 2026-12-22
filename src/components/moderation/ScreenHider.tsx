@@ -1,6 +1,6 @@
-import { type PropsWithChildren, useState } from 'react';
+import type { PropsWithChildren } from 'react';
 
-import { type DisplayRestrictions, ModerationCauseType } from '@atcute/bluesky-moderation';
+import type { Cover } from '@atcute/bluesky-moderation';
 
 import { useGoBack } from '#/lib/hooks/use-go-back';
 
@@ -14,30 +14,30 @@ import { Button, ButtonText } from '#/components/web/Button';
 import { m } from '#/paraglide/messages';
 
 import * as css from './ScreenHider.css';
+import { useCoverReveal } from './use-cover-reveal';
 
 export function ScreenHider({
 	screenDescription,
-	modui,
+	cover,
 	className,
 	children,
 }: PropsWithChildren<{
 	screenDescription: string;
-	modui: DisplayRestrictions;
+	cover: Cover | null;
 	className?: string;
 }>) {
-	const [override, setOverride] = useState(false);
+	const [isRevealed, setIsRevealed] = useCoverReveal(cover);
 	const onPressBack = useGoBack();
 	const handle = Dialog.useDialogHandle();
-	const blur = modui.blurs[0];
-	const desc = useModerationCauseDescription(blur);
+	const cause = cover?.causes[0];
+	const desc = useModerationCauseDescription(cause);
 
-	if (!blur || override) {
+	if (!cover || isRevealed) {
 		return <div className={className}>{children}</div>;
 	}
 
-	const isNoPwi = !!modui.blurs.find(
-		(cause) =>
-			cause.type === ModerationCauseType.Label && cause.labelDef.identifier === '!no-unauthenticated',
+	const isNoPwi = cover.causes.some(
+		(candidate) => candidate.type === 'label' && candidate.labelDef.identifier === '!no-unauthenticated',
 	);
 	return (
 		<div className={css.container}>
@@ -70,7 +70,7 @@ export function ScreenHider({
 					</Dialog.Trigger>
 				</Text>
 			)}
-			{!isNoPwi && <ModerationDetailsDialog handle={handle} modcause={blur} />}
+			{!isNoPwi && <ModerationDetailsDialog handle={handle} modcause={cause} />}
 			<div className={css.spacer} />
 			<div className={css.buttonRow}>
 				<Button
@@ -83,12 +83,12 @@ export function ScreenHider({
 				>
 					<ButtonText>{m['common.action.goBack']()}</ButtonText>
 				</Button>
-				{!modui.noOverride && (
+				{!cover.noOverride && (
 					<Button
 						className={css.pill}
 						color="secondary"
 						label={m['common.moderation.showAnyway']()}
-						onClick={() => setOverride((v) => !v)}
+						onClick={() => setIsRevealed(true)}
 						size="large"
 						variant="solid"
 					>

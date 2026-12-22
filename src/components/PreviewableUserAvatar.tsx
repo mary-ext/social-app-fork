@@ -1,5 +1,5 @@
 import type { AnyProfileView } from '@atcute/bluesky';
-import type { DisplayRestrictions } from '@atcute/bluesky-moderation';
+import type { Cover } from '@atcute/bluesky-moderation';
 
 import { useQueryClient } from '@tanstack/react-query';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
@@ -21,7 +21,7 @@ import { Link } from '#/components/web/Link';
 import { m } from '#/paraglide/messages';
 
 type PreviewableUserAvatarProps = BaseUserAvatarProps & {
-	moderation?: DisplayRestrictions;
+	moderation?: Cover | null;
 	profile: AnyProfileView;
 	disableHoverCard?: boolean;
 	disableNavigation?: boolean;

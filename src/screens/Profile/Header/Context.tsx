@@ -2,11 +2,10 @@ import { createContext, type ReactNode, use } from 'react';
 
 import type { AppBskyActorDefs } from '@atcute/bluesky';
 import {
-	DisplayContext,
-	getDisplayRestrictions,
 	moderateProfile,
+	type ModerationContext,
 	type ModerationDecision,
-	type ModerationOptions,
+	resolveProfile,
 } from '@atcute/bluesky-moderation';
 
 import { isAbortError } from '#/lib/errors';
@@ -51,7 +50,7 @@ interface ProfileHeaderMeta {
 	isMe: boolean;
 	isPlaceholderProfile: boolean;
 	live: ReturnType<typeof useActorStatus>;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	relationship: ProfileRelationship;
 }
 
@@ -89,7 +88,7 @@ export function ProfileHeaderProvider({
 }: {
 	children: ReactNode;
 	isPlaceholderProfile?: boolean;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	/** Called after a successful follow/unfollow with the new following state. */
 	onFollowChange?: (following: boolean) => void;
 	profile: AppBskyActorDefs.ProfileViewDetailed;
@@ -98,7 +97,7 @@ export function ProfileHeaderProvider({
 	const requireAuth = useRequireAuth();
 	const profile = useProfileShadow<AppBskyActorDefs.ProfileViewDetailed>(profileUnshadowed);
 	const moderation = moderateProfile(profile, moderationOpts);
-	const isContentBlurred = getDisplayRestrictions(moderation, DisplayContext.ProfileView).blurs.length > 0;
+	const isContentBlurred = resolveProfile(moderation, 'view').cover !== null;
 	const live = useActorStatus(profile);
 	const [queueFollow, queueUnfollow] = useProfileFollowMutationQueue(profile);
 	const [, queueUnblock] = useProfileBlockMutationQueue(profile);

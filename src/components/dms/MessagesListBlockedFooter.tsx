@@ -1,15 +1,12 @@
 import type { AnyProfileView } from '@atcute/bluesky';
-import {
-	type BlockingModerationCause,
-	type ModerationDecision,
-	ModerationCauseType,
-} from '@atcute/bluesky-moderation';
+import type { ModerationDecision } from '@atcute/bluesky-moderation';
 
 import { useProfileShadow } from '#/state/cache/profile-shadow';
 import { useProfileBlockMutationQueue } from '#/state/queries/profile/block';
 
 import { BlockedByListDialog } from '#/components/dms/BlockedByListDialog';
 import { LeaveConvoPrompt } from '#/components/dms/LeaveConvoPrompt';
+import { getBlockInfo } from '#/components/dms/util';
 import * as Prompt from '#/components/Prompt';
 import { Text } from '#/components/Text';
 import { Button, ButtonIcon, ButtonText } from '#/components/web/Button';
@@ -38,11 +35,7 @@ export function MessagesListBlockedFooter({
 	const leaveConvoPromptHandle = Prompt.usePromptHandle();
 	const blockedByListPromptHandle = Prompt.usePromptHandle();
 
-	const blocks = moderation.causes.filter(
-		(cause): cause is BlockingModerationCause => cause.type === ModerationCauseType.Blocking,
-	);
-	const listBlocks = blocks.filter((block) => block.source !== null);
-	const userBlock = blocks.find((block) => block.source === null);
+	const { listBlocks, userBlock } = getBlockInfo(moderation);
 
 	const isBlocking = !!userBlock || !!listBlocks.length;
 

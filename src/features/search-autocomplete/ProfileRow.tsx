@@ -1,4 +1,4 @@
-import { DisplayContext, getDisplayRestrictions, moderateProfile } from '@atcute/bluesky-moderation';
+import { moderateProfile, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { useModerationOpts } from '#/state/moderation/moderation-opts';
 
@@ -13,7 +13,7 @@ import * as styles from './ProfileRow.css';
 export function ProfileRow({ row }: { row: Extract<ListRow, { kind: 'profile' }> }) {
 	const moderationOpts = useModerationOpts();
 	const moderation = moderationOpts
-		? getDisplayRestrictions(moderateProfile(row.profile, moderationOpts), DisplayContext.ProfileMedia)
+		? resolveProfile(moderateProfile(row.profile, moderationOpts), 'view').media
 		: undefined;
 
 	return (

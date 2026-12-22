@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { AnyProfileView, AppBskyNotificationDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { cleanError } from '#/lib/errors';
 
@@ -48,7 +48,7 @@ export function SubscribeProfileDialogBody({
 }: {
 	handle: Dialog.DialogHandle;
 	profile: AnyProfileView;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	includeProfile?: boolean;
 }) {
 	const initialState = parseActivitySubscription(profile.viewer?.activitySubscription);

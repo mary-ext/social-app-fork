@@ -1,9 +1,8 @@
 import { useState } from 'react';
 
-import { type ModerationCause, ModerationCauseType } from '@atcute/bluesky-moderation';
+import type { ModerationCause } from '@atcute/bluesky-moderation';
 
 import { useConstant } from '#/lib/hooks/use-constant';
-import type { AppModerationCause } from '#/lib/moderation/causes';
 import { profileTarget } from '#/lib/routes/targets';
 
 import { useModerationCauseDescription } from '#/state/moderation/use-moderation-cause-description';
@@ -27,7 +26,7 @@ import * as styles from './ModerationDetailsDialog.css';
 
 export interface ModerationDetailsDialogProps {
 	handle: Dialog.DialogHandle;
-	modcause?: AppModerationCause | ModerationCause;
+	modcause?: ModerationCause;
 }
 
 /**
@@ -44,13 +43,13 @@ export function ModerationDetailsDialogBody({ handle, modcause }: ModerationDeta
 
 	// appeal eligibility: a label cause on the current user's own content that they didn't self-apply.
 	const canAppeal =
-		modcause?.type === ModerationCauseType.Label &&
+		modcause?.type === 'label' &&
 		!!currentAccount &&
 		modcause.label.src !== currentAccount.did &&
 		(modcause.label.uri === currentAccount.did ||
 			modcause.label.uri.startsWith('at://' + currentAccount.did + '/'));
 
-	if (isAppealing && modcause?.type === ModerationCauseType.Label) {
+	if (isAppealing && modcause?.type === 'label') {
 		return (
 			<div className={styles.main}>
 				<AppealForm handle={handle} label={modcause.label} onPressBack={() => setIsAppealing(false)} />
@@ -60,74 +59,84 @@ export function ModerationDetailsDialogBody({ handle, modcause }: ModerationDeta
 
 	let name;
 	let description;
-	if (!modcause) {
-		name = m['common.moderation.contentWarning']();
-		description = m['common.moderation.generalWarning']();
-	} else if (modcause.type === 'replyHidden') {
-		const isYou = currentAccount?.did === modcause.source.did;
-		name = isYou ? m['common.thread.replyHiddenByYou']() : m['common.thread.replyHiddenByAuthor']();
-		description = isYou ? m['common.thread.youHidReply']() : m['common.thread.authorHiddenReply']();
-	} else if (modcause.type === ModerationCauseType.Blocking) {
-		if (modcause.source) {
-			const list = modcause.source;
-			name = m['common.block.byList.title']();
-			description = (
-				<Trans
-					message={m['common.block.byList.message']}
-					inputs={{ name: list.name }}
-					markup={{
-						t0: ({ children }) => (
-							<ModerationListLink list={list} size="sm">
-								{children}
-							</ModerationListLink>
-						),
-					}}
-				/>
-			);
-		} else {
-			name = m['common.block.byYou.title']();
-			description = m['common.block.byYou.message']();
+	switch (modcause?.type) {
+		case undefined: {
+			name = m['common.moderation.contentWarning']();
+			description = m['common.moderation.generalWarning']();
+			break;
 		}
-	} else if (modcause.type === ModerationCauseType.BlockedBy) {
-		name = m['common.block.blocksYou.title']();
-		description = m['common.block.blocksYou.message']();
-	} else if (modcause.type === ModerationCauseType.MutedPermanent) {
-		if (modcause.source) {
-			const list = modcause.source;
-			name = m['common.mute.byList.title']();
-			description = (
-				<Trans
-					message={m['common.mute.byList.message']}
-					inputs={{ name: list.name }}
-					markup={{
-						t0: ({ children }) => (
-							<ModerationListLink list={list} size="sm">
-								{children}
-							</ModerationListLink>
-						),
-					}}
-				/>
-			);
-		} else {
-			name = m['common.mute.byYou.title']();
-			description = m['common.mute.byYou.message']();
+		case 'reply-hidden': {
+			const isYou = currentAccount?.did === modcause.source;
+			name = isYou ? m['common.thread.replyHiddenByYou']() : m['common.thread.replyHiddenByAuthor']();
+			description = isYou ? m['common.thread.youHidReply']() : m['common.thread.authorHiddenReply']();
+			break;
 		}
-	} else if (modcause.type === ModerationCauseType.MutedTemporary) {
-		name = m['common.mute.byYou.title']();
-		description = m['common.mute.byYou.message']();
-	} else if (modcause.type === ModerationCauseType.MutedKeyword) {
-		name = m['common.mutedWord.postHidden']();
-		description = m['common.mutedWord.hiddenTag']();
-	} else if (modcause.type === ModerationCauseType.Hidden) {
-		name = m['common.thread.postHiddenByYou']();
-		description = m['common.thread.youHidPost']();
-	} else if (modcause.type === ModerationCauseType.Label) {
-		name = desc.name;
-		description = <Text size="md">{desc.description}</Text>;
-	} else {
-		// should never happen
-		name = '';
-		description = '';
+		case 'blocking': {
+			if (modcause.source) {
+				const list = modcause.source;
+				name = m['common.block.byList.title']();
+				description = (
+					<Trans
+						message={m['common.block.byList.message']}
+						inputs={{ name: list.name }}
+						markup={{
+							t0: ({ children }) => (
+								<ModerationListLink list={list} size="sm">
+									{children}
+								</ModerationListLink>
+							),
+						}}
+					/>
+				);
+			} else {
+				name = m['common.block.byYou.title']();
+				description = m['common.block.byYou.message']();
+			}
+			break;
+		}
+		case 'blocked-by': {
+			name = m['common.block.blocksYou.title']();
+			description = m['common.block.blocksYou.message']();
+			break;
+		}
+		case 'muted': {
+			if (modcause.source.type === 'list') {
+				const list = modcause.source.list;
+				name = m['common.mute.byList.title']();
+				description = (
+					<Trans
+						message={m['common.mute.byList.message']}
+						inputs={{ name: list.name }}
+						markup={{
+							t0: ({ children }) => (
+								<ModerationListLink list={list} size="sm">
+									{children}
+								</ModerationListLink>
+							),
+						}}
+					/>
+				);
+			} else {
+				name = m['common.mute.byYou.title']();
+				description = m['common.mute.byYou.message']();
+			}
+			break;
+		}
+		case 'muted-keyword': {
+			name = m['common.mutedWord.postHidden']();
+			description = m['common.mutedWord.hiddenTag']();
+			break;
+		}
+		case 'hidden': {
+			name = m['common.thread.postHiddenByYou']();
+			description = m['common.thread.youHidPost']();
+			break;
+		}
+		case 'label': {
+			name = desc.name;
+			description = <Text size="md">{desc.description}</Text>;
+			break;
+		}
 	}
 
 	const sourceName = desc.source || desc.sourceDisplayName || m['common.moderation.unknownLabeler']();
@@ -167,7 +176,7 @@ export function ModerationDetailsDialogBody({ handle, modcause }: ModerationDeta
 				)}
 			</div>
 
-			{modcause?.type === ModerationCauseType.Label && (
+			{modcause?.type === 'label' && (
 				<div className={styles.labelBand}>
 					{modcause.source === null ? (
 						<Text size="md">{m['common.moderation.appliedByAuthor']()}</Text>

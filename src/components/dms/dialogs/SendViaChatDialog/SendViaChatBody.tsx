@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { AnyProfileView, ChatBskyConvoDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import type { Did } from '@atcute/lexicons';
 
 import { mapDefined } from '@mary-ext/array-fns';
@@ -184,7 +184,7 @@ function ShareRow({
 	row,
 }: {
 	canCreateGroups: boolean;
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 	onSelectConversation: (convoId: string) => void;
 	onSelectRecipient: (did: Did) => void;
 	onStartGroup: () => void;
@@ -216,7 +216,7 @@ function ExistingChatRow({
 	onSelect,
 	row,
 }: {
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	onSelect: (convoId: string) => void;
 	row: ExistingChatRowModel;
 }) {

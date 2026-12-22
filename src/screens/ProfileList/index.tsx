@@ -1,5 +1,5 @@
 import type { AppBskyGraphDefs } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderateList } from '@atcute/bluesky-moderation';
+import { moderateList, resolveContent } from '@atcute/bluesky-moderation';
 
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -88,10 +88,7 @@ function ProfileListScreenInner() {
 	const moderation = moderateList(list, moderationOpts);
 
 	return (
-		<Hider.Outer
-			allowOverride={isOwner}
-			modui={getDisplayRestrictions(moderation, DisplayContext.ContentView)}
-		>
+		<Hider.Outer allowOverride={isOwner} cover={resolveContent(moderation, 'view').cover}>
 			<Hider.Mask>
 				<ListHiddenScreen list={list} preferences={preferences} />
 			</Hider.Mask>

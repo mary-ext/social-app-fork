@@ -1,4 +1,4 @@
-import { interpretLabelerDefinition } from '@atcute/bluesky-moderation';
+import { interpretLabelerDefinitions } from '@atcute/bluesky-moderation';
 
 import { APP_LABELERS } from '#/lib/moderation/labelers';
 
@@ -24,9 +24,7 @@ export function useMyLabelersQuery() {
 export function useLabelDefinitionsQuery() {
 	const labelers = useMyLabelersQuery();
 	return {
-		labelDefs: Object.fromEntries(
-			(labelers.data || []).map((labeler) => [labeler.creator.did, interpretLabelerDefinition(labeler)]),
-		),
+		labelDefs: interpretLabelerDefinitions(labelers.data || []),
 		labelers: labelers.data || [],
 	};
 }

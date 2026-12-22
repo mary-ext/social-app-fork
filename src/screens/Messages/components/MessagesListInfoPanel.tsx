@@ -1,4 +1,4 @@
-import { DisplayContext, getDisplayRestrictions, moderateProfile } from '@atcute/bluesky-moderation';
+import { moderateProfile, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { isInvalidHandle, sanitizeDisplayName } from '#/lib/display-names';
 import { profileTarget } from '#/lib/routes/targets';
@@ -33,7 +33,7 @@ export function MessagesListInfoPanel({ convo }: { convo: Extract<ConvoWithDetai
 		moderationOpts && profile.displayName
 			? sanitizeDisplayName(
 					profile.displayName,
-					getDisplayRestrictions(moderateProfile(profile, moderationOpts), DisplayContext.ProfileBio),
+					resolveProfile(moderateProfile(profile, moderationOpts), 'view').text,
 				)
 			: '';
 	const profileLink = profile.handle && !isInvalidHandle(profile.handle) ? profile.handle : profile.did;

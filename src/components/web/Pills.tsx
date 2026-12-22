@@ -4,7 +4,6 @@ import type { ModerationCause } from '@atcute/bluesky-moderation';
 
 import { clsx } from 'clsx';
 
-import type { AppModerationCause } from '#/lib/moderation/causes';
 import { BSKY_LABELER_DID } from '#/lib/moderation/labelers';
 
 import { useModerationCauseDescription } from '#/state/moderation/use-moderation-cause-description';
@@ -17,8 +16,6 @@ import * as styles from '#/components/web/Pills.css';
 
 import RepostOffIcon from '#/icons/central/ArrowsRepeatRightLeftOff_round_outlined_radius1_stroke2.svg';
 import { m } from '#/paraglide/messages';
-
-export type { AppModerationCause };
 
 export type CommonProps = {
 	size?: 'lg' | 'sm';
@@ -34,7 +31,7 @@ export function Row({
 }
 
 export type LabelProps = {
-	cause: AppModerationCause | ModerationCause;
+	cause: ModerationCause;
 	/**
 	 * When true, render a static pill that doesn't open the moderation-details dialog (e.g. inside a hover
 	 * card).

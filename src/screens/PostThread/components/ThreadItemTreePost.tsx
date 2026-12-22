@@ -1,19 +1,16 @@
 import type { ReactNode } from 'react';
 
 import type { AppBskyFeedDefs, AppBskyFeedThreadgate } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions } from '@atcute/bluesky-moderation';
-import { parseCanonicalResourceUri } from '@atcute/lexicons/syntax';
+import { resolveContent } from '@atcute/bluesky-moderation';
 
 import { clsx } from 'clsx';
 
-import type { AppModerationCause } from '#/lib/moderation/causes';
 import type { Richtext } from '#/lib/rich-text';
 import { postUriToTarget } from '#/lib/routes/targets';
 
 import { POST_TOMBSTONE, type Shadow, usePostShadow } from '#/state/cache/post-shadow';
+import { useReplyModeration } from '#/state/moderation/use-reply-moderation';
 import type { ThreadItem } from '#/state/queries/thread/types';
-import { useSession } from '#/state/session';
-import { useIsReplyHidden } from '#/state/threadgate-hidden-replies';
 
 import { useOpenComposer, type OnPostSuccessData } from '#/features/composer/open-composer';
 
@@ -146,31 +143,21 @@ function ThreadItemTreePostInner({
 	threadgateRecord?: AppBskyFeedThreadgate.Main;
 }): ReactNode {
 	const { openComposer } = useOpenComposer();
-	const { currentAccount } = useSession();
 
 	const post = item.value.post;
 	const record = item.value.post.record;
-	const moderation = item.moderation;
 	const richText: Richtext = {
 		text: record.text,
 		facets: record.facets,
 	};
 	const threadRootUri = record.reply?.root?.uri || post.uri;
 	const threadTarget = postUriToTarget(post.uri);
-	const isPostHiddenByThreadgate = useIsReplyHidden(post.uri, threadgateRecord);
-	let additionalPostAlerts: AppModerationCause[] = [];
-	{
-		const isControlledByViewer = parseCanonicalResourceUri(threadRootUri).repo === currentAccount?.did;
-		if (isControlledByViewer && isPostHiddenByThreadgate) {
-			additionalPostAlerts = [
-				{
-					type: 'replyHidden',
-					source: { type: 'user', did: currentAccount?.did },
-					priority: 6,
-				},
-			];
-		}
-	}
+	const moderation = useReplyModeration(item.moderation, {
+		uri: post.uri,
+		rootUri: threadRootUri,
+		threadgateRecord,
+	});
+	const modui = resolveContent(moderation, 'list');
 
 	const onPressReply = () => {
 		openComposer({
@@ -188,11 +175,10 @@ function ThreadItemTreePostInner({
 					ref={linkRef}
 					to={threadTarget}
 					disabled={overrides?.moderation === true}
-					modui={getDisplayRestrictions(moderation, DisplayContext.ContentList)}
+					modui={modui}
 					iconSize={42}
 					iconClassName={css.hiderIcon}
 					profile={post.author}
-					interpretFilterAsBlur
 				>
 					<ThreadItemTreePostInnerWrapper item={item}>
 						<div className={css.bodyColumn}>
@@ -216,11 +202,7 @@ function ThreadItemTreePostInner({
 								<ChildReplyLine show={item.ui.showChildReplyLine} />
 								<div className={clsx(css.contentColumn, item.ui.isLastChild && css.contentColumnLastChild)}>
 									<LabelsOnMyPost className={css.labelsOnMe} post={post} />
-									<PostAlerts
-										additionalCauses={additionalPostAlerts}
-										className={css.postAlerts}
-										modui={getDisplayRestrictions(moderation, DisplayContext.ContentList)}
-									/>
+									<PostAlerts className={css.postAlerts} modui={modui} />
 									{richText?.text ? (
 										<ClampedPostText authorHandle={post.author.handle} richText={richText} />
 									) : null}
@@ -229,7 +211,7 @@ function ThreadItemTreePostInner({
 										<Embed
 											embed={post.embed}
 											moderation={moderation}
-											postAuthorDid={post.author.did}
+											post={post}
 											viewContext={PostEmbedViewContext.Feed}
 										/>
 									)}

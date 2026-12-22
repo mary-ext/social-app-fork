@@ -1,9 +1,9 @@
 import type { ChatBskyConvoDefs } from '@atcute/bluesky';
 import {
-	DisplayContext,
-	getDisplayRestrictions,
 	moderateProfile,
-	type ModerationOptions,
+	type ModerationContext,
+	resolveContent,
+	resolveProfile,
 } from '@atcute/bluesky-moderation';
 
 import { conversationTarget } from '#/lib/routes/targets';
@@ -15,7 +15,7 @@ import { useSession } from '#/state/session';
 import { useActorStatus } from '#/features/live-now/use-actor-status';
 
 import { AvatarBubbles } from '#/components/AvatarBubbles';
-import { type ConvoWithDetails, parseConvoView } from '#/components/dms/util';
+import { type ConvoWithDetails, isBlockedAccount, parseConvoView } from '#/components/dms/util';
 import { PostAlerts } from '#/components/moderation/PostAlerts';
 import { UserAvatar } from '#/components/UserAvatar';
 import { KnownFollowers } from '#/components/web/KnownFollowers';
@@ -24,7 +24,7 @@ import { m } from '#/paraglide/messages';
 
 import * as ChatRow from './ChatRow';
 import * as css from './ChatRow.css';
-import { getLastMessagePreview, isBlockedAccount, isDimmed, usePrecacheConvo } from './ChatRowData';
+import { getLastMessagePreview, isDimmed, usePrecacheConvo } from './ChatRowData';
 import { AcceptChatButton, DeleteChatButton, RejectMenu } from './RequestButtons';
 import { useIsWithinSplitView } from './splitView/context';
 
@@ -58,7 +58,7 @@ function DirectRequestItem({
 	moderationOpts,
 }: {
 	convo: Extract<ConvoWithDetails, { kind: 'direct' }>;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 }) {
 	const { currentAccount } = useSession();
 	const { isWithinLeftPanel } = useIsWithinSplitView();
@@ -99,7 +99,7 @@ function DirectRequestItem({
 				<UserAvatar
 					avatar={profile.avatar}
 					live={status.isActive}
-					moderation={getDisplayRestrictions(moderation, DisplayContext.ProfileMedia)}
+					moderation={resolveProfile(moderation, 'view').media}
 					size={40}
 					type={profile.associated?.labeler ? 'labeler' : 'user'}
 				/>
@@ -112,11 +112,7 @@ function DirectRequestItem({
 						{(convo.view.muted || blocked) && <ChatRow.MutedIcon />}
 					</ChatRow.TitleRow>
 
-					<PostAlerts
-						className={css.postAlerts}
-						modui={getDisplayRestrictions(moderation, DisplayContext.ContentList)}
-						size="sm"
-					/>
+					<PostAlerts className={css.postAlerts} modui={resolveContent(moderation, 'list')} size="sm" />
 
 					<ChatRow.LastMessage dim={dim} icon={preview.Icon} unread={false}>
 						{preview.text}
@@ -146,7 +142,7 @@ function GroupRequestItem({
 	moderationOpts,
 }: {
 	convo: Extract<ConvoWithDetails, { kind: 'group' }>;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 }) {
 	const { currentAccount } = useSession();
 	const { isWithinLeftPanel } = useIsWithinSplitView();

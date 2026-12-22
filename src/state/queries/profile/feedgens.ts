@@ -1,15 +1,11 @@
 import type { AppBskyFeedGetActorFeeds } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderateFeedGenerator,
-	ModerationCauseType,
-} from '@atcute/bluesky-moderation';
+import { moderateFeedGenerator, shouldFilter } from '@atcute/bluesky-moderation';
 import { ok } from '@atcute/client';
 import type { Did } from '@atcute/lexicons';
 
 import { type InfiniteData, type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
 
+import { withoutMutes } from '#/lib/moderation/causes';
 import { STALE } from '#/lib/query/const';
 
 import { useModerationOpts } from '#/state/moderation/moderation-opts';
@@ -60,9 +56,7 @@ export function useProfileFeedgensQuery(did: Did) {
 							// filter by labels
 							.filter((list) => {
 								const decision = moderateFeedGenerator(list, moderationOpts!);
-								return !getDisplayRestrictions(decision, DisplayContext.ContentList).filters.some(
-									(cause) => cause.type !== ModerationCauseType.MutedPermanent,
-								);
+								return !shouldFilter(withoutMutes(decision), 'content');
 							}),
 					};
 				}),

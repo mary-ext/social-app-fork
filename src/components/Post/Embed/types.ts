@@ -1,6 +1,5 @@
 import type { AppBskyFeedDefs } from '@atcute/bluesky';
 import type { ModerationDecision } from '@atcute/bluesky-moderation';
-import type { Did } from '@atcute/lexicons';
 
 export enum PostEmbedViewContext {
 	ChatMessage = 'ChatMessage',
@@ -13,7 +12,8 @@ export type CommonProps = {
 	isWithinQuote?: boolean;
 	moderation?: ModerationDecision;
 	onOpen?: () => void;
-	postAuthorDid?: Did;
+	/** the post embedding this, if any. */
+	post?: AppBskyFeedDefs.PostView;
 	viewContext?: PostEmbedViewContext;
 };
 

@@ -1,5 +1,5 @@
 import type { AnyProfileView } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { cleanError } from '#/lib/errors';
 
@@ -161,7 +161,7 @@ function SubscriptionRow({
 	moderationOpts,
 	profile: unshadowed,
 }: {
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AnyProfileView;
 }) {
 	const profile = useProfileShadow(unshadowed);

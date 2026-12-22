@@ -1,5 +1,4 @@
 import type { AnyProfileView } from '@atcute/bluesky';
-import type { BlockingModerationCause } from '@atcute/bluesky-moderation';
 
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -20,7 +19,7 @@ import { ReportDialog } from '#/features/reporting/ReportDialog';
 import * as Dialog from '#/components/Dialog';
 import { BlockedByListDialog } from '#/components/dms/BlockedByListDialog';
 import { LeaveConvoPrompt } from '#/components/dms/LeaveConvoPrompt';
-import { getConvoReportSubject, type ConvoWithDetails } from '#/components/dms/util';
+import { type BlockInfo, type ConvoWithDetails, getConvoReportSubject } from '#/components/dms/util';
 import * as Menu from '#/components/Menu';
 import * as Prompt from '#/components/Prompt';
 import * as Toast from '#/components/Toast';
@@ -35,11 +34,6 @@ import PersonX from '#/icons/central/PeopleRemove_round_outlined_radius1_stroke2
 import Unmute from '#/icons/central/VolumeFull_round_outlined_radius1_stroke2.svg';
 import { m } from '#/paraglide/messages';
 import { useRouter } from '#/router';
-
-export type BlockInfo = {
-	listBlocks: BlockingModerationCause[];
-	userBlock?: BlockingModerationCause;
-};
 
 /**
  * The conversation menu's popup and the dialogs its items open. Mounted by {@link ConvoMenu} once the menu has

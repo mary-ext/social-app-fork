@@ -2,16 +2,15 @@ import {
 	type InterpretedLabelDefinition,
 	LabelFlags,
 	type LabelPreference,
+	resolveLabelPreference,
 } from '@atcute/bluesky-moderation';
 import type { Did } from '@atcute/lexicons';
 
-import { resolveGlobalLabelPreference } from '#/lib/moderation/preferences';
+import { toLabelPreferences } from '#/lib/moderation/preferences';
 
 import { getLabelStrings } from '#/state/moderation/use-label-info';
 import { usePreferencesSetContentLabelMutation } from '#/state/queries/preferences/content-labels';
 import { usePreferencesQuery } from '#/state/queries/preferences/preferences';
-
-import { LOCALE } from '#/locale/intl/locale';
 
 import * as Radio from '#/components/primitives/radio';
 import * as Settings from '#/components/Settings';
@@ -57,7 +56,7 @@ export function LabelerLabelRow({
 	const { identifier } = labelDefinition;
 	const { data: preferences } = usePreferencesQuery();
 	const { isPending, mutate, variables } = usePreferencesSetContentLabelMutation();
-	const labelStrings = getLabelStrings(LOCALE, labelDefinition);
+	const labelStrings = getLabelStrings(labelDefinition);
 
 	const adultOnly = !!(labelDefinition.flags & LabelFlags.AdultOnly);
 	const adultDisabled = adultOnly && !preferences?.moderationPrefs.adultContentEnabled;
@@ -83,7 +82,7 @@ export function LabelerLabelRow({
 	const pref = current ? adjust(current) : undefined;
 	const inherited = adjust(
 		preferences
-			? resolveGlobalLabelPreference(preferences.moderationPrefs, labelDefinition)
+			? resolveLabelPreference(labelDefinition, toLabelPreferences(preferences.moderationPrefs))
 			: labelDefinition.defaultPref,
 	);
 	const effective = adultDisabled ? 'hide' : (pref ?? inherited);

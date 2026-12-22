@@ -1,12 +1,7 @@
 import type { CSSProperties } from 'react';
 
 import type { AppBskyFeedDefs, AppBskyFeedPost } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderatePost,
-	type ModerationDecision,
-} from '@atcute/bluesky-moderation';
+import { moderatePost, type ModerationDecision, resolveProfile } from '@atcute/bluesky-moderation';
 import { parseCanonicalResourceUri } from '@atcute/lexicons/syntax';
 
 import { useQueryClient } from '@tanstack/react-query';
@@ -110,7 +105,6 @@ function PostInner({
 	const { focusWithin, itemProps } = useNavigablePost();
 
 	const galleryOffsetStyles = maybeApplyGalleryOffsetStyles({
-		additionalCauses: [],
 		moderation,
 		post,
 	});
@@ -128,7 +122,7 @@ function PostInner({
 							<PreviewableUserAvatar
 								size={36}
 								profile={post.author}
-								moderation={getDisplayRestrictions(moderation, DisplayContext.ProfileMedia)}
+								moderation={resolveProfile(moderation, 'view').media}
 								type={post.author.associated?.labeler ? 'labeler' : 'user'}
 								tabIndex={-1}
 							/>

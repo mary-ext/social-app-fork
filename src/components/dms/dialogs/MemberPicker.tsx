@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react';
 
 import type { AnyProfileView } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import type { Did } from '@atcute/lexicons';
 
 import { mapDefined } from '@mary-ext/array-fns';
@@ -181,7 +181,7 @@ function MemberRow({
 }: {
 	atLimit: boolean;
 	memberDids: ReadonlySet<string>;
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 	row: MemberListRow;
 }) {
 	switch (row.kind) {
@@ -233,7 +233,7 @@ function MemberChips({
 	onRemove,
 }: {
 	members: AnyProfileView[];
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	onRemove: (did: string) => void;
 }) {
 	return (
@@ -322,7 +322,7 @@ export function ProfilePickerRow({
 	onSelect,
 	row,
 }: {
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 	onSelect: (did: Did) => void;
 	row: ProfileRow;
 }) {
@@ -405,7 +405,7 @@ export function ProfileRowContent({
 }: {
 	disabledMessage?: string;
 	enabled: boolean;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AnyProfileView;
 	trailing?: ReactNode;
 }) {

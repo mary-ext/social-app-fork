@@ -1,7 +1,7 @@
 import { memo, type ReactNode } from 'react';
 
 import type { AnyProfileView } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import type { ResourceUri } from '@atcute/lexicons';
 
 import { cleanError } from '#/lib/errors';
@@ -33,7 +33,7 @@ export const ListMember = memo(function ListMember({
 	isOwner?: boolean;
 	list: ResourceUri;
 	membershipUri: ResourceUri;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AnyProfileView;
 }): ReactNode {
 	const removePromptHandle = Prompt.usePromptHandle();

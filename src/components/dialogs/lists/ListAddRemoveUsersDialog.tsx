@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react';
 
 import type { AnyProfileView, AppBskyGraphDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import type { ResourceUri } from '@atcute/lexicons';
 
 import { useQueries } from '@tanstack/react-query';
@@ -205,7 +205,7 @@ function UserResult({
 	pending,
 	profile,
 }: {
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	pending: boolean;
 	profile: AnyProfileView;
 }) {

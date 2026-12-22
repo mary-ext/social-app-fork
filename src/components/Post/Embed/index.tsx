@@ -1,20 +1,13 @@
 import { lazy, type ReactNode, Suspense } from 'react';
 
+import { type AppBskyEmbedExternal, type AppBskyEmbedRecord, unwrapEmbed } from '@atcute/bluesky';
 import {
-	type AppBskyEmbedExternal,
-	type AppBskyEmbedRecord,
-	type AppBskyFeedDefs,
-	unwrapEmbed,
-} from '@atcute/bluesky';
-import {
-	DisplayContext,
-	type DisplayRestrictions,
-	getDisplayRestrictions,
-	mergeDisplayRestrictions,
+	type Cover,
+	mergeCovers,
 	moderateExternalView,
 	moderatePost,
+	resolveContent,
 } from '@atcute/bluesky-moderation';
-import type { $type } from '@atcute/lexicons';
 
 import { useQueryClient } from '@tanstack/react-query';
 import { clsx } from 'clsx';
@@ -24,6 +17,7 @@ import { getPostRecord } from '#/lib/api/record-casts';
 import { resolveUrlToLink } from '#/lib/links/app-url';
 import { postUriToTarget } from '#/lib/routes/targets';
 
+import { embedViewRecordToPostView } from '#/state/cache/finder-utils';
 import { useModerationOpts } from '#/state/moderation/moderation-opts';
 import { unstableCacheProfileView } from '#/state/queries/profile/unstable-cache';
 import { useSession } from '#/state/session';
@@ -104,28 +98,33 @@ function MediaEmbed({
 }: CommonProps & {
 	media: NonNullable<ReturnType<typeof unwrapEmbed>['media']>;
 }) {
-	const modui = rest.moderation
-		? getDisplayRestrictions(rest.moderation, DisplayContext.ContentMedia)
-		: undefined;
+	const cover = rest.moderation && resolveContent(rest.moderation, 'view').media;
 
 	switch (media.$type) {
 		case 'app.bsky.embed.images#view':
 		case 'app.bsky.embed.gallery#view': {
 			return (
-				<ContentHider modui={modui} activeClassName={css.activeMargin}>
+				<ContentHider cover={cover} activeClassName={css.activeMargin}>
 					<ImageEmbed embed={media} {...rest} />
 				</ContentHider>
 			);
 		}
 		case 'app.bsky.embed.external#view': {
 			if (isStandardSiteEmbed(media.external)) {
-				return <StandardSiteCardEmbed external={media.external} modui={modui} onOpen={rest.onOpen} />;
+				return (
+					<StandardSiteCardEmbed
+						external={media.external}
+						cover={cover}
+						post={rest.post}
+						onOpen={rest.onOpen}
+					/>
+				);
 			}
 
 			const target = parseTangledStringUrl(media.external.uri);
 			if (target) {
 				return (
-					<ContentHider modui={modui} activeClassName={css.activeMargin}>
+					<ContentHider cover={cover} activeClassName={css.activeMargin}>
 						<Suspense fallback={<TangledStringPlaceholder className={css.externalCardGap} />}>
 							<TangledStringEmbed target={target} onOpen={rest.onOpen} className={css.externalCardGap} />
 						</Suspense>
@@ -136,21 +135,21 @@ function MediaEmbed({
 			const chatInviteCode = externalLink?.kind === 'chatInvite' ? externalLink.code : undefined;
 			if (chatInviteCode) {
 				return (
-					<ContentHider modui={modui} activeClassName={css.activeMargin}>
+					<ContentHider cover={cover} activeClassName={css.activeMargin}>
 						<ChatInviteEmbed code={chatInviteCode} link={media.external} onOpen={rest.onOpen} />
 					</ContentHider>
 				);
 			}
 			return (
-				<ContentHider modui={modui} activeClassName={css.activeMargin}>
+				<ContentHider cover={cover} activeClassName={css.activeMargin}>
 					<ExternalEmbed link={media.external} onOpen={rest.onOpen} className={css.externalCardGap} />
 				</ContentHider>
 			);
 		}
 		case 'app.bsky.embed.video#view': {
 			return (
-				<ContentHider modui={modui} activeClassName={css.activeMargin}>
-					<VideoEmbed embed={media} authorDid={rest.postAuthorDid} />
+				<ContentHider cover={cover} activeClassName={css.activeMargin}>
+					<VideoEmbed embed={media} authorDid={rest.post?.author.did} />
 				</ContentHider>
 			);
 		}
@@ -220,7 +219,7 @@ function RecordEmbed({
 			return <PostPlaceholderText>{m['components.post.state.deleted']()}</PostPlaceholderText>;
 		}
 		case 'app.bsky.embed.record#viewBlocked': {
-			return <BlockedEmbed embed={record} postAuthorDid={rest.postAuthorDid} />;
+			return <BlockedEmbed embed={record} postAuthorDid={rest.post?.author.did} />;
 		}
 		case 'app.bsky.embed.record#viewDetached': {
 			return <PostDetachedEmbed embed={record} />;
@@ -232,29 +231,27 @@ function RecordEmbed({
 }
 
 function StandardSiteCardEmbed({
+	cover: postCover,
 	external,
-	modui: postModui,
+	post,
 	onOpen,
 }: {
+	cover: Cover | null | undefined;
 	external: AppBskyEmbedExternal.ViewExternal;
-	modui: DisplayRestrictions | undefined;
+	post: CommonProps['post'];
 	onOpen: CommonProps['onOpen'];
 }) {
 	const moderationOpts = useModerationOpts();
 
-	let modui = postModui;
-	if (moderationOpts && external.labels?.length) {
-		// post moderation excludes external-view labels; the card needs both content and media restrictions.
-		const decision = moderateExternalView(external, moderationOpts);
-		modui = mergeDisplayRestrictions(
-			postModui,
-			getDisplayRestrictions(decision, DisplayContext.ContentView),
-			getDisplayRestrictions(decision, DisplayContext.ContentMedia),
-		);
+	let cover = postCover;
+	if (moderationOpts) {
+		// post moderation excludes the external view's labels and owner
+		const modui = resolveContent(moderateExternalView(external, moderationOpts, { post }), 'view');
+		cover = mergeCovers(postCover, modui.cover, modui.media);
 	}
 
 	return (
-		<ContentHider modui={modui} activeClassName={css.activeMargin}>
+		<ContentHider cover={cover} activeClassName={css.activeMargin}>
 			<Suspense fallback={<ExternalEmbed link={external} onOpen={onOpen} className={css.externalCardGap} />}>
 				<StandardSiteEmbed view={external} onOpen={onOpen} className={css.standardSiteGap} />
 			</Suspense>
@@ -294,22 +291,8 @@ export function QuoteEmbed({
 	className?: string;
 }) {
 	const moderationOpts = useModerationOpts();
-	// a quoted record is a post view under different field names; reshape it to reuse the post path
-	const quote: $type.enforce<AppBskyFeedDefs.PostView> = {
-		$type: 'app.bsky.feed.defs#postView',
-		author: embed.author,
-		cid: embed.cid,
-		embed: embed.embeds?.[0],
-		indexedAt: embed.indexedAt,
-		labels: embed.labels,
-		likeCount: embed.likeCount,
-		quoteCount: embed.quoteCount,
-		record: embed.value,
-		replyCount: embed.replyCount,
-		repostCount: embed.repostCount,
-		uri: embed.uri,
-	};
-	const moderation = moderationOpts ? moderatePost(quote, moderationOpts) : undefined;
+	const quote = embedViewRecordToPostView(embed);
+	const moderation = moderationOpts ? moderatePost(embed, moderationOpts) : undefined;
 
 	const queryClient = useQueryClient();
 	const itemTarget = postUriToTarget(quote.uri);
@@ -351,17 +334,14 @@ export function QuoteEmbed({
 				linkDisabled
 			/>
 			{moderation ? (
-				<PostAlerts
-					className={css.postAlerts}
-					modui={getDisplayRestrictions(moderation, DisplayContext.ContentView)}
-				/>
+				<PostAlerts className={css.postAlerts} modui={resolveContent(moderation, 'view')} />
 			) : null}
 			{quoteText}
 			{quote.embed && (
 				<Embed
 					embed={quote.embed}
 					moderation={moderation}
-					postAuthorDid={quote.author.did}
+					post={quote}
 					viewContext={viewContext}
 					isWithinQuote={parentIsWithinQuote ?? true}
 					// already within quote? override nested
@@ -375,7 +355,7 @@ export function QuoteEmbed({
 		<GalleryBleed>
 			<div className={clsx(css.quoteOuter, className)}>
 				<ContentHider
-					modui={moderation ? getDisplayRestrictions(moderation, DisplayContext.ContentList) : undefined}
+					cover={moderation && resolveContent(moderation, 'list').cover}
 					className={clsx(css.quoteCard, !linkDisabled && css.quoteCardHover)}
 					activeClassName={css.quoteActive}
 					childContainerClassName={css.quoteRevealed}

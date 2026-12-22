@@ -1,10 +1,5 @@
 import type { AppBskyFeedDefs } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderatePost,
-	type ModerationOptions,
-} from '@atcute/bluesky-moderation';
+import { moderatePost, type ModerationContext, shouldFilter } from '@atcute/bluesky-moderation';
 
 import { mapDefined } from '@mary-ext/array-fns';
 
@@ -51,7 +46,7 @@ const PINNED_POST_URIS: Record<string, boolean> = {
  */
 export const buildFeedPreviewItems = (
 	page: FeedPreviewPage,
-	moderationOpts: ModerationOptions | undefined,
+	moderationOpts: ModerationContext | undefined,
 ): FeedPreviewItem[] => {
 	// default feed tuner - we just want it to slice up the feed
 	const tuner = new FeedTuner([]);
@@ -61,7 +56,7 @@ export const buildFeedPreviewItems = (
 	for (const item of tuner.tune(page.posts)) {
 		const moderated = mapDefined(item.items, (subItem) => {
 			const moderation = moderatePost(subItem.post, moderationOpts!);
-			if (getDisplayRestrictions(moderation, DisplayContext.ContentList).filters.length > 0) {
+			if (shouldFilter(moderation, 'content')) {
 				return undefined;
 			}
 			return { subItem, moderation };

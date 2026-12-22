@@ -4,13 +4,7 @@ import type {
 	AppBskyUnspeccedDefs,
 	AppBskyUnspeccedGetPostThreadV2,
 } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderatePost,
-	ModerationCauseType,
-	type ModerationOptions,
-} from '@atcute/bluesky-moderation';
+import { moderatePost, type ModerationContext, resolveContent } from '@atcute/bluesky-moderation';
 import type { $type, ResourceUri } from '@atcute/lexicons';
 
 import { postUriToTarget } from '#/lib/routes/targets';
@@ -83,16 +77,15 @@ export function threadPost({
 	uri: ResourceUri;
 	depth: number;
 	value: $type.enforce<AppBskyUnspeccedDefs.ThreadItemPost>;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	threadgateHiddenReplies: ReadonlySet<ResourceUri>;
 }): Extract<ThreadItem, { type: 'threadPost' }> {
 	const moderation = moderatePost(value.post, moderationOpts);
-	const modui = getDisplayRestrictions(moderation, DisplayContext.ContentList);
-	const blurred = modui.blurs.length > 0 || modui.filters.length > 0;
-	const muted = (modui.blurs[0] || modui.filters[0])?.type === ModerationCauseType.MutedPermanent;
+	const modui = resolveContent(moderation, 'list');
+	const blurred = modui.cover !== null || modui.filters.length > 0;
 	const hiddenByThreadgate = threadgateHiddenReplies.has(uri);
 	const isOwnPost = value.post.author.did === moderationOpts.viewerDid;
-	const isBlurred = (hiddenByThreadgate || blurred || muted) && !isOwnPost;
+	const isBlurred = (hiddenByThreadgate || blurred) && !isOwnPost;
 	return {
 		type: 'threadPost',
 		key: uri,

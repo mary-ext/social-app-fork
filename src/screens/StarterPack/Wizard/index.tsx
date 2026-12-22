@@ -1,5 +1,5 @@
 import type { AnyProfileView, AppBskyActorDefs, AppBskyFeedDefs, AppBskyGraphDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import { isDid, parseCanonicalResourceUri } from '@atcute/lexicons/syntax';
 
 import { useParams, useRoute } from '@oomfware/stacker';
@@ -178,7 +178,7 @@ function WizardInner({
 	currentStarterPack?: AppBskyGraphDefs.StarterPackView;
 	currentListItems?: AppBskyGraphDefs.ListItemView[];
 	profile: AppBskyActorDefs.ProfileViewDetailed;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	fromDialog: boolean;
 }) {
 	const router = useRouter();

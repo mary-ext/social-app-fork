@@ -1,12 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 
 import type { AppBskyActorDefs } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderateProfile,
-	type ModerationOptions,
-} from '@atcute/bluesky-moderation';
+import { moderateProfile, type ModerationContext, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { definite } from '@mary-ext/array-fns';
 
@@ -146,7 +141,7 @@ function ProfileScreenLoaded({
 	moderationOpts,
 }: {
 	profile: AppBskyActorDefs.ProfileViewDetailed;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	isPlaceholderProfile: boolean;
 }) {
 	const { hasSession, currentAccount } = useSession();
@@ -211,7 +206,7 @@ function ProfileScreenLoaded({
 		<ScreenHider
 			className={css.container}
 			screenDescription={m['components.moderation.screenHider.user']()}
-			modui={getDisplayRestrictions(moderation, DisplayContext.ProfileView)}
+			cover={resolveProfile(moderation, 'view').cover}
 		>
 			<ProfileStickyHeader isPlaceholderProfile={isPlaceholderProfile} profile={profile} ref={headerRef} />
 			<Tabs

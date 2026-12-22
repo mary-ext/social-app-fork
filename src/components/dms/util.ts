@@ -1,10 +1,9 @@
 import type { AnyProfileView, ChatBskyActorDefs, ChatBskyConvoDefs } from '@atcute/bluesky';
 import {
-	DisplayContext,
-	getDisplayRestrictions,
+	type BlockingModerationCause,
 	moderateProfile,
-	ModerationCauseType,
-	type ModerationOptions,
+	type ModerationContext,
+	type ModerationDecision,
 } from '@atcute/bluesky-moderation';
 import type { $type, Did } from '@atcute/lexicons';
 import { isTid, type Tid } from '@atcute/lexicons/syntax';
@@ -128,6 +127,35 @@ export function hasReachedReactionLimit(
 	return myReactions.length >= EMOJI_REACTION_LIMIT;
 }
 
+export type BlockInfo = {
+	listBlocks: BlockingModerationCause[];
+	userBlock: BlockingModerationCause | undefined;
+};
+
+/**
+ * splits a profile's blocking causes into list-sourced blocks and a direct user block.
+ *
+ * @param moderation the profile's moderation decision, if known
+ * @returns the viewer's blocks against the profile
+ */
+export function getBlockInfo(moderation: ModerationDecision | undefined): BlockInfo {
+	const blocks = moderation?.filter((cause) => cause.type === 'blocking') ?? [];
+	return {
+		listBlocks: blocks.filter((block) => block.source !== null),
+		userBlock: blocks.find((block) => block.source === null),
+	};
+}
+
+/**
+ * checks for a block in either direction.
+ *
+ * @param moderation the profile's moderation decision
+ * @returns whether the profile is blocking or blocked by the viewer
+ */
+export function isBlockedAccount(moderation: ModerationDecision): boolean {
+	return moderation.some((cause) => cause.type === 'blocking' || cause.type === 'blocked-by');
+}
+
 /**
  * whether the active conversation accepts emoji reactions. reactions are unavailable when the conversation is
  * disabled, locked, or when there is a block relationship with the recipient or group owner.
@@ -139,7 +167,7 @@ export function canReact({
 }: {
 	convoState: ConvoState;
 	primaryMember: Shadow<AnyProfileView> | undefined;
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 }): boolean {
 	if (convoState.status === ConvoStatus.Disabled) {
 		return false;
@@ -160,22 +188,10 @@ export function canReact({
 		const moderation = moderateProfile(primaryMember, moderationOpts);
 		if (convoState.convo.kind === 'direct') {
 			// either direction (blocking or blocked-by) hides reactions in 1-1s
-			const isBlocked = moderation.causes.some(
-				(cause) =>
-					cause.type === ModerationCauseType.Blocking || cause.type === ModerationCauseType.BlockedBy,
-			);
-			if (isBlocked) {
-				return false;
-			}
-		} else {
-			// in groups, only "we are blocking" the owner hides reactions
-			const isBlockingPrimary = getDisplayRestrictions(moderation, DisplayContext.ProfileView).alerts.some(
-				(cause) => cause.type === ModerationCauseType.Blocking,
-			);
-			if (isBlockingPrimary) {
-				return false;
-			}
+			return !isBlockedAccount(moderation);
 		}
+		// in groups, only "we are blocking" the owner hides reactions
+		return !moderation.some((cause) => cause.type === 'blocking');
 	}
 
 	return true;

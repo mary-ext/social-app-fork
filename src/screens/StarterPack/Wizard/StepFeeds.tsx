@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { AppBskyFeedDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { mapDefined } from '@mary-ext/array-fns';
 
@@ -31,7 +31,7 @@ function keyExtractor(item: AppBskyFeedDefs.GeneratorView) {
 	return item.uri;
 }
 
-export function StepFeeds({ moderationOpts }: { moderationOpts: ModerationOptions }) {
+export function StepFeeds({ moderationOpts }: { moderationOpts: ModerationContext }) {
 	const [state, dispatch] = useWizardState();
 	const [query, setQuery] = useState('');
 	const throttledQuery = useThrottledValue(query, 500);

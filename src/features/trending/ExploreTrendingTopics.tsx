@@ -1,10 +1,5 @@
 import type { AppBskyUnspeccedDefs } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderateProfile,
-	type ModerationOptions,
-} from '@atcute/bluesky-moderation';
+import { moderateProfile, type ModerationContext, resolveProfile } from '@atcute/bluesky-moderation';
 
 import type { TrendingTopic } from '#/lib/trending';
 
@@ -118,7 +113,7 @@ function TrendingTopicRowSkeleton() {
 
 function moderateTrendingActors(
 	actors: AppBskyUnspeccedDefs.TrendView['actors'],
-	moderationOpts: ModerationOptions | undefined,
+	moderationOpts: ModerationContext | undefined,
 ) {
 	if (!moderationOpts) {
 		return [];
@@ -127,8 +122,7 @@ function moderateTrendingActors(
 	return actors
 		.filter((actor) => {
 			const decision = moderateProfile(actor, moderationOpts);
-			const modui = getDisplayRestrictions(decision, DisplayContext.ProfileMedia);
-			return modui.blurs.length === 0 && modui.filters.length === 0;
+			return resolveProfile(decision, 'view').media === null;
 		})
 		.slice(0, 3);
 }

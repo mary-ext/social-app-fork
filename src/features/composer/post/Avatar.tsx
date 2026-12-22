@@ -1,5 +1,5 @@
 import type { AppBskyActorDefs } from '@atcute/bluesky';
-import type { DisplayRestrictions } from '@atcute/bluesky-moderation';
+import type { Cover } from '@atcute/bluesky-moderation';
 
 import { UserAvatar } from '#/components/UserAvatar';
 
@@ -20,7 +20,7 @@ export function Avatar({
 	profile: AppBskyActorDefs.ProfileViewBasic | AppBskyActorDefs.ProfileViewDetailed | undefined;
 	size?: number;
 	noBorder?: boolean;
-	moderation?: DisplayRestrictions;
+	moderation?: Cover | null;
 }) {
 	return (
 		<UserAvatar

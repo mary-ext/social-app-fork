@@ -1,5 +1,5 @@
 import type { AnyProfileView, ChatBskyConvoDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { EMOJI_REACTION_LIMIT } from '#/lib/constants/messages';
 
@@ -28,7 +28,7 @@ export function MessageActions({
 	senderProfile,
 }: {
 	message: ChatBskyConvoDefs.MessageView;
-	moderationOpts: ModerationOptions | undefined;
+	moderationOpts: ModerationContext | undefined;
 	senderProfile?: AnyProfileView;
 }) {
 	const convo = useConvoActive();

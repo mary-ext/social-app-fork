@@ -1,5 +1,5 @@
 import type { AppBskyActorDefs, AppBskyUnspeccedDefs } from '@atcute/bluesky';
-import { interpretMutedWordPreference } from '@atcute/bluesky-moderation';
+import { interpretMutedWordPreference, matchKeywordFilters } from '@atcute/bluesky-moderation';
 import { ok } from '@atcute/client';
 
 import { definite, mapDefined, uniqueBy } from '@mary-ext/array-fns';
@@ -10,7 +10,6 @@ import { createBskyTopicsHeader, serializeUserInterests } from '#/lib/bsky-topic
 import type { AppLink } from '#/lib/links/app-url';
 import { parseBlueskyPath } from '#/lib/links/schemes/bluesky';
 import { isBlockedOrBlocking, isMuted } from '#/lib/moderation/blocked-and-muted';
-import { hasMutedWord } from '#/lib/moderation/muted-words';
 import { STALE } from '#/lib/query/const';
 import { appLinkToTarget } from '#/lib/routes/app-links';
 import type { TrendingTopic } from '#/lib/trending';
@@ -106,7 +105,7 @@ export function useGetTrendsQuery({ enabled = true, limit, refetchOnWindowFocus 
 						' ',
 					);
 
-					return !hasMutedWord({ keywordFilters, text });
+					return matchKeywordFilters(keywordFilters, { text }) === null;
 				})
 				.slice(0, limit);
 

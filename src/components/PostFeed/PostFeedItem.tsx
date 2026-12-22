@@ -6,24 +6,20 @@ import type {
 	AppBskyFeedPost,
 	AppBskyFeedThreadgate,
 } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, type ModerationDecision } from '@atcute/bluesky-moderation';
+import { type ModerationDecision, resolveProfile } from '@atcute/bluesky-moderation';
 import type { ResourceUri } from '@atcute/lexicons';
-import { parseCanonicalResourceUri } from '@atcute/lexicons/syntax';
 
 import { useQueryClient } from '@tanstack/react-query';
 
 import type { PostNumbering } from '#/lib/api/post-numbering';
-import { getPostRecord } from '#/lib/api/record-casts';
-import type { AppModerationCause } from '#/lib/moderation/causes';
 import type { Richtext } from '#/lib/rich-text';
 import { postUriToTarget } from '#/lib/routes/targets';
 
 import { POST_TOMBSTONE, type Shadow, usePostShadow } from '#/state/cache/post-shadow';
 import { useFeedFeedbackContext } from '#/state/feed-feedback';
+import { useReplyModeration } from '#/state/moderation/use-reply-moderation';
 import { postSourceState } from '#/state/post-source';
 import { unstableCacheProfileView } from '#/state/queries/profile/unstable-cache';
-import { useSession } from '#/state/session';
-import { useIsReplyHidden } from '#/state/threadgate-hidden-replies';
 
 import { useOpenComposer } from '#/features/composer/open-composer';
 import { useActorStatus } from '#/features/live-now/use-actor-status';
@@ -126,7 +122,7 @@ function FeedItemInner({
 	feedContext,
 	reqId,
 	richText,
-	moderation,
+	moderation: postModeration,
 	parentAuthor,
 	showReplyTo,
 	isThreadChild,
@@ -144,7 +140,6 @@ function FeedItemInner({
 }): ReactNode {
 	const queryClient = useQueryClient();
 	const { openComposer } = useOpenComposer();
-	const { currentAccount } = useSession();
 
 	const target = postUriToTarget(post.uri);
 	const { sendInteraction, feed } = useFeedFeedbackContext();
@@ -221,25 +216,13 @@ function FeedItemInner({
 
 	const { focusWithin, itemProps } = useNavigablePost();
 
-	const isPostHiddenByThreadgate = useIsReplyHidden(post.uri, threadgateRecord);
-	let additionalPostAlerts: AppModerationCause[] = [];
-	{
-		const rootPostUri = getPostRecord(post).reply?.root?.uri || post.uri;
-		const isControlledByViewer =
-			rootPostUri && parseCanonicalResourceUri(rootPostUri).repo === currentAccount?.did;
-		if (isControlledByViewer && isPostHiddenByThreadgate) {
-			additionalPostAlerts = [
-				{
-					type: 'replyHidden',
-					source: { type: 'user', did: currentAccount?.did },
-					priority: 6,
-				},
-			];
-		}
-	}
+	const moderation = useReplyModeration(postModeration, {
+		uri: post.uri,
+		rootUri: record.reply?.root.uri ?? post.uri,
+		threadgateRecord,
+	});
 
 	const galleryOffsetStyles = maybeApplyGalleryOffsetStyles({
-		additionalCauses: additionalPostAlerts,
 		moderation,
 		post,
 	});
@@ -259,7 +242,7 @@ function FeedItemInner({
 							<PreviewableUserAvatar
 								size={36}
 								profile={post.author}
-								moderation={getDisplayRestrictions(moderation, DisplayContext.ProfileMedia)}
+								moderation={resolveProfile(moderation, 'view').media}
 								type={post.author.associated?.labeler ? 'labeler' : 'user'}
 								onBeforePress={onOpenAuthor}
 								live={live}
@@ -298,9 +281,7 @@ function FeedItemInner({
 							)}
 							<LabelsOnMyPost post={post} />
 							<PostContent
-								additionalCauses={additionalPostAlerts}
 								displayContext="list"
-								ignoreMute
 								moderation={moderation}
 								onOpenEmbed={onOpenEmbed}
 								post={post}

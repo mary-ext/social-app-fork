@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 
 import type { AnyProfileView } from '@atcute/bluesky';
 import {
-	DisplayContext,
-	getDisplayRestrictions,
+	getBadgeKey,
 	moderateProfile,
-	type ModerationOptions,
+	type ModerationContext,
+	resolveProfile,
 } from '@atcute/bluesky-moderation';
 
 import { weightedIndex } from '@mary-ext/array-fns';
@@ -14,7 +14,6 @@ import { clsx } from 'clsx';
 
 import { sanitizeDisplayName } from '#/lib/display-names';
 import { isAbortError } from '#/lib/errors';
-import { getModerationCauseKey } from '#/lib/moderation/causes';
 import { profileTarget } from '#/lib/routes/targets';
 
 import { useProfileShadow } from '#/state/cache/profile-shadow';
@@ -62,7 +61,7 @@ export function Default({
 	children?: ReactNode;
 	descriptionLines?: number;
 	followButtonProps?: Partial<Omit<FollowButtonProps, 'profile'>>;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	onPress?: () => void;
 	profile: AnyProfileView;
 	showLabels?: boolean;
@@ -135,7 +134,7 @@ export function Avatar({
 	disabledPreview?: boolean;
 	hideLiveBadge?: boolean;
 	liveOverride?: boolean;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	onPress?: () => void;
 	profile: AnyProfileView;
 	size?: number;
@@ -148,7 +147,7 @@ export function Avatar({
 			avatar={profile.avatar}
 			hideLiveBadge={hideLiveBadge}
 			live={liveOverride ?? live}
-			moderation={getDisplayRestrictions(moderation, DisplayContext.ProfileMedia)}
+			moderation={resolveProfile(moderation, 'view').media}
 			size={size}
 			type={profile.associated?.labeler ? 'labeler' : 'user'}
 		/>
@@ -156,7 +155,7 @@ export function Avatar({
 		<PreviewableUserAvatar
 			hideLiveBadge={hideLiveBadge}
 			live={liveOverride ?? live}
-			moderation={getDisplayRestrictions(moderation, DisplayContext.ProfileMedia)}
+			moderation={resolveProfile(moderation, 'view').media}
 			onBeforePress={onPress}
 			profile={profile}
 			size={size}
@@ -169,7 +168,7 @@ export function NameAndHandle({
 	moderationOpts,
 	profile,
 }: {
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AnyProfileView;
 }) {
 	return (
@@ -188,7 +187,7 @@ export function Name({
 	weight = 'normal',
 }: {
 	color?: 'primary' | 'secondary';
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AnyProfileView;
 	size?: 'md_sub' | 'lg';
 	weight?: 'normal' | 'semiBold';
@@ -197,10 +196,7 @@ export function Name({
 		return null;
 	}
 	const moderation = moderateProfile(profile, moderationOpts);
-	const name = sanitizeDisplayName(
-		profile.displayName,
-		getDisplayRestrictions(moderation, DisplayContext.ProfileBio),
-	);
+	const name = sanitizeDisplayName(profile.displayName, resolveProfile(moderation, 'view').text);
 	if (!name) {
 		return null;
 	}
@@ -337,11 +333,11 @@ export function Labels({
 	moderationOpts,
 	profile,
 }: {
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	profile: AnyProfileView;
 }) {
 	const moderation = moderateProfile(profile, moderationOpts);
-	const modui = getDisplayRestrictions(moderation, DisplayContext.ProfileList);
+	const modui = resolveProfile(moderation, 'list');
 	const followedBy = profile.viewer?.followedBy;
 	const mutedOnlyReposts = profile.viewer?.mutedOnlyReposts;
 
@@ -353,10 +349,10 @@ export function Labels({
 		<Pills.Row className={css.labels}>
 			{followedBy && <Pills.FollowsYou />}
 			{modui.alerts.map((alert) => (
-				<Pills.Label cause={alert} key={getModerationCauseKey(alert)} />
+				<Pills.Label cause={alert} key={getBadgeKey(alert)} />
 			))}
 			{modui.informs.map((inform) => (
-				<Pills.Label cause={inform} key={getModerationCauseKey(inform)} />
+				<Pills.Label cause={inform} key={getBadgeKey(inform)} />
 			))}
 			{mutedOnlyReposts && <Pills.MutedOnlyReposts />}
 		</Pills.Row>

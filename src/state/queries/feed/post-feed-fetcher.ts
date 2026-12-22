@@ -1,12 +1,12 @@
 import type { AppBskyFeedDefs } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderatePost } from '@atcute/bluesky-moderation';
+import { moderatePost, shouldFilter } from '@atcute/bluesky-moderation';
 import type { Client } from '@atcute/client';
 
 import { isDocumentVisible } from '#/lib/browser/visibility';
 import { serializeUserInterests } from '#/lib/bsky-topics';
 import { type FeedDescriptor, type FeedRequest, toFeedRequest } from '#/lib/feeds/descriptor';
 import { PostFeedErrorCode } from '#/lib/feeds/post-feed-error';
-import { toModerationPreferences } from '#/lib/moderation/preferences';
+import { toModerationContext } from '#/lib/moderation/preferences';
 import type { BskyPreferences } from '#/lib/moderation/preferences-types';
 import { DEFAULT_LOGGED_OUT_PREFERENCES } from '#/lib/preferences/const';
 
@@ -116,20 +116,8 @@ function assertSomePostsPassModeration(
 		return true;
 	}
 
-	let somePostsPassModeration = false;
-
-	for (const item of feed) {
-		const moderation = moderatePost(item.post, {
-			viewerDid: undefined,
-			prefs: toModerationPreferences(moderationPrefs),
-		});
-
-		if (getDisplayRestrictions(moderation, DisplayContext.ContentList).filters.length === 0) {
-			somePostsPassModeration = true;
-		}
-	}
-
-	if (!somePostsPassModeration) {
+	const context = toModerationContext(moderationPrefs, { viewerDid: undefined });
+	if (feed.every((item) => shouldFilter(moderatePost(item.post, context), 'content'))) {
 		throw new Error(PostFeedErrorCode.FeedSignedInOnly);
 	}
 }

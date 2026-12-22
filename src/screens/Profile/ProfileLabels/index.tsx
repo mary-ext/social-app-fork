@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
 import type { AppBskyLabelerDefs } from '@atcute/bluesky';
-import { interpretLabelerDefinition, LabelFlags } from '@atcute/bluesky-moderation';
+import { interpretLabelerDefinitions, LabelFlags, lookupLabelDefinition } from '@atcute/bluesky-moderation';
 import type { Did } from '@atcute/lexicons';
 
-import { mapDefined, unique } from '@mary-ext/array-fns';
+import { mapDefined, uniqueBy } from '@mary-ext/array-fns';
 
 import { MAX_LABELERS } from '#/lib/constants/profile';
 import { combinedDisplayName, profileDisplayName } from '#/lib/display-names';
-import { isAppLabeler, lookupLabelValueDefinition } from '#/lib/moderation/labelers';
+import { isAppLabeler } from '#/lib/moderation/labelers';
 import { profileTarget } from '#/lib/routes/targets';
 
 import { useLikeMutation, useUnlikeMutation } from '#/state/queries/feed/like';
@@ -203,15 +203,19 @@ function LabelerDetails({ labeler }: { labeler: AppBskyLabelerDefs.LabelerViewDe
 	const isSubscribed = useIsSubscribed(creator.did);
 	const [openLabel, setOpenLabel] = useState<string | null>(null);
 
-	const customDefs = Object.values(interpretLabelerDefinition(labeler));
-	const labelValues = mapDefined(unique(labeler.policies.labelValues), (val) => {
-		const def = lookupLabelValueDefinition(val, customDefs);
-		if (def === undefined || def.flags & LabelFlags.NoConfigurable) {
-			return;
-		}
+	const labelDefs = interpretLabelerDefinitions([labeler]);
+	const labelValues = uniqueBy(
+		mapDefined(labeler.policies.labelValues, (val) => {
+			const def = lookupLabelDefinition({ src: creator.did, val }, labelDefs);
+			if (def === undefined || def.flags & LabelFlags.NoConfigurable) {
+				return;
+			}
 
-		return def;
-	});
+			return def;
+		}),
+		// values can alias one another, e.g. `gore` and `graphic-media`
+		(def) => def.identifier,
+	);
 	const hasValues = labelValues.length > 0;
 
 	return (

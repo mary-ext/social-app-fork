@@ -1,10 +1,5 @@
 import type { AnyProfileView, AppBskyActorDefs } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderateStatus,
-	type ModerationOptions,
-} from '@atcute/bluesky-moderation';
+import { moderateStatus, type ModerationContext, shouldFilter } from '@atcute/bluesky-moderation';
 import { parseCanonicalResourceUri } from '@atcute/lexicons/syntax';
 
 import { useMaybeProfileShadow } from '#/state/cache/profile-shadow';
@@ -76,7 +71,7 @@ export function useLiveNowConfig(): LiveNowConfig {
 
 function computeStatusModeration(
 	actor: AnyProfileView | undefined,
-	moderationOpts: ModerationOptions | undefined,
+	moderationOpts: ModerationContext | undefined,
 ) {
 	if (!actor || !('status' in actor && actor.status)) {
 		return undefined;
@@ -102,7 +97,7 @@ export function useActorStatus(actor?: AnyProfileView) {
 	/*
 	 * Do not even allow Live Now to show if filtered for `contentList`.
 	 */
-	if (moderation && getDisplayRestrictions(moderation, DisplayContext.ContentList).filters.length > 0) {
+	if (moderation && shouldFilter(moderation, 'content')) {
 		return DEFAULT_STATE;
 	}
 

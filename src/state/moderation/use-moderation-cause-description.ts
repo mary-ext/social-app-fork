@@ -1,14 +1,11 @@
 import type { ComponentType, SVGProps } from 'react';
 
-import { type ModerationCause, ModerationCauseType } from '@atcute/bluesky-moderation';
+import type { ModerationCause } from '@atcute/bluesky-moderation';
 
-import type { AppModerationCause } from '#/lib/moderation/causes';
 import { BSKY_LABELER_DID } from '#/lib/moderation/labelers';
 
 import { useLabelDefinitions } from '#/state/moderation/label-defs';
 import { useSession } from '#/state/session';
-
-import { LOCALE } from '#/locale/intl/locale';
 
 import CircleBanSign from '#/icons/central/CircleBanSign_round_outlined_radius1_stroke2.svg';
 import CircleInfo from '#/icons/central/CircleInfo_round_outlined_radius1_stroke2.svg';
@@ -16,7 +13,7 @@ import Warning from '#/icons/central/ExclamationTriangle_round_outlined_radius1_
 import EyeSlash from '#/icons/central/EyeSlash_round_outlined_radius1_stroke2.svg';
 import { m } from '#/paraglide/messages';
 
-import { getDefinition, getLabelStrings } from './use-label-info';
+import { getLabelStrings } from './use-label-info';
 
 /** Provenance of a moderation cause, replacing `@atproto/api`'s `ModerationCauseSource['type']`. */
 type ModerationCauseSourceType = 'labeler' | 'list' | 'user';
@@ -34,10 +31,10 @@ interface ModerationCauseDescription {
 }
 
 export function useModerationCauseDescription(
-	cause: ModerationCause | AppModerationCause | undefined,
+	cause: ModerationCause | undefined,
 ): ModerationCauseDescription {
 	const { currentAccount } = useSession();
-	const { labelDefs, labelers } = useLabelDefinitions();
+	const { labelers } = useLabelDefinitions();
 
 	if (!cause) {
 		return {
@@ -47,17 +44,16 @@ export function useModerationCauseDescription(
 		};
 	}
 
-	if (cause.type === 'replyHidden') {
-		const isMe = currentAccount?.did === cause.source.did;
-		return {
-			icon: EyeSlash,
-			name: isMe ? m['common.thread.replyHiddenByYou']() : m['common.thread.replyHiddenByAuthor'](),
-			description: isMe ? m['common.thread.youHidReply']() : m['common.thread.authorHiddenReply'](),
-		};
-	}
-
 	switch (cause.type) {
-		case ModerationCauseType.Blocking: {
+		case 'reply-hidden': {
+			const isMe = currentAccount?.did === cause.source;
+			return {
+				icon: EyeSlash,
+				name: isMe ? m['common.thread.replyHiddenByYou']() : m['common.thread.replyHiddenByAuthor'](),
+				description: isMe ? m['common.thread.youHidReply']() : m['common.thread.authorHiddenReply'](),
+			};
+		}
+		case 'blocking': {
 			if (cause.source) {
 				return {
 					icon: CircleBanSign,
@@ -71,18 +67,18 @@ export function useModerationCauseDescription(
 				description: m['common.block.byYou.message'](),
 			};
 		}
-		case ModerationCauseType.BlockedBy: {
+		case 'blocked-by': {
 			return {
 				icon: CircleBanSign,
 				name: m['lib.moderation.blockingYou'](),
 				description: m['common.block.blocksYou.message'](),
 			};
 		}
-		case ModerationCauseType.MutedPermanent: {
-			if (cause.source) {
+		case 'muted': {
+			if (cause.source.type === 'list') {
 				return {
 					icon: EyeSlash,
-					name: m['lib.moderation.mutedBy']({ name: cause.source.name }),
+					name: m['lib.moderation.mutedBy']({ name: cause.source.list.name }),
 					description: m['lib.moderation.youMuted'](),
 				};
 			}
@@ -92,30 +88,24 @@ export function useModerationCauseDescription(
 				description: m['common.mute.byYou.message'](),
 			};
 		}
-		case ModerationCauseType.MutedTemporary: {
-			return {
-				icon: EyeSlash,
-				name: m['common.mute.byYou.title'](),
-				description: m['common.mute.byYou.message'](),
-			};
-		}
-		case ModerationCauseType.MutedKeyword: {
+		case 'muted-keyword': {
 			return {
 				icon: EyeSlash,
 				name: m['common.mutedWord.postHidden'](),
 				description: m['common.mutedWord.hiddenTag'](),
 			};
 		}
-		case ModerationCauseType.Hidden: {
+		case 'hidden': {
 			return {
 				icon: EyeSlash,
 				name: m['common.thread.postHiddenByYou'](),
 				description: m['common.thread.youHidPost'](),
 			};
 		}
-		case ModerationCauseType.Label: {
-			const def = cause.labelDef || getDefinition(labelDefs, cause.label);
-			const strings = getLabelStrings(LOCALE, def);
+		case 'label': {
+			const def = cause.labelDef;
+			const strings = getLabelStrings(def);
+			const isAdultContent = def.identifier === 'porn' || def.identifier === 'sexual';
 			const labeler = labelers.find((l) => l.creator.did === cause.label.src);
 			let source = labeler ? `@${labeler.creator.handle}` : undefined;
 			let sourceDisplayName = labeler?.creator.displayName;
@@ -127,9 +117,6 @@ export function useModerationCauseDescription(
 					source = m['common.moderation.unknownLabeler']();
 				}
 			}
-			if (def.identifier === 'porn' || def.identifier === 'sexual') {
-				strings.name = m['common.moderation.adultContent']();
-			}
 
 			return {
 				icon:
@@ -138,7 +125,7 @@ export function useModerationCauseDescription(
 						: def.severity === 'alert'
 							? Warning
 							: CircleInfo,
-				name: strings.name,
+				name: isAdultContent ? m['common.moderation.adultContent']() : strings.name,
 				description: strings.description,
 				source,
 				sourceDisplayName,

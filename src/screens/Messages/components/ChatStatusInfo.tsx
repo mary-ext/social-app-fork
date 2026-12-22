@@ -1,5 +1,5 @@
 import type { AnyProfileView } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderateProfile } from '@atcute/bluesky-moderation';
+import { moderateProfile, resolveProfile } from '@atcute/bluesky-moderation';
 
 import { clsx } from 'clsx';
 
@@ -101,13 +101,13 @@ function InviterHeader({
 	const profile = useProfileShadow(profileUnshadowed);
 	const moderation = moderateProfile(profile, moderationOpts);
 	const displayName = profile.displayName
-		? sanitizeDisplayName(profile.displayName, getDisplayRestrictions(moderation, DisplayContext.ProfileBio))
+		? sanitizeDisplayName(profile.displayName, resolveProfile(moderation, 'view').text)
 		: '';
 
 	return (
 		<div className={styles.inviterRow}>
 			<PreviewableUserAvatar
-				moderation={getDisplayRestrictions(moderation, DisplayContext.ProfileMedia)}
+				moderation={resolveProfile(moderation, 'view').media}
 				profile={profile}
 				size={42}
 			/>

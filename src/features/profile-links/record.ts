@@ -1,11 +1,6 @@
 import type { ComAtprotoRepoStrongRef } from '@atcute/atproto';
 import type { AppBskyActorDefs } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderateExternalView,
-	type ModerationOptions,
-} from '@atcute/bluesky-moderation';
+import { moderateRecord, type ModerationContext, resolveContent } from '@atcute/bluesky-moderation';
 
 import { normalizeProfileLinkUrl } from './providers';
 import {
@@ -52,7 +47,7 @@ export const cleanTitle = (title: string | undefined): string | undefined => {
 };
 
 /**
- * filters links hidden or blurred by the viewer's moderation settings.
+ * filters links hidden or covered by the viewer's moderation settings.
  *
  * @param views link views from a profile
  * @param moderationOpts the viewer's moderation options
@@ -60,24 +55,12 @@ export const cleanTitle = (title: string | undefined): string | undefined => {
  */
 export const filterModeratedLinkViews = (
 	views: AppBskyActorDefs.ProfileLinkView[] | undefined,
-	moderationOpts: ModerationOptions,
+	moderationOpts: ModerationContext,
 ): AppBskyActorDefs.ProfileLinkView[] => {
 	return (views ?? []).filter((view) => {
-		// link labels use external-embed moderation, with the record URI identifying the author.
-		const decision = moderateExternalView(
-			{
-				$type: 'app.bsky.embed.external#viewExternal',
-				associatedRefs: [{ uri: view.uri, cid: view.cid }],
-				description: '',
-				labels: view.labels,
-				title: view.title ?? '',
-				uri: view.url,
-			},
-			moderationOpts,
-		);
-		const ui = getDisplayRestrictions(decision, DisplayContext.ContentList);
-		// pills have no blur-warning UI, so blurred links are hidden.
-		return ui.filters.length === 0 && ui.blurs.length === 0;
+		const ui = resolveContent(moderateRecord(view, moderationOpts), 'list');
+		// pills have no content-warning UI, so covered links are hidden.
+		return ui.filters.length === 0 && ui.cover === null;
 	});
 };
 

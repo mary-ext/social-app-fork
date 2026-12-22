@@ -1,42 +1,59 @@
 import {
-	type InterpretedLabelDefinition,
+	createModerationContext,
+	type InterpretedLabelMapping,
 	interpretMutedWordPreference,
-	type ModerationPreferences,
+	type LabelPreferences,
+	type ModerationContext,
+	withKeywordFilters,
+	withLabels,
+	withRelationships,
 } from '@atcute/bluesky-moderation';
+import type { Did } from '@atcute/lexicons';
 
 import type { BskyPreferences, LabelVisibility } from '#/lib/moderation/preferences-types';
 
 /**
- * Converts the fork's @atproto-shaped moderation preferences (still produced by the preferences cache) into
+ * converts the app's moderation preferences into the moderation engine's label preferences.
  *
- * @param moderationPrefs the @atproto-shaped moderation preferences.
- * @returns the @atcute moderation preferences.
- * @atcute's `ModerationPreferences`.
+ * @param moderationPrefs the app's moderation preferences
+ * @returns the label preferences
  */
-export const toModerationPreferences = (
-	moderationPrefs: BskyPreferences['moderationPrefs'],
-): ModerationPreferences => ({
-	adultContentEnabled: moderationPrefs.adultContentEnabled,
-	globalLabelPrefs: moderationPrefs.labels,
-	keywordFilters: moderationPrefs.mutedWords.map((word) => interpretMutedWordPreference(word)),
-	prefsByLabelers: Object.fromEntries(
-		moderationPrefs.labelers.map((labeler) => [labeler.did, { labelPrefs: labeler.labels }]),
-	),
-	temporaryMutes: [],
-});
+export const toLabelPreferences = (moderationPrefs: BskyPreferences['moderationPrefs']): LabelPreferences => {
+	const labelers: LabelPreferences['labelers'] = {};
+	for (const { did, labels } of moderationPrefs.labelers) {
+		// a labeler can be listed twice, in which case only the first entry carries its label preferences
+		labelers[did] ??= labels;
+	}
+	return {
+		adultContentEnabled: moderationPrefs.adultContentEnabled,
+		global: moderationPrefs.labels,
+		labelers,
+	};
+};
 
 /**
- * Resolves the visibility a label takes when no labeler-scoped preference overrides it — the tail of the
- * chain the moderation engine walks.
+ * builds the moderation context the app evaluates content with.
  *
- * @param moderationPrefs the @atproto-shaped moderation preferences.
- * @param labelDefinition the label being resolved.
- * @returns the global preference for the label value, else the definition's default.
+ * @param moderationPrefs the app's moderation preferences
+ * @param options `viewerDid` is the signed-in account, if any; `labelDefs` holds custom label definitions
+ *   keyed by labeler
+ * @returns the moderation context
  */
-export const resolveGlobalLabelPreference = (
+export const toModerationContext = (
 	moderationPrefs: BskyPreferences['moderationPrefs'],
-	labelDefinition: InterpretedLabelDefinition,
-): LabelVisibility => moderationPrefs.labels[labelDefinition.identifier] ?? labelDefinition.defaultPref;
+	{ viewerDid, labelDefs }: { viewerDid: Did | undefined; labelDefs?: Record<Did, InterpretedLabelMapping> },
+): ModerationContext =>
+	createModerationContext({
+		viewerDid,
+		features: [
+			withLabels({ preferences: toLabelPreferences(moderationPrefs), definitions: labelDefs }),
+			withRelationships(),
+			withKeywordFilters(
+				moderationPrefs.mutedWords.map((word) => interpretMutedWordPreference(word)),
+				{ notifications: true },
+			),
+		],
+	});
 
 /** default visibility for the self-applied adult/graphic labels when the user has no stored preference. */
 export const DEFAULT_LABEL_SETTINGS: Record<string, LabelVisibility> = {

@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 
 import type { AnyProfileView } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import * as Dialog from '#/components/Dialog';
 
@@ -17,7 +17,7 @@ export function SubscribeProfileDialog({
 }: {
 	handle: Dialog.DialogHandle;
 	profile: AnyProfileView;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	/** shows whose notifications are being edited. for callers opening this away from the profile itself. */
 	includeProfile?: boolean;
 }) {

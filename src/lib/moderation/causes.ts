@@ -1,63 +1,52 @@
 import type { ComAtprotoLabelDefs } from '@atcute/atproto';
 import {
-	type DisplayRestrictions,
 	type ModerationCause,
-	ModerationCauseType,
+	type ModerationCauseBase,
+	type ModerationDecision,
+	ModerationPriority,
 } from '@atcute/bluesky-moderation';
+import type { Did, ResourceUri } from '@atcute/lexicons';
 
-export type AppModerationCause =
-	| ModerationCause
-	| {
-			type: 'replyHidden';
-			source: { type: 'user'; did: string };
-			priority: 6;
-			downgraded?: boolean;
-	  };
+/** cause for a reply hidden from its thread through the thread's threadgate. */
+interface ReplyHiddenModerationCause extends ModerationCauseBase {
+	type: 'reply-hidden';
+	/** the hidden reply */
+	subject: ResourceUri;
+	/** the thread author who hid it */
+	source: Did;
+}
 
-function getModerationCauseSourceKey(cause: ModerationCause | AppModerationCause): string {
-	switch (cause.type) {
-		case 'replyHidden': {
-			return cause.source.did;
-		}
-		case ModerationCauseType.Label: {
-			return cause.source ?? 'user';
-		}
-		case ModerationCauseType.Blocking:
-		case ModerationCauseType.MutedPermanent: {
-			return cause.source?.uri ?? 'user';
-		}
-		case ModerationCauseType.MutedKeyword: {
-			return cause.source.id ?? 'mute-word';
-		}
-		default: {
-			return 'user';
-		}
+declare module '@atcute/bluesky-moderation' {
+	interface ModerationCauseRegistry {
+		'reply-hidden': ReplyHiddenModerationCause;
 	}
 }
 
-export function getModerationCauseKey(cause: ModerationCause | AppModerationCause): string {
-	const source = getModerationCauseSourceKey(cause);
-	if (cause.type === ModerationCauseType.Label) {
-		return `label:${cause.label.val}:${source}`;
-	}
-	return `${cause.type}:${source}`;
-}
+/**
+ * creates a badge-only cause for a reply hidden through a threadgate.
+ *
+ * @param uri the hidden reply
+ * @param hiddenBy the thread author who hid it
+ * @returns the cause, to be appended to the reply's moderation decision
+ */
+export const createReplyHiddenCause = (uri: ResourceUri, hiddenBy: Did): ModerationCause => ({
+	type: 'reply-hidden',
+	subject: uri,
+	priority: ModerationPriority.Inform,
+	source: hiddenBy,
+	effects: { content: { badge: { list: 'inform', view: 'inform' } } },
+	noOverride: false,
+	downgraded: false,
+});
 
-export function isJustAMute(modui: DisplayRestrictions): boolean {
-	return (
-		modui.filters.length === 1 &&
-		(modui.filters[0]!.type === ModerationCauseType.MutedPermanent ||
-			modui.filters[0]!.type === ModerationCauseType.MutedTemporary)
-	);
-}
-
-export function moduiContainsHideableOffense(modui: DisplayRestrictions): boolean {
-	const cause = modui.filters.at(0);
-	if (cause && cause.type === ModerationCauseType.Label) {
-		return labelIsHideableOffense(cause.label);
-	}
-	return false;
-}
+/**
+ * drops account mutes from a decision, for surfaces that show muted accounts.
+ *
+ * @param decision the decision to filter
+ * @returns the decision without account mutes
+ */
+export const withoutMutes = (decision: ModerationDecision): ModerationDecision =>
+	decision.filter((cause) => cause.type !== 'muted');
 
 export function labelIsHideableOffense(label: ComAtprotoLabelDefs.Label): boolean {
 	return ['!hide', '!takedown'].includes(label.val);

@@ -45,7 +45,7 @@ export function ListHiddenScreen({
 	const listMuteMutation = useListMuteMutation();
 	const { mutateAsync: removeSavedFeed } = useRemoveFeedMutation();
 
-	const { setIsContentVisible } = useHider();
+	const { reveal } = useHider();
 
 	const savedFeedConfig = preferences.savedFeeds.find((f) => f.value === list.uri);
 
@@ -136,7 +136,7 @@ export function ListHiddenScreen({
 						color="secondary"
 						disabled={isProcessing}
 						label={m['screens.list.hidden.showAnyway']()}
-						onClick={() => setIsContentVisible(true)}
+						onClick={reveal}
 						size="large"
 						variant="solid"
 					>

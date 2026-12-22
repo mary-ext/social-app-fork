@@ -1,12 +1,7 @@
 import { type ReactNode, useEffect } from 'react';
 
 import type { AnyProfileView, AppBskyGraphDefs } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	type DisplayRestrictions,
-	getDisplayRestrictions,
-	moderateList,
-} from '@atcute/bluesky-moderation';
+import { type Cover, moderateList, resolveContent } from '@atcute/bluesky-moderation';
 import { parseCanonicalResourceUri } from '@atcute/lexicons/syntax';
 
 import { weightedIndex } from '@mary-ext/array-fns';
@@ -57,7 +52,7 @@ export function Default({
 					<Avatar src={view.avatar} />
 					<TitleAndByline
 						creator={view.creator}
-						modUi={moderation ? getDisplayRestrictions(moderation, DisplayContext.ContentView) : undefined}
+						cover={moderation && resolveContent(moderation, 'view').cover}
 						purpose={view.purpose}
 						title={view.name}
 					/>
@@ -120,19 +115,21 @@ export function AvatarPlaceholder({ size = 40 }: Omit<AvatarProps, 'src'>) {
 
 export function TitleAndByline({
 	byline,
+	cover,
 	creator,
-	modUi,
 	purpose = CURATELIST,
 	title,
 }: {
 	/** Secondary line under the title; defaults to a "by @creator" byline derived from {@link creator}. */
 	byline?: string;
+	/** hides the title, except from the list's creator. */
+	cover?: Cover | null;
 	creator?: AnyProfileView;
-	modUi?: DisplayRestrictions;
 	purpose?: AppBskyGraphDefs.ListView['purpose'];
 	title: string;
 }) {
 	const { currentAccount } = useSession();
+	const isCreator = creator !== undefined && currentAccount?.did === creator.did;
 
 	const subtitle =
 		byline ??
@@ -144,11 +141,7 @@ export function TitleAndByline({
 
 	return (
 		<div className={css.titleColumn}>
-			<Hider.Outer
-				allowOverride={creator && currentAccount?.did === creator.did}
-				isContentVisibleInitialState={creator && currentAccount?.did === creator.did}
-				modui={modUi}
-			>
+			<Hider.Outer cover={isCreator ? null : cover}>
 				<Hider.Mask>
 					<Text className={css.italic} numberOfLines={1} weight="medium">
 						{m['common.list.hidden']()}

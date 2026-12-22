@@ -1,4 +1,4 @@
-import type { DisplayRestrictions } from '@atcute/bluesky-moderation';
+import type { Cover } from '@atcute/bluesky-moderation';
 import type { Handle } from '@atcute/lexicons';
 
 // \u2705 = ✅
@@ -10,8 +10,8 @@ const CHECK_MARKS_RE = /[\u2705\u2713\u2714\u2611]/gu;
 const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F-\u009F\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
 const MULTIPLE_SPACES_RE = /[\s][\s\u200B]+/g;
 
-export function sanitizeDisplayName(str: string, moderation?: DisplayRestrictions): string {
-	if (moderation && moderation.blurs.length > 0) {
+export function sanitizeDisplayName(str: string, cover?: Cover | null): string {
+	if (cover) {
 		return '';
 	}
 	if (typeof str === 'string') {
@@ -28,19 +28,19 @@ export function sanitizeDisplayName(str: string, moderation?: DisplayRestriction
  * the name to show for a profile: its sanitized display name, falling back to the handle when the profile has
  * no display name.
  *
- * moderation applies only to the display name — a profile whose display name is blurred renders as empty
+ * moderation applies only to the display name — a profile whose display name is covered renders as empty
  * rather than falling back to the handle.
  *
  * @param profile the profile to name
- * @param options `bareHandle` drops the `@` from the handle fallback; `moderation` blurs the display name
- * @returns the display name, the handle, or an empty string when moderation blurs the name
+ * @param options `bareHandle` drops the `@` from the handle fallback; `cover` hides the display name
+ * @returns the display name, the handle, or an empty string when moderation covers the name
  */
 export function profileDisplayName(
 	profile: { displayName?: string; handle: Handle },
-	options?: { bareHandle?: boolean; moderation?: DisplayRestrictions },
+	options?: { bareHandle?: boolean; cover?: Cover | null },
 ): string {
 	if (profile.displayName) {
-		return sanitizeDisplayName(profile.displayName, options?.moderation);
+		return sanitizeDisplayName(profile.displayName, options?.cover);
 	}
 	return options?.bareHandle ? profile.handle : `@${profile.handle}`;
 }

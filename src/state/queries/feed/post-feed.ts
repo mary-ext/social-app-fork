@@ -1,12 +1,7 @@
 import { useRef } from 'react';
 
 import type { AppBskyActorDefs, AppBskyFeedDefs } from '@atcute/bluesky';
-import {
-	DisplayContext,
-	getDisplayRestrictions,
-	moderatePost,
-	ModerationCauseType,
-} from '@atcute/bluesky-moderation';
+import { moderatePost, shouldFilter } from '@atcute/bluesky-moderation';
 import { parsePublicResourceUri } from '@atcute/lexicons/syntax';
 
 import { mapDefined } from '@mary-ext/array-fns';
@@ -14,6 +9,7 @@ import { mapDefined } from '@mary-ext/array-fns';
 import { type InfiniteData, type QueryClient, type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
 
 import type { FeedDescriptor } from '#/lib/feeds/descriptor';
+import { withoutMutes } from '#/lib/moderation/causes';
 import { STALE } from '#/lib/query/const';
 import { useAutoPagination } from '#/lib/query/use-auto-pagination';
 import { typedKeys } from '#/lib/utils/objects';
@@ -120,16 +116,9 @@ export function usePostFeedQuery(
 
 								// profile mutes do not hide content surfaced by the profile owner.
 								if (ignoreFilterFor) {
-									moderations[i]!.causes = moderations[i]!.causes.filter(
-										(cause) =>
-											cause.type !== ModerationCauseType.MutedPermanent &&
-											cause.type !== ModerationCauseType.MutedTemporary,
-									);
+									moderations[i] = withoutMutes(moderations[i]!);
 								}
-								if (
-									!isProfileOwnerPost &&
-									getDisplayRestrictions(moderations[i]!, DisplayContext.ContentList).filters.length > 0
-								) {
+								if (!isProfileOwnerPost && shouldFilter(moderations[i]!, 'content')) {
 									return;
 								}
 							}

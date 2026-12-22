@@ -8,7 +8,6 @@ import { mediaBorder, mediaOverlay } from '#/styles/media-border.css';
 export const sizeVar = createVar();
 export const radiusVar = createVar();
 export const borderWidthVar = createVar();
-export const alertScaleVar = createVar();
 export const previewRadiusVar = createVar();
 
 export const root = style(
@@ -64,20 +63,6 @@ export const liveBorder = style({
 	borderRadius: 'inherit',
 	borderColor: vars.negative.solid,
 	pointerEvents: 'none',
-});
-
-export const alert = style({
-	display: 'flex',
-	position: 'absolute',
-	right: 0,
-	bottom: 0,
-	alignItems: 'center',
-	justifyContent: 'center',
-	transform: `scale(${alertScaleVar})`,
-	borderRadius: 999,
-	backgroundColor: vars.negative.solid,
-	width: 16,
-	height: 16,
 });
 
 export const preview = style({

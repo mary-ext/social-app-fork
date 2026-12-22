@@ -1,10 +1,13 @@
-import { createContext, type PropsWithChildren, type ReactNode, useContext, useState } from 'react';
+import { createContext, type PropsWithChildren, type ReactNode, useContext } from 'react';
 
-import type { DisplayRestrictions } from '@atcute/bluesky-moderation';
+import type { Cover } from '@atcute/bluesky-moderation';
+
+import { useCoverReveal } from './use-cover-reveal';
 
 type Context = {
 	isContentVisible: boolean;
-	setIsContentVisible: (show: boolean) => void;
+	/** reveals the covered content. does nothing when the cover can't be overridden. */
+	reveal: () => void;
 };
 
 const Context = createContext<Context | null>(null);
@@ -20,29 +23,23 @@ export const useHider = () => {
 };
 
 export function Outer({
-	modui,
-	isContentVisibleInitialState,
-	allowOverride,
+	cover,
+	allowOverride = !cover?.noOverride,
 	children,
 }: PropsWithChildren<{
-	isContentVisibleInitialState?: boolean;
+	cover: Cover | null | undefined;
+	/** whether the content can be revealed. defaults to what the cover permits. */
 	allowOverride?: boolean;
-	modui: DisplayRestrictions | undefined;
 }>) {
-	const blur = modui?.blurs[0];
-	const [isContentVisible, setIsContentVisible] = useState(isContentVisibleInitialState || !blur);
-	const canOverride = allowOverride ?? !modui?.noOverride;
-
-	const onSetContentVisible = (show: boolean) => {
-		if (!canOverride) {
-			return;
-		}
-		setIsContentVisible(show);
-	};
+	const [isRevealed, setIsRevealed] = useCoverReveal(cover);
 
 	const ctx = {
-		isContentVisible,
-		setIsContentVisible: onSetContentVisible,
+		isContentVisible: !cover || isRevealed,
+		reveal: () => {
+			if (allowOverride) {
+				setIsRevealed(true);
+			}
+		},
 	};
 
 	return <Context.Provider value={ctx}>{children}</Context.Provider>;

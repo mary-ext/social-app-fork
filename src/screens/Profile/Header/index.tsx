@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react';
 
 import type { AppBskyActorDefs } from '@atcute/bluesky';
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 
 import { clsx } from 'clsx';
 
@@ -26,7 +26,7 @@ import { ProfileHeaderSuggestedFollows } from './SuggestedFollows';
 
 interface Props {
 	profile: AppBskyActorDefs.ProfileViewDetailed;
-	moderationOpts: ModerationOptions;
+	moderationOpts: ModerationContext;
 	isPlaceholderProfile: boolean;
 }
 

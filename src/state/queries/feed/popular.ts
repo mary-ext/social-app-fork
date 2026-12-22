@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 import type { AppBskyUnspeccedGetPopularFeedGenerators } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderateFeedGenerator } from '@atcute/bluesky-moderation';
+import { moderateFeedGenerator, shouldFilter } from '@atcute/bluesky-moderation';
 import { ok } from '@atcute/client';
 
 import { type InfiniteData, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
@@ -84,10 +84,7 @@ export function useGetPopularFeedsQuery(options?: GetPopularFeedsOptions) {
 								return f.value === feed.uri;
 							});
 							const decision = moderateFeedGenerator(feed, moderationOpts!);
-							return (
-								!alreadySaved &&
-								getDisplayRestrictions(decision, DisplayContext.ContentList).filters.length === 0
-							);
+							return !alreadySaved && !shouldFilter(decision, 'content');
 						}),
 					};
 				}),

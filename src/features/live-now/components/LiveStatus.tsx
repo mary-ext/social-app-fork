@@ -1,5 +1,5 @@
 import type { AnyProfileView, AppBskyActorDefs, AppBskyEmbedExternal } from '@atcute/bluesky';
-import { DisplayContext, getDisplayRestrictions, moderateStatus } from '@atcute/bluesky-moderation';
+import { moderateStatus, resolveContent } from '@atcute/bluesky-moderation';
 
 import { useQueryClient } from '@tanstack/react-query';
 import { clsx } from 'clsx';
@@ -67,7 +67,7 @@ export function LiveStatus({
 			{thumb && (
 				<ContentHider
 					className={css.media}
-					modui={statusModeration && getDisplayRestrictions(statusModeration, DisplayContext.ContentMedia)}
+					cover={statusModeration && resolveContent(statusModeration, 'view').media}
 				>
 					<EmbedThumb frameClassName={css.mediaFrame} src={thumb} />
 					<LiveIndicator className={css.liveBadge} size="large" />

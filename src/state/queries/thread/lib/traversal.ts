@@ -1,4 +1,4 @@
-import type { ModerationOptions } from '@atcute/bluesky-moderation';
+import type { ModerationContext } from '@atcute/bluesky-moderation';
 import type { ResourceUri } from '@atcute/lexicons';
 
 import { getPostRecord } from '#/lib/api/record-casts';
@@ -31,7 +31,7 @@ export function sortAndAnnotateThreadItems(
 		skipModerationHandling,
 	}: {
 		threadgateHiddenReplies: ReadonlySet<ResourceUri>;
-		moderationOpts: ModerationOptions;
+		moderationOpts: ModerationContext;
 		view: PostThreadParams['view'];
 		/** include all replies without moderation sorting or truncation. */
 		skipModerationHandling?: boolean;

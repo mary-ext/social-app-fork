@@ -1,7 +1,7 @@
-import { type ComponentProps, type MouseEvent, useState } from 'react';
+import type { ComponentProps, MouseEvent } from 'react';
 
 import type { AnyProfileView } from '@atcute/bluesky';
-import type { DisplayRestrictions, ModerationCause } from '@atcute/bluesky-moderation';
+import type { ContentListModeration, Cover } from '@atcute/bluesky-moderation';
 
 import { useQueryClient } from '@tanstack/react-query';
 import { clsx } from 'clsx';
@@ -20,6 +20,7 @@ import { Text } from '#/components/Text';
 import { m } from '#/paraglide/messages';
 
 import * as styles from './PostHider.css';
+import { useCoverReveal } from './use-cover-reveal';
 
 type Props = ComponentProps<typeof BlockLink> & {
 	disabled: boolean;
@@ -27,9 +28,8 @@ type Props = ComponentProps<typeof BlockLink> & {
 	iconSize: number;
 	/** Per-surface margins on the icon circle. */
 	iconClassName?: string;
-	modui: DisplayRestrictions;
+	modui: ContentListModeration;
 	profile: AnyProfileView;
-	interpretFilterAsBlur?: boolean;
 	/** Chrome override for the warning row (background/padding per surface). */
 	hiderClassName?: string;
 };
@@ -37,7 +37,7 @@ type Props = ComponentProps<typeof BlockLink> & {
 /**
  * renders a post or a click-to-reveal moderation warning.
  *
- * @param modui.noOverride prevents revealing the post; only the details dialog is available
+ * @param modui list moderation; its filters cover the post too, as threads don't omit posts
  * @param ref receives the post link or warning row
  */
 export function PostHider({
@@ -49,21 +49,21 @@ export function PostHider({
 	iconSize,
 	iconClassName,
 	profile,
-	interpretFilterAsBlur,
 	ref,
 	...props
 }: Props) {
 	const queryClient = useQueryClient();
-	const [override, setOverride] = useState(false);
 	const handle = Dialog.useDialogHandle();
-	const blur = modui.blurs[0] || (interpretFilterAsBlur ? getBlurrableFilter(modui) : undefined);
-	const desc = useModerationCauseDescription(blur);
+	const cover = getPostCover(modui);
+	const [isRevealed, setIsRevealed] = useCoverReveal(cover);
+	const cause = cover?.causes[0];
+	const desc = useModerationCauseDescription(cause);
 
 	const onBeforePress = () => {
 		unstableCacheProfileView(queryClient, profile);
 	};
 
-	if (!blur || (disabled && !modui.noOverride) || override) {
+	if (!cover || (disabled && !cover.noOverride) || isRevealed) {
 		// `display: contents` host: post bodies arrive as a component (or multiple elements), so BlockLink —
 		// which clones a single DOM child to inject the press handlers — needs a real element to land them on,
 		// without adding a layout box.
@@ -77,17 +77,17 @@ export function PostHider({
 	const onRowClick = (ev: MouseEvent<HTMLDivElement>) => {
 		const interactive = ev.target instanceof Element ? ev.target.closest(INTERACTIVE_SELECTOR) : null;
 		if (interactive === null || !ev.currentTarget.contains(interactive)) {
-			setOverride(true);
+			setIsRevealed(true);
 		}
 	};
 
 	return (
 		<div
 			ref={mergeRefs<HTMLElement>([ref])}
-			className={clsx(styles.row, !modui.noOverride && styles.revealable, hiderClassName)}
-			onClick={modui.noOverride ? undefined : onRowClick}
+			className={clsx(styles.row, !cover.noOverride && styles.revealable, hiderClassName)}
+			onClick={cover.noOverride ? undefined : onRowClick}
 		>
-			<ModerationDetailsDialog handle={handle} modcause={blur} />
+			<ModerationDetailsDialog handle={handle} modcause={cause} />
 			<Dialog.Trigger
 				handle={handle}
 				className={styles.iconButton}
@@ -103,13 +103,13 @@ export function PostHider({
 			<Text className={styles.name} color="secondary" numberOfLines={1}>
 				{desc.name}
 			</Text>
-			{!modui.noOverride && (
+			{!cover.noOverride && (
 				<button
 					type="button"
 					className={styles.toggle}
 					aria-label={m['components.moderation.label.showContent']()}
 					onClick={() => {
-						setOverride(true);
+						setIsRevealed(true);
 					}}
 				>
 					<Text color="link">{m['common.action.show']()}</Text>
@@ -119,8 +119,12 @@ export function PostHider({
 	);
 }
 
-function getBlurrableFilter(modui: DisplayRestrictions): ModerationCause | undefined {
-	// moderation causes get "downgraded" when they originate from embedded content; a downgraded cause
-	// should *only* drive filtering in feeds, so look for a filter that isn't downgraded.
-	return modui.filters.find((filter) => !filter.downgraded);
+function getPostCover({ cover, filters }: ContentListModeration): Cover | null {
+	if (cover) {
+		return cover;
+	}
+	// threads keep posts that lists would omit, so cover those instead. causes are "downgraded" when they
+	// originate from embedded content, which should *only* drive filtering in feeds.
+	const filter = filters.find((cause) => !cause.downgraded);
+	return filter ? { causes: [filter], noOverride: false } : null;
 }

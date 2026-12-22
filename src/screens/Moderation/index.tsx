@@ -3,11 +3,12 @@ import {
 	BUILTIN_LABELS,
 	type InterpretedLabelDefinition,
 	type LabelPreference,
+	resolveLabelPreference,
 } from '@atcute/bluesky-moderation';
 
 import { profileDisplayName } from '#/lib/display-names';
 import { isAppLabeler } from '#/lib/moderation/labelers';
-import { resolveGlobalLabelPreference } from '#/lib/moderation/preferences';
+import { toLabelPreferences } from '#/lib/moderation/preferences';
 import type { UsePreferencesQueryResponse } from '#/lib/preferences/types';
 import { labelsTarget } from '#/lib/routes/targets';
 
@@ -216,7 +217,11 @@ function AdultContentLabelRow({ labelDefinition }: { labelDefinition: Interprete
 	const labelStrings = getGlobalLabelStrings(identifier) ?? { description: '', name: identifier };
 
 	const saved = preferences
-		? resolveGlobalLabelPreference(preferences.moderationPrefs, labelDefinition)
+		? resolveLabelPreference(labelDefinition, {
+				...toLabelPreferences(preferences.moderationPrefs),
+				// the row shows as soon as the toggle is switched on, ahead of the saved preference
+				adultContentEnabled: true,
+			})
 		: labelDefinition.defaultPref;
 	// the mutation awaits its own refetch, so `saved` is authoritative again once it settles
 	const pref = isPending ? (variables?.visibility ?? saved) : saved;
