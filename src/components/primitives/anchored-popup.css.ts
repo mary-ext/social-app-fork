@@ -26,7 +26,6 @@ export const collisionPaddingVars = {
 
 const viewportMaxWidth = `calc(100vw - ${collisionPaddingVars.left} - ${collisionPaddingVars.right})`;
 
-// `data-side` and `data-align` set the popup's transform origin.
 const basePositioner = style([
 	topLayerReset,
 	// keep intrinsic width so a narrow position-area triggers fallbacks instead of wrapping.
@@ -36,17 +35,13 @@ const basePositioner = style([
 		maxWidth: viewportMaxWidth,
 	}),
 	{
-		containerType: 'anchored',
 		positionVisibility: 'anchors-visible',
 		overflow: 'visible',
 		inset: 'auto',
 	},
 ]);
 
-/**
- * top-layer positioner for caller-supplied insets. `data-side` and `data-align` set the popup's transform
- * origin.
- */
+/** top-layer positioner for caller-supplied insets and `--transform-origin`. */
 export const manualPositioner = style([basePositioner]);
 
 /** anchors by `data-side` and `data-align`, flipping or shifting to fit the viewport. */
@@ -121,23 +116,6 @@ const getFallbacks = (side: Side, align: Align): string[] => {
 	return [sideFlip, alignFlip, `${sideFlip} ${alignFlip}`, side, OPPOSITE[side]];
 };
 
-// fallback queries only style descendants, so --transform-origin is set on the popup, toward the anchor.
-// browsers without anchored queries retain the preferred side's origin.
-const setTransformOrigin = (selector: string, side: Side, cross: string): void => {
-	const toOrigin = (edge: Side): string => {
-		return isVertical(side) ? `${cross} ${edge}` : `${edge} ${cross}`;
-	};
-
-	globalStyle(selector, {
-		vars: { '--transform-origin': toOrigin(OPPOSITE[side]) },
-		'@container': {
-			[`anchored(fallback: ${isVertical(side) ? 'flip-block' : 'flip-inline'})`]: {
-				vars: { '--transform-origin': toOrigin(side) },
-			},
-		},
-	});
-};
-
 {
 	const sides: Side[] = ['top', 'bottom', 'left', 'right'];
 	const aligns: Align[] = ['center', 'start', 'end'];
@@ -168,18 +146,6 @@ const setTransformOrigin = (selector: string, side: Side, cross: string): void =
 			}
 
 			globalStyle(`${autoPositioner}${attributes}`, rule);
-
-			const originSelector = `${basePositioner}${attributes} > *`;
-			if (align === 'center') {
-				setTransformOrigin(originSelector, side, 'center');
-			} else {
-				const cross = align === 'start' ? start : end;
-				setTransformOrigin(originSelector, side, cross);
-				// x-axis start/end spans reverse in RTL.
-				if (isVertical(side)) {
-					setTransformOrigin(`${originSelector}:dir(rtl)`, side, OPPOSITE[cross]);
-				}
-			}
 		}
 	}
 }

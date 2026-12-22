@@ -36,23 +36,11 @@ const getCollisionPaddingLength = (padding: CollisionPadding, edge: Side): strin
 };
 
 /**
- * use with `manualPositioner` for custom positioning.
- *
- * @param open whether the popup is open
- * @param side popup side
- * @param align requested alignment
- * @returns open-state attributes, `data-side`, and `data-align`
- */
-export const getPositionerAttributes = (open: boolean, side: Side, align: Align): DataAttributes => {
-	return { ...getOpenAttributes(open), ...dataAttributes({ side, align }) };
-};
-
-/**
  * supplies placement props for the `autoPositioner` class.
  *
  * @param open whether the popup is open
  * @param placement anchor name and placement
- * @returns {@link getPositionerAttributes} plus the anchoring style
+ * @returns open-state attributes, `data-side`, `data-align`, and the anchoring style
  */
 export const getPositionerProps = (
 	open: boolean,
@@ -67,7 +55,8 @@ export const getPositionerProps = (
 	},
 ): DataAttributes & { style: CSSProperties } => {
 	return {
-		...getPositionerAttributes(open, side, align),
+		...getOpenAttributes(open),
+		...dataAttributes({ side, align }),
 		style: {
 			positionAnchor: anchorName,
 			...assignInlineVars({
@@ -82,8 +71,9 @@ export const getPositionerProps = (
 };
 
 /**
- * tracks transitions and snaps an open popup to device pixels. owns inline `translate`. make the positioner
- * `inert` while closed to block focus and input during exit transitions.
+ * tracks transitions, snaps an open popup to device pixels, and sets `--transform-origin` toward the anchor
+ * for `autoPositioner`. owns inline `translate`. make the positioner `inert` while closed to block focus and
+ * input during exit transitions.
  *
  * @param ref popup positioning element
  * @param open current open state
@@ -96,6 +86,7 @@ export const useAnchoredPositioner = (
 ): void => {
 	useTransitionsSettled(ref, open, onTransitionSettled);
 	useDevicePixelSnap(ref, open);
+	useTransformOrigin(ref, open);
 };
 
 /**
@@ -228,6 +219,54 @@ const useDevicePixelSnap = (ref: RefObject<HTMLElement | null>, open: boolean): 
 			observer.disconnect();
 			window.removeEventListener('resize', snap);
 		};
+	}, [open, ref]);
+};
+
+const getTransformOrigin = ({ direction, positionArea }: CSSStyleDeclaration): string => {
+	const area = new Set(positionArea.split(' '));
+	const [spanLeft, spanRight] =
+		direction === 'rtl' ? ['span-x-end', 'span-x-start'] : ['span-x-start', 'span-x-end'];
+
+	// the popup spans away from the edge it shares with its anchor.
+	let x = 'center';
+	if (area.has('left') || area.has(spanLeft)) {
+		x = 'right';
+	} else if (area.has('right') || area.has(spanRight)) {
+		x = 'left';
+	}
+	let y = 'center';
+	if (area.has('top') || area.has('span-y-start')) {
+		y = 'bottom';
+	} else if (area.has('bottom') || area.has('span-y-end')) {
+		y = 'top';
+	}
+	return `${x} ${y}`;
+};
+
+const useTransformOrigin = (ref: RefObject<HTMLElement | null>, open: boolean): void => {
+	useLayoutEffect(() => {
+		const el = ref.current;
+		if (!el) {
+			return;
+		}
+
+		const update = (): void => {
+			// the computed area reflects the fallback in use, such as a flip near the viewport edge.
+			const style = getComputedStyle(el);
+			if (style.positionArea !== 'none') {
+				el.style.setProperty('--transform-origin', getTransformOrigin(style));
+			}
+		};
+		if (!open) {
+			// scrolling may have flipped the popup since it opened.
+			update();
+			return;
+		}
+
+		// ResizeObserver runs before the entry transition paints, after the popup is sized.
+		const observer = new ResizeObserver(update);
+		observer.observe(el);
+		return () => observer.disconnect();
 	}, [open, ref]);
 };
 

@@ -5,13 +5,13 @@ import { type HTMLAttributes, type Ref, useLayoutEffect, useState } from 'react'
 import {
 	type Align,
 	COLLISION_PADDING,
-	getPositionerAttributes,
 	getPositionerProps,
 	useAnchoredPositioner,
 	useAvailableSize,
 } from '../anchored-popup';
 import type { DataAttributes } from '../data-attributes';
 import { mergeProps } from '../merge-props';
+import { getOpenAttributes } from '../presence';
 import { type RenderProps, useRender } from '../render';
 import { getDialogProps, showModalInTopLayer } from '../top-layer';
 import * as styles from './select.css';
@@ -131,13 +131,14 @@ const MountedPositioner = ({
 	if (itemOffset) {
 		const { x, y, width, height } = itemOffset;
 		positionerProps = {
-			...getPositionerAttributes(open, 'bottom', align),
+			...getOpenAttributes(open),
 			className: styles.itemAlignedPositioner,
 			style: {
 				positionAnchor: anchorName,
 				top: `clamp(${pad}px, calc(anchor(center) - ${y}px), calc(100% - ${height + pad}px))`,
 				left: `clamp(${pad}px, calc(anchor(${ANCHOR_EDGE[align]}) - ${x}px), calc(100% - ${width + pad}px))`,
 				maxHeight: `calc(100% - ${pad * 2}px)`,
+				'--transform-origin': `${ANCHOR_EDGE[align]} top`,
 			},
 		};
 	} else {
