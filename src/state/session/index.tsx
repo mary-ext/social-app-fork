@@ -23,7 +23,6 @@ const StateContext = createContext<SessionStateContext>({
 	accounts: [],
 	currentAccount: undefined,
 	hasSession: false,
-	isSessionResuming: false,
 	sessionResumeFailed: false,
 });
 StateContext.displayName = 'SessionStateContext';
@@ -33,11 +32,7 @@ export function Provider({ children }: PropsWithChildren<{}>) {
 
 	// boot and cross-tab handling live in store.ts; this provider handles live session drops.
 	useEffect(() => {
-		if (
-			snapshot.currentDid === undefined ||
-			snapshot.status === 'resuming' ||
-			snapshot.status === 'validating'
-		) {
+		if (snapshot.currentDid === undefined || snapshot.status === 'validating') {
 			return;
 		}
 		return sessionDropped.subscribe(() => dropToGuest());
@@ -47,7 +42,6 @@ export function Provider({ children }: PropsWithChildren<{}>) {
 		accounts: snapshot.accounts,
 		currentAccount: snapshot.accounts.find((a) => a.did === snapshot.currentDid),
 		hasSession: !!snapshot.currentDid,
-		isSessionResuming: snapshot.status === 'resuming',
 		sessionResumeFailed: snapshot.status === 'failed',
 	};
 

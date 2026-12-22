@@ -64,8 +64,8 @@ importers:
         specifier: ^1.2.5
         version: 1.2.5
       '@atcute/oauth-browser-client':
-        specifier: ^6.0.1
-        version: 6.0.1(@atcute/identity-resolver@3.0.1(@atcute/identity@3.0.1(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1)
+        specifier: ^7.0.1
+        version: 7.0.1(@atcute/identity-resolver@3.0.1(@atcute/identity@3.0.1(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1)
       '@atcute/oauth-cab':
         specifier: ^0.1.2
         version: 0.1.2
@@ -297,8 +297,8 @@ packages:
   '@atcute/multibase@1.2.5':
     resolution: {integrity: sha512-cReTONgYpQo/VHD3ZmzPNoyBKJgSk1J4h//cvvdVVJBMar+SjlQ/sUXeTjQfuyfmDKv+TLKhmutLcvbMcQ9Rvw==}
 
-  '@atcute/oauth-browser-client@6.0.1':
-    resolution: {integrity: sha512-DwBZeRz3bYiiyt+p4OiT0gb+9bYwus0jBpUiAVSs5Vp/YQk3nke7kIWPSvBxRYPMn2dRQeZ9VMd53e2msY49zQ==}
+  '@atcute/oauth-browser-client@7.0.1':
+    resolution: {integrity: sha512-hDg6gGqSPFRpmMKyMCwI7ErIoUnTNUgalTUd4z7xmFtCIbTQ+23XxHfTt0olwff2hhF1xDGjNE6Qy3MvqF55uw==}
     peerDependencies:
       '@atcute/identity-resolver': ^3.0.0
       '@atcute/lexicons': ^3.0.0
@@ -2344,14 +2344,13 @@ snapshots:
     dependencies:
       '@atcute/uint8array': 1.2.2
 
-  '@atcute/oauth-browser-client@6.0.1(@atcute/identity-resolver@3.0.1(@atcute/identity@3.0.1(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1)':
+  '@atcute/oauth-browser-client@7.0.1(@atcute/identity-resolver@3.0.1(@atcute/identity@3.0.1(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1)':
     dependencies:
       '@atcute/client': 6.0.0(@atcute/lexicons@3.0.1)
       '@atcute/identity-resolver': 3.0.1(@atcute/identity@3.0.1(@atcute/lexicons@3.0.1))(@atcute/lexicons@3.0.1)
       '@atcute/lexicons': 3.0.1
-      '@atcute/oauth-crypto': 1.1.0
-      '@atcute/oauth-types': 1.2.0
-      nanoid: 6.0.2
+      '@atcute/multibase': 1.2.5
+      '@atcute/uint8array': 1.2.2
     transitivePeerDependencies:
       - typescript
 

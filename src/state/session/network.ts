@@ -1,6 +1,6 @@
 import { networkConfirmed, networkLost, sessionDropped } from '#/state/events';
 
-import type { OAuthUserAgent } from './oauth';
+import { isSessionRejectedError, type OAuthUserAgent } from './oauth';
 
 /** fetch handler shape shared by the OAuth agent and `@atcute/client`. */
 export type FetchHandler = (this: void, url: string, init: RequestInit) => Promise<Response>;
@@ -15,7 +15,8 @@ export function withNetworkEvents(fetchFn: FetchHandler): FetchHandler {
 			networkConfirmed.emit();
 			return response;
 		} catch (e) {
-			if (!signal?.aborted) {
+			// fetch reports network failures as TypeError; token refreshes can throw for other reasons.
+			if (!signal?.aborted && e instanceof TypeError) {
 				networkLost.emit();
 			}
 
@@ -27,30 +28,30 @@ export function withNetworkEvents(fetchFn: FetchHandler): FetchHandler {
 /** builds the authenticated XRPC fetch handler and reports token failures. */
 export function createOAuthFetchHandler(oauthAgent: OAuthUserAgent): FetchHandler {
 	let dropped = false;
-	return withNetworkEvents(async (url: string, init: RequestInit) => {
-		const response = await oauthAgent.handle(url, withReadableStreamDuplex(init));
-		// an invalid-token 401 means token refresh failed.
-		if (!dropped && isInvalidTokenResponse(response)) {
+	const drop = (): void => {
+		if (!dropped) {
 			dropped = true;
 			sessionDropped.emit();
 		}
-		return response;
-	});
-}
-
-type ReadableStreamRequestInit = RequestInit & { duplex?: 'half' };
-
-function withReadableStreamDuplex(init: RequestInit | undefined): RequestInit | undefined {
-	if (typeof ReadableStream === 'undefined' || !(init?.body instanceof ReadableStream)) {
-		return init;
-	}
-
-	const nextInit: ReadableStreamRequestInit = {
-		...init,
-		duplex: 'half',
 	};
 
-	return nextInit;
+	return withNetworkEvents(async (url, init) => {
+		let response: Response;
+		try {
+			response = await oauthAgent.handle(url, init);
+		} catch (e) {
+			// expired tokens are refreshed before the request is sent, so a failed refresh throws.
+			if (isSessionRejectedError(e)) {
+				drop();
+			}
+			throw e;
+		}
+		// for tokens rejected before they expire, a dead session returns the original 401 instead.
+		if (isInvalidTokenResponse(response)) {
+			drop();
+		}
+		return response;
+	});
 }
 
 function isInvalidTokenResponse(response: Response): boolean {

@@ -1,10 +1,8 @@
 import { type Client, ok } from '@atcute/client';
 
-import { networkRetry } from '#/lib/utils/retry';
-
 import { type Clients, createOAuthClients, createPublicClients } from './clients';
 import { configureModerationForAccount, configureModerationForGuest } from './labelers';
-import { finalizeAuthorization, getSession, OAuthUserAgent, type Session } from './oauth';
+import { finalizeAuthorization, getSession, getStoredSession, OAuthUserAgent, type Session } from './oauth';
 import type { SessionAccount } from './types';
 
 export class InactiveAccountError extends Error {
@@ -16,25 +14,6 @@ export class InactiveAccountError extends Error {
 		this.account = account;
 		this.status = status;
 	}
-}
-
-/**
- * refresh a resumed access token once it comes within this window of expiring. tokens with more life left are
- * resumed as-is.
- */
-const TOKEN_REFRESH_LEEWAY_MS = 5 * 60_000;
-
-/**
- * Whether `session`'s access token expires within `leewayMs` from now. A token with no recorded expiry is
- * treated as non-expiring.
- *
- * @param session the OAuth session to inspect.
- * @param leewayMs the window before expiry to report as expiring.
- * @returns true if the token expires within the window.
- */
-function tokenExpiringWithin(session: Session, leewayMs: number): boolean {
-	const expiresAt = session.token.expires_at;
-	return expiresAt != null && expiresAt - Date.now() < leewayMs;
 }
 
 /**
@@ -95,7 +74,7 @@ export async function createOAuthSession(params: URLSearchParams) {
  * @returns the account and its client set.
  */
 export async function resumeOAuthSession(storedAccount: SessionAccount) {
-	const session = await networkRetry(1, () => getSession(storedAccount.did));
+	const session = await getSession(storedAccount.did);
 	return prepareOAuthSession(session);
 }
 
@@ -103,38 +82,20 @@ export async function resumeOAuthSession(storedAccount: SessionAccount) {
  * resumes a stored OAuth session without a network round trip.
  *
  * @param storedAccount the persisted account to resume.
- * @returns the client set and a validate callback that confirms the session against the server.
- * @throws {TokenRefreshError} if no stored session exists for the account.
+ * @returns the client set and a validate callback that confirms the session against the server, or undefined
+ *   if no session is stored for the account.
  */
-export async function optimisticOAuthSession(
+export function optimisticOAuthSession(
 	storedAccount: SessionAccount,
-): Promise<{ clients: Clients; validate: () => Promise<SessionAccount> }> {
-	const session = await getSession(storedAccount.did, { allowStale: true });
-	const oauthAgent = new OAuthUserAgent(session);
-	const clients = createOAuthClients(oauthAgent);
+): { clients: Clients; validate: () => Promise<SessionAccount> } | undefined {
+	const session = getStoredSession(storedAccount.did);
+	if (session === undefined) {
+		return undefined;
+	}
+	const clients = createOAuthClients(new OAuthUserAgent(session));
 	configureModerationForAccount(storedAccount);
 	return {
 		clients,
-		validate: () => validateResumedSession(oauthAgent, clients.pds!),
+		validate: () => refreshSession(clients.pds!),
 	};
-}
-
-/**
- * validates a session resumed via {@link optimisticOAuthSession}. refreshes the access token when it is close
- * to expiry, then confirms the account is active.
- *
- * @param oauthAgent the session's active user-agent
- * @param pds the session's PDS client
- * @returns the up-to-date account
- * @throws {InactiveAccountError} if the account has been deactivated
- * @throws {TokenRefreshError} if the stored session can no longer be refreshed
- */
-async function validateResumedSession(oauthAgent: OAuthUserAgent, pds: Client): Promise<SessionAccount> {
-	if (tokenExpiringWithin(oauthAgent.session, TOKEN_REFRESH_LEEWAY_MS)) {
-		// `noCache` forces the refresh: the leeway window is wider than the
-		// library's own staleness threshold, so a plain getSession() here
-		// would still hand back the soon-to-expire token.
-		await oauthAgent.getSession({ noCache: true });
-	}
-	return refreshSession(pds);
 }

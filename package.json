@@ -33,7 +33,7 @@
 		"@atcute/lexicons": "^3.0.1",
 		"@atcute/microcosm": "^3.0.0",
 		"@atcute/multibase": "^1.2.5",
-		"@atcute/oauth-browser-client": "^6.0.1",
+		"@atcute/oauth-browser-client": "^7.0.1",
 		"@atcute/oauth-cab": "^0.1.2",
 		"@atcute/ozone": "^5.0.1",
 		"@atcute/tangled": "^4.0.3",

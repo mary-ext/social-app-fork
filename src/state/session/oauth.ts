@@ -6,6 +6,8 @@ import {
 	type ClientAssertionFetcher,
 	configureOAuth,
 	createAuthorizationUrl,
+	OAuthResponseError,
+	TokenRefreshError,
 } from '@atcute/oauth-browser-client';
 
 import { internalClient } from '#/lib/api/internal-client';
@@ -47,6 +49,20 @@ configureOAuth({
 		redirect_uri: OAUTH_REDIRECT_URI,
 	},
 });
+
+/**
+ * checks whether an error means the authorization server won't renew a session, as opposed to a failure that
+ * could clear on its own.
+ *
+ * @param e the thrown value to check
+ * @returns true if the session is unusable
+ */
+export function isSessionRejectedError(e: unknown): boolean {
+	return (
+		e instanceof TokenRefreshError ||
+		(e instanceof OAuthResponseError && (e.status === 400 || e.status === 401))
+	);
+}
 
 export async function startOAuthSignIn({ identifier }: { identifier: ActorIdentifier }) {
 	const authUrl = await createAuthorizationUrl({

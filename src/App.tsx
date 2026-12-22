@@ -27,7 +27,7 @@ function TimedMuteExpiry() {
 }
 
 function InnerApp() {
-	const { currentAccount, isSessionResuming, sessionResumeFailed } = useSession();
+	const { currentAccount, sessionResumeFailed } = useSession();
 
 	useEffect(() => {
 		if (sessionResumeFailed) {
@@ -36,7 +36,7 @@ function InnerApp() {
 	}, [sessionResumeFailed]);
 
 	return (
-		<Splash isReady={!isSessionResuming}>
+		<Splash>
 			{/* QueryProvider resets children on currentDid changes */}
 			<QueryProvider currentDid={currentAccount?.did}>
 				<MessagesEventBusProvider>

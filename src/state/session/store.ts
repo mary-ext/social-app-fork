@@ -20,17 +20,11 @@ import {
 	resumeOAuthSession,
 } from './agent';
 import type { Clients } from './clients';
-import {
-	deleteStoredSession,
-	IS_OAUTH_CALLBACK,
-	OAuthResponseError,
-	startOAuthSignIn,
-	TokenRefreshError,
-} from './oauth';
+import { deleteStoredSession, IS_OAUTH_CALLBACK, isSessionRejectedError, startOAuthSignIn } from './oauth';
 
 // #region snapshot
 
-export type SessionBootStatus = 'failed' | 'idle' | 'resuming' | 'validating';
+export type SessionBootStatus = 'failed' | 'idle' | 'validating';
 
 export type SessionSnapshot = {
 	status: SessionBootStatus;
@@ -96,14 +90,6 @@ function prependAccount(accounts: readonly SessionAccount[], account: SessionAcc
 function replaceAccount(accounts: readonly SessionAccount[], account: SessionAccount): SessionAccount[] {
 	const next = mergeAccount(accounts, account);
 	return accounts.map((a) => (a.did === next.did ? next : a));
-}
-
-function isFatalSessionError(e: unknown): boolean {
-	return (
-		e instanceof InactiveAccountError ||
-		e instanceof TokenRefreshError ||
-		(e instanceof OAuthResponseError && (e.status === 400 || e.status === 401))
-	);
 }
 
 export function signOut({
@@ -229,17 +215,18 @@ export function getAccountProfileView(did: Did): AppBskyActorDefs.ProfileViewBas
 	const bootAccount = IS_OAUTH_CALLBACK
 		? undefined
 		: persisted?.accounts.find((a) => a.did === persisted.currentAccountDid);
+	const resumed = bootAccount && optimisticOAuthSession(bootAccount);
 
+	// render from the stored token, then validate in the background.
 	snapshot = {
-		status: bootAccount ? 'resuming' : 'idle',
+		status: resumed ? 'validating' : 'idle',
 		accounts: persisted ? persisted.accounts : [],
-		clients: createGuestClients(),
+		clients: resumed ? resumed.clients : createGuestClients(),
 		currentAccountDid: persisted?.currentAccountDid,
-		currentDid: undefined,
+		currentDid: resumed ? bootAccount.did : undefined,
 	};
 
-	if (bootAccount) {
-		const account = bootAccount;
+	if (resumed) {
 		let settled = false;
 
 		// prevent the next boot from retrying an unusable session.
@@ -251,30 +238,16 @@ export function getAccountProfileView(did: Did): AppBskyActorDefs.ProfileViewBas
 			dropToGuest();
 		};
 
-		const resume = async (): Promise<void> => {
-			let resumed: { clients: Clients; validate: () => Promise<SessionAccount> };
-			try {
-				resumed = await optimisticOAuthSession(account);
-			} catch (resumeError) {
-				// an expired refresh token is an expected sign-out path.
-				if (!(resumeError instanceof TokenRefreshError)) {
-					console.error('session: boot resume failed', resumeError);
-				}
-				failResume();
-				return;
-			}
-			// render from the stored token, then validate in the background.
-			setSnapshot({ status: 'validating', clients: resumed.clients, currentDid: account.did });
-
+		const validate = async (): Promise<void> => {
 			// handle live drops locally until validation settles.
 			const unlistenDropped = sessionDropped.subscribe(failResume);
 			try {
 				const validated = await resumed.validate();
-				if (validated.handle !== account.handle) {
+				if (validated.handle !== bootAccount.handle) {
 					persistSnapshot({ accounts: replaceAccount(snapshot.accounts, validated) });
 				}
 			} catch (validationError) {
-				if (isFatalSessionError(validationError)) {
+				if (validationError instanceof InactiveAccountError || isSessionRejectedError(validationError)) {
 					failResume();
 				} else {
 					// keep the optimistic session on transient failures.
@@ -289,7 +262,10 @@ export function getAccountProfileView(did: Did): AppBskyActorDefs.ProfileViewBas
 			}
 		};
 
-		void resume();
+		void validate();
+	} else if (bootAccount) {
+		// the account is saved but its session is gone.
+		dropToGuest();
 	}
 }
 

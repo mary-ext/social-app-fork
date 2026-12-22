@@ -4,12 +4,7 @@ import { getReducedMotion } from '#/lib/browser/reduced-motion';
 
 import * as styles from '#/Splash.css';
 
-export function Splash({
-	isReady,
-	children,
-}: PropsWithChildren<{
-	isReady: boolean;
-}>) {
+export function Splash({ children }: PropsWithChildren) {
 	const [isAnimationComplete, setIsAnimationComplete] = useState(false);
 	const splashRef = useRef<HTMLDivElement>(null);
 
@@ -20,12 +15,7 @@ export function Splash({
 		}
 	}, []);
 
-	// when ready, we fade/scale out
 	useEffect(() => {
-		if (!isReady) {
-			return;
-		}
-
 		const reduceMotion = getReducedMotion();
 		const node = splashRef.current;
 		if (!node || reduceMotion) {
@@ -49,11 +39,11 @@ export function Splash({
 		return () => {
 			animation.cancel();
 		};
-	}, [isReady]);
+	}, []);
 
 	return (
 		<>
-			{isReady && children}
+			{children}
 
 			{!isAnimationComplete && (
 				<div ref={splashRef} className={styles.container}>
