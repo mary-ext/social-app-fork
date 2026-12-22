@@ -122,7 +122,8 @@ export const Trigger = ({
 				setOpen(true, 'trigger-focus', event.nativeEvent);
 			},
 			onBlur(event) {
-				blockedRef.current = false;
+				// switching windows keeps focus here; returning must not reopen.
+				blockedRef.current = !open && document.activeElement === event.currentTarget;
 				if (isFocusLeaving(event, positionerRef.current)) {
 					setOpen(false, 'trigger-focus', event.nativeEvent);
 				}
