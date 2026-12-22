@@ -1,8 +1,9 @@
-import { createContext, type RefObject, useContext } from 'react';
+import type { RefObject } from 'react';
 
 import type { InputModality } from '#/lib/browser/input-modality';
 
 import type { Typeahead } from '../list-navigation';
+import { createRequiredContext } from '../required-context';
 
 export type OpenEntry = 'first' | 'last';
 
@@ -46,35 +47,17 @@ export type RootContextValue = {
 	onTransitionSettled: (open: boolean) => void;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'SelectRootContext';
+/** the enclosing select's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'SelectRootContext',
+	`select parts require <Select.Root>`,
+);
 
-/**
- * @returns the enclosing select's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`select parts require <Select.Root>`);
-	}
-	return ctx;
-};
-
-export const ItemSelectedContext = createContext<boolean | null>(null);
-ItemSelectedContext.displayName = 'SelectItemSelectedContext';
-
-/**
- * @returns whether the enclosing item is selected
- * @throws if called outside `Item`
- */
-export const useItemSelected = (): boolean => {
-	const selected = useContext(ItemSelectedContext);
-	if (selected === null) {
-		throw new Error(`item parts require <Select.Item>`);
-	}
-	return selected;
-};
+/** whether the enclosing item is selected; the hook throws outside its provider. */
+export const [ItemSelectedContext, useItemSelected] = createRequiredContext<boolean>(
+	'SelectItemSelectedContext',
+	`item parts require <Select.Item>`,
+);
 
 export const SELECTED_ITEM_SELECTOR = '[role="option"][aria-selected="true"]';
 

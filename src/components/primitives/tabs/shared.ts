@@ -1,7 +1,6 @@
-import { createContext, useContext } from 'react';
-
 import type { ChangeDetails } from '../change-details';
 import type { Orientation } from '../composite';
+import { createRequiredContext } from '../required-context';
 
 export type { Orientation };
 
@@ -29,17 +28,8 @@ export type RootContextValue = {
 	setValue: (value: TabValue, event: Event) => void;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'TabsRootContext';
-
-/**
- * @returns the enclosing tabs' state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`tabs parts require <Tabs.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing tabs' state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'TabsRootContext',
+	`tabs parts require <Tabs.Root>`,
+);

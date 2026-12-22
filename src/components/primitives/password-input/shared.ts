@@ -1,6 +1,7 @@
-import { createContext, type RefObject, useContext } from 'react';
+import type { RefObject } from 'react';
 
 import type { ChangeDetails } from '../change-details';
+import { createRequiredContext } from '../required-context';
 
 export type VisibleChangeReason = 'form-reset' | 'form-submit' | 'toggle-press';
 
@@ -20,17 +21,8 @@ export type RootContextValue = {
 	setVisible: (visible: boolean, reason: VisibleChangeReason, event: Event) => boolean;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'PasswordInputRootContext';
-
-/**
- * @returns the enclosing password input's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`password input parts require <PasswordInput.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing password input's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'PasswordInputRootContext',
+	`password input parts require <PasswordInput.Root>`,
+);

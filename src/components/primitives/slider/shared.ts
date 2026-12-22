@@ -1,10 +1,11 @@
-import { createContext, type RefObject, useContext } from 'react';
+import type { RefObject } from 'react';
 
 import { clamp } from '#/lib/utils/numbers';
 
 import type { ChangeDetails } from '../change-details';
 import type { Orientation } from '../composite';
 import { type DataAttributes, dataAttributes } from '../data-attributes';
+import { createRequiredContext } from '../required-context';
 
 export type { Orientation };
 
@@ -51,20 +52,11 @@ export type RootContextValue = {
 	commitValue: (value: number, reason: ValueChangeReason, event: Event) => void;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'SliderRootContext';
-
-/**
- * @returns the enclosing slider's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`slider parts require <Slider.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing slider's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'SliderRootContext',
+	`slider parts require <Slider.Root>`,
+);
 
 // exponent notation also covers tiny steps such as `1e-7`.
 const getDecimalPrecision = (num: number): number => {

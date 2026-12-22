@@ -1,8 +1,9 @@
-import { createContext, type RefObject, useContext } from 'react';
+import { type RefObject, useContext } from 'react';
 
 import type { ChangeDetails } from '../change-details';
 import { PopupHandle, useHandleSelector } from '../popup-handle';
 import type { SetRegisteredId } from '../registered-id';
+import { createRequiredContext } from '../required-context';
 
 /** `escape-key` includes platform close requests, such as Android back. */
 export type OpenChangeReason =
@@ -51,20 +52,11 @@ export type RootContextValue = {
 	onTransitionSettled: (open: boolean) => void;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'DialogRootContext';
-
-/**
- * @returns the enclosing dialog's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`dialog parts require <Dialog.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing dialog's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'DialogRootContext',
+	`dialog parts require <Dialog.Root>`,
+);
 
 /** controls a `Root` and connects detached triggers. methods have no effect without an attached root. */
 // oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- ties the payload type of a root to its triggers

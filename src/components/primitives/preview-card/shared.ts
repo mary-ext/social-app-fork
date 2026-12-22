@@ -1,7 +1,8 @@
-import { createContext, type RefObject, useContext } from 'react';
+import type { RefObject } from 'react';
 
 import type { ChangeDetails } from '../change-details';
 import type { HoverPopupState } from '../hover-popup';
+import { createRequiredContext } from '../required-context';
 
 export type OpenChangeReason =
 	| 'escape-key'
@@ -20,17 +21,8 @@ export type RootContextValue = HoverPopupState<OpenChangeReason> & {
 	startHoverClose: (event: Event) => void;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'PreviewCardRootContext';
-
-/**
- * @returns the enclosing preview card's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`preview card parts require <PreviewCard.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing preview card's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'PreviewCardRootContext',
+	`preview card parts require <PreviewCard.Root>`,
+);

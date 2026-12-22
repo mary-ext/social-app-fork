@@ -1,7 +1,6 @@
-import { createContext, useContext } from 'react';
-
 import type { ChangeDetails } from '../change-details';
 import type { CheckedState, NativeInputState } from '../native-input';
+import { createRequiredContext } from '../required-context';
 
 export type ValueChangeDetails = ChangeDetails<'none'>;
 
@@ -21,34 +20,16 @@ export type GroupContextValue = {
 	setValue: (value: unknown, event: Event) => void;
 };
 
-export const GroupContext = createContext<GroupContextValue | null>(null);
-GroupContext.displayName = 'RadioGroupContext';
-
-/**
- * @returns the enclosing radio group's state
- * @throws if called outside `Group`
- */
-export const useGroupContext = (): GroupContextValue => {
-	const ctx = useContext(GroupContext);
-	if (ctx === null) {
-		throw new Error(`radios require <Radio.Group>`);
-	}
-	return ctx;
-};
+/** the enclosing radio group's state; the hook throws outside its provider. */
+export const [GroupContext, useGroupContext] = createRequiredContext<GroupContextValue>(
+	'RadioGroupContext',
+	`radios require <Radio.Group>`,
+);
 
 export type RadioState = CheckedState & NativeInputState;
 
-export const RadioContext = createContext<RadioState | null>(null);
-RadioContext.displayName = 'RadioContext';
-
-/**
- * @returns the enclosing radio's state
- * @throws if called outside `Radio.Root`
- */
-export const useRadioContext = (): RadioState => {
-	const ctx = useContext(RadioContext);
-	if (ctx === null) {
-		throw new Error(`radio parts require <Radio.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing radio's state; the hook throws outside its provider. */
+export const [RadioContext, useRadioContext] = createRequiredContext<RadioState>(
+	'RadioContext',
+	`radio parts require <Radio.Root>`,
+);

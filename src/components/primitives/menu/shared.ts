@@ -1,8 +1,9 @@
-import { createContext, type RefObject, useContext } from 'react';
+import { type RefObject, useContext } from 'react';
 
 import type { ChangeDetails } from '../change-details';
 import { PopupHandle, useRootOrEnclosing } from '../popup-handle';
 import type { SetRegisteredId } from '../registered-id';
+import { createRequiredContext } from '../required-context';
 
 export type OpenChangeReason =
 	| 'escape-key'
@@ -50,20 +51,11 @@ export type RootContextValue = {
 	onTransitionSettled: (open: boolean) => void;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'MenuRootContext';
-
-/**
- * @returns the enclosing menu's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`menu parts require <Menu.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing menu's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'MenuRootContext',
+	`menu parts require <Menu.Root>`,
+);
 
 // #region handle
 
@@ -101,35 +93,16 @@ export const useTriggerRootContext = (handle: Handle | undefined): RootContextVa
 
 // #region items
 
-export const CheckedContext = createContext<boolean | null>(null);
-CheckedContext.displayName = 'MenuCheckedContext';
+/** whether the enclosing checkbox item is checked; the hook throws outside its provider. */
+export const [CheckedContext, useChecked] = createRequiredContext<boolean>(
+	'MenuCheckedContext',
+	`<Menu.CheckboxItemIndicator> requires <Menu.CheckboxItem>`,
+);
 
-/**
- * @returns whether the enclosing checkbox item is checked
- * @throws if called outside `CheckboxItem`
- */
-export const useChecked = (): boolean => {
-	const checked = useContext(CheckedContext);
-	if (checked === null) {
-		throw new Error(`<Menu.CheckboxItemIndicator> requires <Menu.CheckboxItem>`);
-	}
-	return checked;
-};
-
-/** registers the enclosing group's label. */
-export const GroupContext = createContext<SetRegisteredId | null>(null);
-GroupContext.displayName = 'MenuGroupContext';
-
-/**
- * @returns the enclosing group's label setter
- * @throws if called outside `Group`
- */
-export const useGroupContext = (): SetRegisteredId => {
-	const ctx = useContext(GroupContext);
-	if (ctx === null) {
-		throw new Error(`<Menu.GroupLabel> requires <Menu.Group>`);
-	}
-	return ctx;
-};
+/** the enclosing group's label setter; the hook throws outside its provider. */
+export const [GroupContext, useGroupContext] = createRequiredContext<SetRegisteredId>(
+	'MenuGroupContext',
+	`<Menu.GroupLabel> requires <Menu.Group>`,
+);
 
 // #endregion

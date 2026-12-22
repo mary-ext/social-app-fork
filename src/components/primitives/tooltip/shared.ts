@@ -1,7 +1,6 @@
-import { createContext, useContext } from 'react';
-
 import type { ChangeDetails } from '../change-details';
 import type { HoverPopupState } from '../hover-popup';
+import { createRequiredContext } from '../required-context';
 
 export type OpenChangeReason =
 	| 'escape-key'
@@ -19,17 +18,8 @@ export type RootContextValue = HoverPopupState<OpenChangeReason> & {
 	disableHoverablePopup: boolean;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'TooltipRootContext';
-
-/**
- * @returns the enclosing tooltip's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`tooltip parts require <Tooltip.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing tooltip's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'TooltipRootContext',
+	`tooltip parts require <Tooltip.Root>`,
+);

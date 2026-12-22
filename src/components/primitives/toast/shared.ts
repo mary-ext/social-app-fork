@@ -1,6 +1,5 @@
-import { createContext, useContext } from 'react';
-
 import type { SetRegisteredId } from '../registered-id';
+import { createRequiredContext } from '../required-context';
 import type { ToastManager, ToastObject } from './manager';
 
 export type ToastPlacement = {
@@ -20,20 +19,11 @@ export type ProviderContextValue = {
 	setFocused: (focused: boolean) => void;
 };
 
-export const ProviderContext = createContext<ProviderContextValue | null>(null);
-ProviderContext.displayName = 'ToastProviderContext';
-
-/**
- * @returns the enclosing provider's state
- * @throws if called outside `Provider`
- */
-export const useProviderContext = (): ProviderContextValue => {
-	const ctx = useContext(ProviderContext);
-	if (ctx === null) {
-		throw new Error(`toast parts require <Toast.Provider>`);
-	}
-	return ctx;
-};
+/** the enclosing provider's state; the hook throws outside its provider. */
+export const [ProviderContext, useProviderContext] = createRequiredContext<ProviderContextValue>(
+	'ToastProviderContext',
+	`toast parts require <Toast.Provider>`,
+);
 
 export type RootContextValue = {
 	toast: ToastObject;
@@ -42,20 +32,11 @@ export type RootContextValue = {
 	setTitleId: SetRegisteredId;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'ToastRootContext';
-
-/**
- * @returns the enclosing toast's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`toast parts require <Toast.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing toast's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'ToastRootContext',
+	`toast parts require <Toast.Root>`,
+);
 
 /**
  * @param toasts toasts, newest first

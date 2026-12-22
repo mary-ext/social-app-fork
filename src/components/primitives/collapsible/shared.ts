@@ -1,6 +1,7 @@
-import { createContext, type RefObject, useContext } from 'react';
+import type { RefObject } from 'react';
 
 import type { ChangeDetails } from '../change-details';
+import { createRequiredContext } from '../required-context';
 
 export type OpenChangeDetails = ChangeDetails<'none'>;
 
@@ -18,17 +19,8 @@ export type RootContextValue = {
 	onTransitionSettled: (open: boolean) => void;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'CollapsibleRootContext';
-
-/**
- * @returns the enclosing collapsible's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`collapsible parts require <Collapsible.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing collapsible's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'CollapsibleRootContext',
+	`collapsible parts require <Collapsible.Root>`,
+);

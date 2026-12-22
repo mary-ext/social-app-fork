@@ -1,6 +1,8 @@
-import { createContext, type FocusEvent, type RefObject, useContext, useSyncExternalStore } from 'react';
+import { createContext, type FocusEvent, type RefObject, useSyncExternalStore } from 'react';
 
 import { SimpleEventEmitter } from '@mary-ext/simple-event-emitter';
+
+import { createRequiredContext } from '../required-context';
 
 export type InputValueChangeReason = 'clear-press' | 'input-change';
 
@@ -120,35 +122,17 @@ export const useHighlighted = (index: number): boolean => {
 	return useSyncExternalStore(highlight.subscribe, () => index !== -1 && highlight.get() === index);
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'ComboboxRootContext';
+/** the enclosing combobox's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'ComboboxRootContext',
+	`combobox parts require <Combobox.Root>`,
+);
 
-/**
- * @returns the enclosing combobox's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`combobox parts require <Combobox.Root>`);
-	}
-	return ctx;
-};
-
-export const ItemSelectedContext = createContext<boolean | null>(null);
-ItemSelectedContext.displayName = 'ComboboxItemSelectedContext';
-
-/**
- * @returns whether the enclosing item is selected
- * @throws if called outside `Item`
- */
-export const useItemSelected = (): boolean => {
-	const selected = useContext(ItemSelectedContext);
-	if (selected === null) {
-		throw new Error(`item parts require <Combobox.Item>`);
-	}
-	return selected;
-};
+/** whether the enclosing item is selected; the hook throws outside its provider. */
+export const [ItemSelectedContext, useItemSelected] = createRequiredContext<boolean>(
+	'ComboboxItemSelectedContext',
+	`item parts require <Combobox.Item>`,
+);
 
 /** whether items render inside a `Row`. */
 export const RowContext = createContext(false);

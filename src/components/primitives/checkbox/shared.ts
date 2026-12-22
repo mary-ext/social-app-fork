@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext } from 'react';
 
 import type { ChangeDetails } from '../change-details';
 import { type DataAttributes, dataAttributes } from '../data-attributes';
@@ -8,6 +8,7 @@ import {
 	getNativeInputAttributes,
 	type NativeInputState,
 } from '../native-input';
+import { createRequiredContext } from '../required-context';
 
 export type CheckedChangeDetails = ChangeDetails<'none'>;
 
@@ -30,20 +31,11 @@ export type CheckboxState = CheckedState &
 		indeterminate: boolean;
 	};
 
-export const CheckboxContext = createContext<CheckboxState | null>(null);
-CheckboxContext.displayName = 'CheckboxContext';
-
-/**
- * @returns the enclosing checkbox's state
- * @throws if called outside `Checkbox.Root`
- */
-export const useCheckboxContext = (): CheckboxState => {
-	const ctx = useContext(CheckboxContext);
-	if (ctx === null) {
-		throw new Error(`checkbox parts require <Checkbox.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing checkbox's state; the hook throws outside its provider. */
+export const [CheckboxContext, useCheckboxContext] = createRequiredContext<CheckboxState>(
+	'CheckboxContext',
+	`checkbox parts require <Checkbox.Root>`,
+);
 
 /**
  * omits checked/unchecked attributes for indeterminate checkboxes.

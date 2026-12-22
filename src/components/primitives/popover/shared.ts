@@ -1,9 +1,10 @@
-import { createContext, type RefObject, useContext } from 'react';
+import { type RefObject, useContext } from 'react';
 
 import type { Timeout } from '#/lib/hooks/use-timeout';
 
 import type { ChangeDetails } from '../change-details';
 import { PopupHandle, useRootOrEnclosing } from '../popup-handle';
+import { createRequiredContext } from '../required-context';
 
 export type OpenChangeReason =
 	| 'close-press'
@@ -52,20 +53,11 @@ export type RootContextValue = {
 	onTransitionSettled: (open: boolean) => void;
 };
 
-export const RootContext = createContext<RootContextValue | null>(null);
-RootContext.displayName = 'PopoverRootContext';
-
-/**
- * @returns the enclosing popover's state
- * @throws if called outside `Root`
- */
-export const useRootContext = (): RootContextValue => {
-	const ctx = useContext(RootContext);
-	if (ctx === null) {
-		throw new Error(`popover parts require <Popover.Root>`);
-	}
-	return ctx;
-};
+/** the enclosing popover's state; the hook throws outside its provider. */
+export const [RootContext, useRootContext] = createRequiredContext<RootContextValue>(
+	'PopoverRootContext',
+	`popover parts require <Popover.Root>`,
+);
 
 /** connects detached triggers to a `Root` and provides imperative control. */
 export class Handle extends PopupHandle<RootContextValue> {}
