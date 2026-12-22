@@ -6,11 +6,9 @@ import { CompositeProvider, useCompositeRoot } from '../composite';
 import { dataAttributes } from '../data-attributes';
 import { mergeProps } from '../merge-props';
 import { type RenderProps, useRender } from '../render';
-import { ListContext, useRootContext } from './shared';
+import { useRootContext } from './shared';
 
 export type ListProps = RenderProps<'div'> & {
-	/** selects tabs as arrow keys focus them, rather than on Enter or Space. */
-	activateOnFocus?: boolean;
 	/**
 	 * wraps focus at either end.
 	 *
@@ -26,13 +24,7 @@ export type ListProps = RenderProps<'div'> & {
  * @returns the list element; a `<div>` by default
  * @throws if rendered outside `Root`
  */
-export const List = ({
-	render,
-	ref,
-	activateOnFocus = false,
-	loopFocus = true,
-	...elementProps
-}: ListProps) => {
+export const List = ({ render, ref, loopFocus = true, ...elementProps }: ListProps) => {
 	const { orientation } = useRootContext();
 	const composite = useCompositeRoot({ orientation, loopFocus, homeEnd: true, tabbable: true });
 
@@ -49,9 +41,5 @@ export const List = ({
 		props: mergeProps<'div'>(dataAttributes({ orientation }), internalProps, elementProps),
 	});
 
-	return (
-		<ListContext.Provider value={{ activateOnFocus }}>
-			<CompositeProvider value={composite.context}>{element}</CompositeProvider>
-		</ListContext.Provider>
-	);
+	return <CompositeProvider value={composite.context}>{element}</CompositeProvider>;
 };

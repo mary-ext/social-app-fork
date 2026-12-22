@@ -6,7 +6,7 @@ import { useCompositeItem } from '../composite';
 import { dataAttributes } from '../data-attributes';
 import { mergeProps } from '../merge-props';
 import { type RenderProps, useRender } from '../render';
-import { type TabValue, useListContext, useRootContext } from './shared';
+import { type TabValue, useRootContext } from './shared';
 
 export type TabProps = Omit<RenderProps<'button'>, 'id' | 'value'> & {
 	/** pairs the tab with the panel of the same value. */
@@ -20,11 +20,10 @@ export type TabProps = Omit<RenderProps<'button'>, 'id' | 'value'> & {
  *
  * @param props value and element props
  * @returns the tab element; a `<button>` by default
- * @throws if rendered outside `List`
+ * @throws if rendered outside `Root`
  */
 export const Tab = ({ render, ref, value, disabled = false, ...elementProps }: TabProps) => {
 	const { value: selected, orientation, getTabId, getPanelId, setValue } = useRootContext();
-	const { activateOnFocus } = useListContext();
 	const active = value === selected;
 	const item = useCompositeItem({ active, disabled });
 
@@ -38,11 +37,6 @@ export const Tab = ({ render, ref, value, disabled = false, ...elementProps }: T
 		'aria-selected': active,
 		onClick(event) {
 			if (!disabled) {
-				setValue(value, event.nativeEvent);
-			}
-		},
-		onFocus(event) {
-			if (activateOnFocus && !disabled) {
 				setValue(value, event.nativeEvent);
 			}
 		},

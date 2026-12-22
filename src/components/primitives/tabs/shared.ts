@@ -43,18 +43,3 @@ export const useRootContext = (): RootContextValue => {
 	}
 	return ctx;
 };
-
-export const ListContext = createContext<{ activateOnFocus: boolean } | null>(null);
-ListContext.displayName = 'TabsListContext';
-
-/**
- * @returns the enclosing tab list's behavior
- * @throws if called outside `List`
- */
-export const useListContext = (): { activateOnFocus: boolean } => {
-	const ctx = useContext(ListContext);
-	if (ctx === null) {
-		throw new Error(`<Tabs.Tab> requires <Tabs.List>`);
-	}
-	return ctx;
-};
