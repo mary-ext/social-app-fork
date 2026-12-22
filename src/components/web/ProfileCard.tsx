@@ -8,7 +8,7 @@ import {
 	resolveProfile,
 } from '@atcute/bluesky-moderation';
 
-import { weightedIndex } from '@mary-ext/array-fns';
+import { uniqueBy, weightedIndex } from '@mary-ext/array-fns';
 
 import { clsx } from 'clsx';
 
@@ -348,10 +348,10 @@ export function Labels({
 	return (
 		<Pills.Row className={css.labels}>
 			{followedBy && <Pills.FollowsYou />}
-			{modui.alerts.map((alert) => (
+			{uniqueBy(modui.alerts, getBadgeKey).map((alert) => (
 				<Pills.Label cause={alert} key={getBadgeKey(alert)} />
 			))}
-			{modui.informs.map((inform) => (
+			{uniqueBy(modui.informs, getBadgeKey).map((inform) => (
 				<Pills.Label cause={inform} key={getBadgeKey(inform)} />
 			))}
 			{mutedOnlyReposts && <Pills.MutedOnlyReposts />}

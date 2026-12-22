@@ -7,6 +7,8 @@ import {
 } from '@atcute/bluesky-moderation';
 import type { ActorIdentifier } from '@atcute/lexicons';
 
+import { uniqueBy } from '@mary-ext/array-fns';
+
 import { cleanError } from '#/lib/errors';
 import { profileTarget } from '#/lib/routes/targets';
 
@@ -175,7 +177,7 @@ function Inner({
 
 			{isBlockedUser ? (
 				<div className={css.pills}>
-					{resolveProfile(moderation, 'view').alerts.map((cause) => (
+					{uniqueBy(resolveProfile(moderation, 'view').alerts, getBadgeKey).map((cause) => (
 						<Pills.Label cause={cause} disableDetailsDialog key={getBadgeKey(cause)} size="lg" />
 					))}
 				</div>
