@@ -139,7 +139,7 @@ export const Root = <Item,>({
 }: RootProps<Item>) => {
 	const inline = open === undefined;
 	const expanded = open ?? true;
-	const { mounted, onTransitionSettled } = usePresence(expanded, undefined);
+	const { mounted, onTransitionSettled } = usePresence(expanded);
 
 	const id = useId();
 	const inputId = `${id}input`;

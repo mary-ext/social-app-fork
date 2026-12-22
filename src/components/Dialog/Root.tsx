@@ -19,7 +19,7 @@ export function useDialogHandle<T = void>(): DialogHandle<T> {
 
 export type OpenChangeDetails = BaseDialog.OpenChangeDetails;
 
-export type RootProps<Payload = void> = Omit<BaseDialog.RootProps<Payload>, 'onOpenChangeComplete'>;
+export type RootProps<Payload = void> = BaseDialog.RootProps<Payload>;
 
 type RegisterBackHandler = (onBack: () => void) => () => void;
 

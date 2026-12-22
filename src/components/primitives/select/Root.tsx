@@ -50,7 +50,7 @@ export const Root = <Value,>({
 	const [openMethod, setOpenMethod] = useState<InputModality | null>(null);
 	const [openEntry, setOpenEntry] = useState<OpenEntry>();
 
-	const { mounted, onTransitionSettled } = usePresence(open, undefined);
+	const { mounted, onTransitionSettled } = usePresence(open);
 
 	const id = useId();
 	const anchorName = `--select-${CSS.escape(id)}`;

@@ -13,8 +13,6 @@ export type RootProps = {
 	defaultOpen?: boolean;
 	/** receives cancellable open/close requests. */
 	onOpenChange?: (open: boolean, details: OpenChangeDetails) => void;
-	/** receives the open state after animations finish. */
-	onOpenChangeComplete?: (open: boolean) => void;
 	/** prevents opening and hides an open tooltip. */
 	disabled?: boolean;
 	/** closes on trigger leave, after `closeDelay`, even when the pointer enters the popup. */
@@ -32,7 +30,6 @@ export const Root = ({
 	open,
 	defaultOpen = false,
 	onOpenChange,
-	onOpenChangeComplete,
 	disabled = false,
 	disableHoverablePopup = false,
 }: RootProps) => {
@@ -41,7 +38,6 @@ export const Root = ({
 		defaultOpen,
 		disabled,
 		onOpenChange,
-		onOpenChangeComplete,
 	});
 
 	const value: RootContextValue = {

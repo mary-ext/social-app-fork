@@ -28,8 +28,6 @@ export type RootProps = {
 	defaultOpen?: boolean;
 	/** receives cancellable open/close requests. */
 	onOpenChange?: (open: boolean, details: OpenChangeDetails) => void;
-	/** receives the open state after animations finish. */
-	onOpenChangeComplete?: (open: boolean) => void;
 	/** handle shared with detached triggers. */
 	handle?: Handle;
 };
@@ -40,20 +38,13 @@ export type RootProps = {
  * @param props menu parts, open state, and callbacks
  * @returns the menu parts without a wrapper element
  */
-export const Root = ({
-	children,
-	open: openProp,
-	defaultOpen = false,
-	onOpenChange,
-	onOpenChangeComplete,
-	handle,
-}: RootProps) => {
+export const Root = ({ children, open: openProp, defaultOpen = false, onOpenChange, handle }: RootProps) => {
 	const [open, setOpenState] = useControlled({
 		controlled: openProp,
 		default: defaultOpen,
 	});
 
-	const { mounted, onTransitionSettled } = usePresence(open, onOpenChangeComplete);
+	const { mounted, onTransitionSettled } = usePresence(open);
 
 	const [openEntry, setOpenEntry] = useState<OpenEntry | null>(null);
 	const [requestedTriggerId, setRequestedTriggerId] = useState<string | null>(null);

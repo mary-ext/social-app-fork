@@ -47,7 +47,7 @@ export const Root = ({
 	});
 
 	const rootRef = useRef<HTMLDetailsElement | null>(null);
-	const { mounted, onTransitionSettled } = usePresence(open, undefined);
+	const { mounted, onTransitionSettled } = usePresence(open);
 
 	const setOpen = useNonReactiveCallback((next: boolean, event: Event) => {
 		if (next === open || disabled) {

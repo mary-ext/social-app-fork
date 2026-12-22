@@ -13,12 +13,10 @@ export type CheckboxItemProps = RenderProps<'div'> & {
 	/** text matched by typeahead; defaults to the item's text content. */
 	label?: string;
 	disabled?: boolean;
-	/** closes the menu after a press; defaults to `false`. */
-	closeOnClick?: boolean;
 };
 
 /**
- * a controlled item that toggles a setting.
+ * a controlled item that toggles a setting, keeping the menu open.
  *
  * @param props checked state, behavior, and element props
  * @returns the item element; a `<div>` by default
@@ -30,10 +28,9 @@ export const CheckboxItem = ({
 	onCheckedChange,
 	label,
 	disabled = false,
-	closeOnClick = false,
 	...elementProps
 }: CheckboxItemProps) => {
-	const item = useMenuItem({ label, disabled, closeOnClick });
+	const item = useMenuItem({ label, disabled, closeOnClick: false });
 
 	const element = useRender({
 		tag: 'div',

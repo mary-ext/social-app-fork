@@ -20,7 +20,7 @@ export type StandaloneProps = RenderProps<'div'> & {
  * @returns the panel element; a `<div>` by default, or `null` while collapsed
  */
 export const Standalone = ({ open, ...props }: StandaloneProps) => {
-	const { mounted, onTransitionSettled } = usePresence(open, undefined);
+	const { mounted, onTransitionSettled } = usePresence(open);
 	return mounted ? (
 		<MountedStandalone {...props} open={open} onTransitionSettled={onTransitionSettled} />
 	) : null;

@@ -19,8 +19,6 @@ export type TriggerProps = Omit<RenderProps<'button'>, 'ref'> & {
 	delay?: number;
 	/** delay after pointer leave, in milliseconds. hoverable popups allow extra time to cross the gap. */
 	closeDelay?: number;
-	/** closes on pointer or keyboard activation. */
-	closeOnClick?: boolean;
 	/** prevents opening from this trigger. to disable the DOM element, pass `disabled` through `render`. */
 	disabled?: boolean;
 };
@@ -36,7 +34,6 @@ export const Trigger = ({
 	ref,
 	delay = OPEN_DELAY,
 	closeDelay = 0,
-	closeOnClick = true,
 	disabled: disabledProp,
 	...elementProps
 }: TriggerProps) => {
@@ -64,10 +61,8 @@ export const Trigger = ({
 	};
 
 	const press = (event: MouseEvent) => {
-		if (closeOnClick) {
-			blockedRef.current = true;
-			setOpen(false, 'trigger-press', event.nativeEvent);
-		}
+		blockedRef.current = true;
+		setOpen(false, 'trigger-press', event.nativeEvent);
 	};
 
 	let internalProps: HTMLAttributes<HTMLElement> = {};

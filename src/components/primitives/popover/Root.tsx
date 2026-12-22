@@ -32,8 +32,6 @@ export type RootProps = {
 	defaultOpen?: boolean;
 	/** receives cancellable open/close requests. */
 	onOpenChange?: (open: boolean, details: OpenChangeDetails) => void;
-	/** receives the open state after animations finish. */
-	onOpenChangeComplete?: (open: boolean) => void;
 	/**
 	 * makes outside content inert and locks scrolling; defaults to `true`. hover opens remain non-modal.
 	 * include a `Close` for touch screen reader users.
@@ -54,7 +52,6 @@ export const Root = ({
 	open: openProp,
 	defaultOpen = false,
 	onOpenChange,
-	onOpenChangeComplete,
 	modal: modalProp = true,
 	handle,
 }: RootProps) => {
@@ -63,7 +60,7 @@ export const Root = ({
 		default: defaultOpen,
 	});
 
-	const { mounted, onTransitionSettled } = usePresence(open, onOpenChangeComplete);
+	const { mounted, onTransitionSettled } = usePresence(open);
 
 	const [openReason, setOpenReason] = useState<OpenChangeReason | null>(null);
 	const [activeTrigger, setActiveTrigger] = useState<HTMLElement | null>(null);

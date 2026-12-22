@@ -16,7 +16,6 @@ export type HoverPopupRootOptions<Reason extends string> = {
 	/** prevents opening and hides an open popup. */
 	disabled: boolean;
 	onOpenChange: ((open: boolean, details: ChangeDetails<Reason | HoverDismissReason>) => void) | undefined;
-	onOpenChangeComplete: ((open: boolean) => void) | undefined;
 };
 
 export type HoverPopupState<Reason extends string> = {
@@ -45,12 +44,11 @@ export const useHoverPopupRoot = <Reason extends string>({
 	defaultOpen,
 	disabled,
 	onOpenChange,
-	onOpenChangeComplete,
 }: HoverPopupRootOptions<Reason>): HoverPopupState<Reason> => {
 	const [openState, setOpenState] = useControlled({ controlled: openProp, default: defaultOpen });
 	const open = !disabled && openState;
 
-	const { mounted, onTransitionSettled } = usePresence(open, onOpenChangeComplete);
+	const { mounted, onTransitionSettled } = usePresence(open);
 
 	const blockedRef = useRef(false);
 	const openReasonRef = useRef<Reason | HoverDismissReason | null>(null);

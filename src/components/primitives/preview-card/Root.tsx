@@ -16,8 +16,6 @@ export type RootProps = {
 	defaultOpen?: boolean;
 	/** receives cancellable open/close requests. */
 	onOpenChange?: (open: boolean, details: OpenChangeDetails) => void;
-	/** receives the open state after animations finish. */
-	onOpenChangeComplete?: (open: boolean) => void;
 };
 
 /**
@@ -26,19 +24,12 @@ export type RootProps = {
  * @param props preview card parts, open state, and callbacks
  * @returns the preview card parts without a wrapper element
  */
-export const Root = ({
-	children,
-	open,
-	defaultOpen = false,
-	onOpenChange,
-	onOpenChangeComplete,
-}: RootProps) => {
+export const Root = ({ children, open, defaultOpen = false, onOpenChange }: RootProps) => {
 	const popup = useHoverPopupRoot<OpenChangeReason>({
 		open,
 		defaultOpen,
 		disabled: false,
 		onOpenChange,
-		onOpenChangeComplete,
 	});
 	const closeDelayRef = useRef(0);
 

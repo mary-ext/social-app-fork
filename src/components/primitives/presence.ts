@@ -1,6 +1,4 @@
-import { type RefObject, useLayoutEffect, useState } from 'react';
-
-import { useNonReactiveCallback } from '#/lib/hooks/use-non-reactive-callback';
+import { type RefObject, useCallback, useLayoutEffect, useState } from 'react';
 
 import { type DataAttributes, dataAttributes } from './data-attributes';
 
@@ -24,24 +22,21 @@ export const getTriggerAttributes = (open: boolean): DataAttributes => {
  * keeps a popup mounted until its exit transitions finish.
  *
  * @param open current open state
- * @param onOpenChangeComplete receives the open state once its transitions finish
  * @returns whether the popup is mounted, and the callback to pass to {@link useTransitionsSettled}
  */
 export const usePresence = (
 	open: boolean,
-	onOpenChangeComplete: ((open: boolean) => void) | undefined,
 ): { mounted: boolean; onTransitionSettled: (open: boolean) => void } => {
 	const [present, setPresent] = useState(open);
 	if (open && !present) {
 		setPresent(true);
 	}
 
-	const onTransitionSettled = useNonReactiveCallback((settledOpen: boolean) => {
+	const onTransitionSettled = useCallback((settledOpen: boolean) => {
 		if (!settledOpen) {
 			setPresent(false);
 		}
-		onOpenChangeComplete?.(settledOpen);
-	});
+	}, []);
 
 	return { mounted: open || present, onTransitionSettled };
 };

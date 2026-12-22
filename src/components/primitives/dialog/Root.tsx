@@ -27,8 +27,6 @@ export type RootProps<Payload = void> = {
 	defaultOpen?: boolean;
 	/** receives cancellable open/close requests. */
 	onOpenChange?: (open: boolean, details: OpenChangeDetails) => void;
-	/** receives the open state after animations finish. */
-	onOpenChangeComplete?: (open: boolean) => void;
 	/** prevents presses outside the popup from closing the dialog. */
 	disablePointerDismissal?: boolean;
 	/** handle shared with detached triggers. */
@@ -46,7 +44,6 @@ export const Root = <Payload = void,>({
 	open: openProp,
 	defaultOpen = false,
 	onOpenChange,
-	onOpenChangeComplete,
 	disablePointerDismissal = false,
 	handle,
 }: RootProps<Payload>) => {
@@ -55,7 +52,7 @@ export const Root = <Payload = void,>({
 		default: defaultOpen,
 	});
 
-	const { mounted, onTransitionSettled } = usePresence(open, onOpenChangeComplete);
+	const { mounted, onTransitionSettled } = usePresence(open);
 
 	const [activeTrigger, setActiveTrigger] = useState<OpenChangeRequest['trigger'] | null>(null);
 	const [payload, setPayload] = useState<Payload | undefined>(undefined);
