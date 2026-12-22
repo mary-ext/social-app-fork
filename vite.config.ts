@@ -126,9 +126,9 @@ export default defineConfig(({ command, mode }) => {
 		environments: {
 			client: {
 				build: {
-					// TODO: switch back to lightningcss once it parses anchored container queries.
-					// https://github.com/parcel-bundler/lightningcss/issues/1176
-					cssMinify: 'esbuild',
+					// the default target rewrites `light-dark()` in terms of `color-scheme`, which index.html sets
+					// outside the bundled CSS. keep in step with browserslist.
+					cssTarget: ['chrome160', 'firefox161', 'safari27'],
 					// prevent content hashes from cascading through importers.
 					chunkImportMap: isBuild,
 					modulePreload: { polyfill: false },

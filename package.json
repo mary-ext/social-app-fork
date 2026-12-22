@@ -79,7 +79,6 @@
 		"@vitejs/plugin-react": "^6.3.1",
 		"cf": "^1.2.0",
 		"emojibase-data": "^18.0.0",
-		"esbuild": "^0.28.2",
 		"eslint-plugin-bsky-internal": "link:eslint",
 		"oxc-transform-react": "^0.163.0",
 		"oxfmt": "^0.83.0",
