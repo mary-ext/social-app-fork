@@ -1,12 +1,12 @@
 'use no memo'; // composition props usually invalidate the generated wrapper caches
 
-import { type HTMLAttributes, type MouseEvent, useContext, useLayoutEffect, useRef } from 'react';
+import { type HTMLAttributes, useContext, useLayoutEffect, useRef } from 'react';
 
 import { isMouseLike } from '#/lib/browser/input-modality';
 
 import { dataAttributes } from '../data-attributes';
 import { isHoverMove } from '../list-navigation';
-import { mergeProps, type PrimitiveEvent } from '../merge-props';
+import { disabledClickGuard, mergeProps } from '../merge-props';
 import { type RenderProps, useRender } from '../render';
 import { ITEM_SELECTOR, ItemSelectedContext, RowContext, useHighlighted, useRootContext } from './shared';
 
@@ -17,13 +17,6 @@ export type ItemProps = RenderProps<'div'> & {
 	index?: number;
 	/** keeps the item highlightable, but ignores presses. */
 	disabled?: boolean;
-};
-
-const disabledGuard = {
-	onClick(event: PrimitiveEvent<MouseEvent<HTMLElement>>) {
-		event.preventDefault();
-		event.preventPrimitiveHandler();
-	},
 };
 
 /**
@@ -92,7 +85,7 @@ export const Item = ({
 			dataAttributes({ selected, highlighted, disabled }),
 			internalProps,
 			elementProps,
-			disabled ? disabledGuard : undefined,
+			disabled ? disabledClickGuard : undefined,
 		),
 	});
 

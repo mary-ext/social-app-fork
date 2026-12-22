@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, CSSProperties, JSX, SyntheticEvent } from 'react';
+import type { ComponentPropsWithRef, CSSProperties, JSX, MouseEvent, SyntheticEvent } from 'react';
 
 import { clsx } from 'clsx';
 
@@ -16,6 +16,14 @@ type WithPrimitiveEvent<T> = T extends (event: infer E) => infer R
 		? (event: PrimitiveEvent<E>) => R
 		: T
 	: T;
+
+/** ignores clicks on `aria-disabled` elements. merge after consumer props to run first. */
+export const disabledClickGuard = {
+	onClick(event: PrimitiveEvent<MouseEvent<HTMLElement>>) {
+		event.preventDefault();
+		event.preventPrimitiveHandler();
+	},
+};
 
 /** element props whose handlers receive {@link PrimitiveEvent}s. */
 export type MergeableProps<T extends keyof JSX.IntrinsicElements> = {

@@ -1,20 +1,13 @@
-import type { HTMLAttributes, MouseEvent } from 'react';
+import type { HTMLAttributes } from 'react';
 
 import { listItemProps, useItemHighlight } from '../list-navigation';
-import type { PrimitiveEvent } from '../merge-props';
+import { disabledClickGuard } from '../merge-props';
 import { useRootContext } from './shared';
 
 export type MenuItemOptions = {
 	label: string | undefined;
 	disabled: boolean;
 	closeOnClick: boolean;
-};
-
-const disabledGuard = {
-	onClick(event: PrimitiveEvent<MouseEvent<HTMLElement>>) {
-		event.preventDefault();
-		event.preventPrimitiveHandler();
-	},
 };
 
 /**
@@ -31,7 +24,7 @@ export const useMenuItem = ({
 }: MenuItemOptions): {
 	highlighted: boolean;
 	props: HTMLAttributes<HTMLElement>;
-	guardProps: typeof disabledGuard | undefined;
+	guardProps: typeof disabledClickGuard | undefined;
 } => {
 	const { setOpen } = useRootContext();
 	const { highlighted, highlightProps } = useItemHighlight();
@@ -56,5 +49,5 @@ export const useMenuItem = ({
 		},
 	};
 
-	return { highlighted, props, guardProps: disabled ? disabledGuard : undefined };
+	return { highlighted, props, guardProps: disabled ? disabledClickGuard : undefined };
 };
