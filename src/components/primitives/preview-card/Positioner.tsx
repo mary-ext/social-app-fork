@@ -39,7 +39,7 @@ const MountedPositioner = ({
 	collisionPadding = COLLISION_PADDING,
 	...elementProps
 }: PositionerProps) => {
-	const { open, anchorName, triggerRef, positionerRef, setOpen, onTransitionSettled } = useRootContext();
+	const { open, triggerRef, positionerRef, setOpen, onTransitionSettled } = useRootContext();
 
 	useAnchoredPositioner(positionerRef, open, onTransitionSettled);
 
@@ -49,7 +49,7 @@ const MountedPositioner = ({
 		// oxlint-disable-next-line react/refs -- the trigger commits before the positioner mounts
 		refs: [ref, positionerRef, showInTopLayer(open, triggerRef.current)],
 		props: mergeProps<'div'>(
-			getPositionerProps(open, { anchorName, side, align, sideOffset, collisionPadding }),
+			getPositionerProps(open, { side, align, sideOffset, collisionPadding }),
 			{
 				...getHintProps((event) => setOpen(false, 'light-dismiss', event)),
 				inert: !open,

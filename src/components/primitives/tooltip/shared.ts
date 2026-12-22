@@ -17,7 +17,6 @@ export type OpenChangeDetails = ChangeDetails<OpenChangeReason>;
 export type RootContextValue = HoverPopupState<OpenChangeReason> & {
 	disabled: boolean;
 	disableHoverablePopup: boolean;
-	anchorName: string;
 };
 
 export const RootContext = createContext<RootContextValue | null>(null);

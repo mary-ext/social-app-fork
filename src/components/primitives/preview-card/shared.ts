@@ -14,7 +14,6 @@ export type OpenChangeReason =
 export type OpenChangeDetails = ChangeDetails<OpenChangeReason>;
 
 export type RootContextValue = HoverPopupState<OpenChangeReason> & {
-	anchorName: string;
 	/** hovered trigger's `closeDelay`. */
 	closeDelayRef: RefObject<number>;
 	/** schedules a close only for hover-opened cards. */

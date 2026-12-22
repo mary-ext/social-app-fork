@@ -4,7 +4,7 @@ import { type HTMLAttributes, type MouseEvent, type PointerEvent, type Ref, useR
 
 import { isMouseLike } from '#/lib/browser/input-modality';
 
-import { HOVERABLE_GRACE, useAnchorName } from '../anchored-popup';
+import { HOVERABLE_GRACE } from '../anchored-popup';
 import { isFocusLeaving } from '../hover-popup';
 import { mergeProps } from '../merge-props';
 import { getTriggerAttributes } from '../presence';
@@ -40,12 +40,10 @@ export const Trigger = ({
 	disabled: disabledProp,
 	...elementProps
 }: TriggerProps) => {
-	const { open, mounted, blockedRef, triggerRef, positionerRef, anchorName, setOpen, timeout, ...ctx } =
-		useRootContext();
+	const { open, blockedRef, triggerRef, positionerRef, setOpen, timeout, ...ctx } = useRootContext();
 	const disabled = disabledProp ?? ctx.disabled;
 
 	const lastMoveRef = useRef(0);
-	const anchorRef = useAnchorName(mounted ? anchorName : undefined);
 
 	// check the last movement when the timer fires to avoid restarting it on every move.
 	const rest = (event: PointerEvent) => {
@@ -134,7 +132,7 @@ export const Trigger = ({
 	return useRender({
 		tag: 'button',
 		render,
-		refs: [ref, triggerRef, anchorRef],
+		refs: [ref, triggerRef],
 		// oxlint-disable-next-line react/refs -- the handlers only read refs when events fire
 		props: mergeProps<'button'>(getTriggerAttributes(open), internalProps, elementProps),
 	});

@@ -33,7 +33,7 @@ const MountedPositioner = ({
 	sideOffset = 0,
 	...elementProps
 }: PositionerProps) => {
-	const { open, disableHoverablePopup, anchorName, positionerRef, setOpen, onTransitionSettled } =
+	const { open, disableHoverablePopup, triggerRef, positionerRef, setOpen, onTransitionSettled } =
 		useRootContext();
 
 	useAnchoredPositioner(positionerRef, open, onTransitionSettled);
@@ -41,9 +41,10 @@ const MountedPositioner = ({
 	return useRender({
 		tag: 'div',
 		render,
-		refs: [ref, positionerRef, showInTopLayer(open)],
+		// oxlint-disable-next-line react/refs -- the trigger commits before the positioner mounts
+		refs: [ref, positionerRef, showInTopLayer(open, triggerRef.current)],
 		props: mergeProps<'div'>(
-			getPositionerProps(open, { anchorName, side, align, sideOffset, collisionPadding: 0 }),
+			getPositionerProps(open, { side, align, sideOffset, collisionPadding: 0 }),
 			{
 				...getHintProps((event) => setOpen(false, 'light-dismiss', event)),
 				// a popup that can't be hovered must not intercept the pointer either.

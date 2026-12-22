@@ -1,6 +1,6 @@
 'use no memo';
 
-import { type ReactNode, useId, useRef } from 'react';
+import { type ReactNode, useRef } from 'react';
 
 import { useNonReactiveCallback } from '#/lib/hooks/use-non-reactive-callback';
 
@@ -53,7 +53,6 @@ export const Root = ({
 
 	const value: RootContextValue = {
 		...popup,
-		anchorName: `--preview-card-${CSS.escape(useId())}`,
 		closeDelayRef,
 		startHoverClose,
 	};

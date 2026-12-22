@@ -39,7 +39,7 @@ const getCollisionPaddingLength = (padding: CollisionPadding, edge: Side): strin
  * supplies placement props for the `autoPositioner` class.
  *
  * @param open whether the popup is open
- * @param placement anchor name and placement
+ * @param placement placement, and the anchor's name for modal dialogs, which can't take a `source`
  * @returns open-state attributes, `data-side`, `data-align`, and the anchoring style
  */
 export const getPositionerProps = (
@@ -51,7 +51,8 @@ export const getPositionerProps = (
 		sideOffset,
 		collisionPadding,
 	}: Required<PlacementProps> & {
-		anchorName: string;
+		/** omit for popovers anchored to their `source`. */
+		anchorName?: string;
 	},
 ): DataAttributes & { style: CSSProperties } => {
 	return {

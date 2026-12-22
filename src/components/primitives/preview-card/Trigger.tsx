@@ -4,7 +4,6 @@ import type { HTMLAttributes, Ref } from 'react';
 
 import { isMouseLike } from '#/lib/browser/input-modality';
 
-import { useAnchorName } from '../anchored-popup';
 import { isFocusLeaving } from '../hover-popup';
 import { mergeProps } from '../merge-props';
 import { getTriggerAttributes } from '../presence';
@@ -35,20 +34,8 @@ export const Trigger = ({
 	closeDelay = CLOSE_DELAY,
 	...elementProps
 }: TriggerProps) => {
-	const {
-		open,
-		mounted,
-		anchorName,
-		blockedRef,
-		closeDelayRef,
-		triggerRef,
-		positionerRef,
-		setOpen,
-		startHoverClose,
-		timeout,
-	} = useRootContext();
-
-	const anchorRef = useAnchorName(mounted ? anchorName : undefined);
+	const { open, blockedRef, closeDelayRef, triggerRef, positionerRef, setOpen, startHoverClose, timeout } =
+		useRootContext();
 
 	const scheduleOpen = (reason: OpenChangeReason, event: Event) => {
 		if (open) {
@@ -101,7 +88,7 @@ export const Trigger = ({
 	return useRender({
 		tag: 'a',
 		render,
-		refs: [ref, triggerRef, anchorRef],
+		refs: [ref, triggerRef],
 		// oxlint-disable-next-line react/refs -- the handlers only read refs when events fire
 		props: mergeProps<'a'>(getTriggerAttributes(open), internalProps, elementProps),
 	});

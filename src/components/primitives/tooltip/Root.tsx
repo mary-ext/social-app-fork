@@ -1,6 +1,6 @@
 'use no memo'; // composition props usually invalidate the generated wrapper caches
 
-import { type ReactNode, useId } from 'react';
+import type { ReactNode } from 'react';
 
 import { useHoverPopupRoot } from '../hover-popup';
 import { type OpenChangeDetails, type OpenChangeReason, RootContext, type RootContextValue } from './shared';
@@ -48,7 +48,6 @@ export const Root = ({
 		...popup,
 		disabled,
 		disableHoverablePopup,
-		anchorName: `--tooltip-${CSS.escape(useId())}`,
 	};
 
 	return <RootContext.Provider value={value}>{children}</RootContext.Provider>;
