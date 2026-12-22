@@ -1,7 +1,5 @@
 export { Action, type ActionProps } from './Action';
-export { Close, type CloseProps } from './Close';
 export { Content, type ContentProps } from './Content';
-export { Description, type DescriptionProps } from './Description';
 export {
 	createToastManager,
 	type ToastAddOptions,
