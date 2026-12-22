@@ -4,7 +4,7 @@ import { type HTMLAttributes, useRef } from 'react';
 
 import { useConstant } from '#/lib/hooks/use-constant';
 
-import { focusWithVisibility, getNextTabbable } from '../focus';
+import { focusWithVisibility } from '../focus';
 import { createTypeahead, getListItems, getListNavigationProps } from '../list-navigation';
 import { mergeProps } from '../merge-props';
 import { getOpenAttributes } from '../presence';
@@ -26,11 +26,9 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 	const { open, setOpen } = ctx;
 	const popupRef = useRef<HTMLDivElement | null>(null);
 	const typeahead = useConstant(createTypeahead);
-	const tabbedOutRef = useRef(false);
 
 	useModalFocus(open, ctx.positionerRef, {
 		initial() {
-			tabbedOutRef.current = false;
 			const popup = popupRef.current;
 			if (!popup) {
 				return;
@@ -51,13 +49,7 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 		},
 		final() {
 			const trigger = ctx.activeTrigger;
-			if (!trigger) {
-				return;
-			}
-			const next = tabbedOutRef.current ? getNextTabbable(trigger, ctx.positionerRef.current) : undefined;
-			if (next) {
-				next.focus();
-			} else {
+			if (trigger) {
 				focusWithVisibility(trigger, {
 					preventScroll: true,
 					focusVisible: ctx.closeMethodRef.current === 'keyboard',
@@ -86,10 +78,11 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 					return;
 				}
 				case 'Tab': {
-					// close before moving focus; a modal menu leaves nothing else tabbable.
-					event.preventDefault();
-					tabbedOutRef.current = !event.shiftKey;
-					setOpen(false, { reason: 'focus-out', event: event.nativeEvent });
+					// let Tab advance from the restored trigger focus; keep Shift+Tab on the trigger.
+					const closed = setOpen(false, { reason: 'focus-out', event: event.nativeEvent });
+					if (event.shiftKey || !closed) {
+						event.preventDefault();
+					}
 					return;
 				}
 			}
@@ -101,7 +94,6 @@ export const Popup = ({ render, ref, ...elementProps }: PopupProps) => {
 		tag: 'div',
 		render,
 		refs: [ref, popupRef],
-		// oxlint-disable-next-line react/refs -- the handlers only read refs when events fire
 		props: mergeProps<'div'>(getOpenAttributes(open), internalProps, elementProps),
 	});
 };

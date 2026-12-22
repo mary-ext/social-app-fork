@@ -48,25 +48,6 @@ export const getFirstTabbable = (container: HTMLElement): HTMLElement => {
 };
 
 /**
- * @param reference element to start from
- * @param exclude subtree to skip
- * @returns the first tabbable element after the reference in tree order
- */
-export const getNextTabbable = (reference: Element, exclude: Element | null): HTMLElement | undefined => {
-	// test position before tabbability, which resolves styles.
-	return document.body
-		.querySelectorAll<HTMLElement>(CANDIDATES)
-		.values()
-		.find(
-			(el) =>
-				!!(reference.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-				!reference.contains(el) &&
-				!exclude?.contains(el) &&
-				isTabbable(el),
-		);
-};
-
-/**
  * call before containing popups close; their triggers' `aria-controls` links disappear on close.
  *
  * @param opener element that opened the popup
