@@ -233,7 +233,7 @@ export function List<ItemT>({
 				observer.observe(node);
 				return () => observer.disconnect();
 			}}
-			className={css.container}
+			className={css.container({ virtualized: virtualize })}
 			onFocus={
 				keyboardNavigation
 					? (ev) => {
