@@ -14,6 +14,7 @@ import { POPUP_SELECTOR } from '#/lib/browser/interactive';
 import * as Dialog from '#/components/Dialog';
 import { useDialogBackHandler } from '#/components/Dialog/Root';
 import * as styles from '#/components/Navigator.css';
+import { isUnclaimedEscape } from '#/components/primitives/top-layer';
 
 /** maps each route name to its params, or `undefined` for a route that takes none. */
 export type RouteMap = { [name: string]: object | undefined };
@@ -106,15 +107,14 @@ export const createNavigator = <Routes extends RouteMap>() => {
 		};
 
 		const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-			if (e.key !== 'Escape' || e.nativeEvent.isComposing || !canGoBack) {
+			if (!canGoBack || !isUnclaimedEscape(e.nativeEvent)) {
 				return;
 			}
-			// leave Escape to nested popups and dialogs.
+			// leave Escape to nested popups and dialogs, but not the one enclosing this navigator.
 			if (
-				e.defaultPrevented ||
 				!(e.target instanceof Element) ||
 				!e.currentTarget.contains(e.target) ||
-				e.target.closest(POPUP_SELECTOR)
+				e.target.closest(POPUP_SELECTOR) !== e.currentTarget.closest(POPUP_SELECTOR)
 			) {
 				return;
 			}
