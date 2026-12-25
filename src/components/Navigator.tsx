@@ -1,20 +1,9 @@
-import {
-	createContext,
-	type KeyboardEvent,
-	type ReactNode,
-	use,
-	useLayoutEffect,
-	useRef,
-	useState,
-} from 'react';
+import { createContext, type ReactNode, use, useLayoutEffect, useRef, useState } from 'react';
 
 import { getInputModality } from '#/lib/browser/input-modality';
-import { POPUP_SELECTOR } from '#/lib/browser/interactive';
 
 import * as Dialog from '#/components/Dialog';
 import { useDialogBackHandler } from '#/components/Dialog/Root';
-import * as styles from '#/components/Navigator.css';
-import { isUnclaimedEscape } from '#/components/primitives/top-layer';
 
 /** maps each route name to its params, or `undefined` for a route that takes none. */
 export type RouteMap = { [name: string]: object | undefined };
@@ -63,10 +52,9 @@ const BaseContext = createContext<Pick<Navigator<RouteMap>, 'canGoBack' | 'key' 
 BaseContext.displayName = 'NavigatorBaseContext';
 
 /**
- * creates an in-memory navigation stack for a dialog or popover.
+ * creates an in-memory navigation stack for a dialog.
  *
- * Escape goes back when history is available, as does Android back inside `Dialog.Root`. at the first route,
- * both retain their normal dismissal behavior.
+ * Escape and Android back return to the previous route. at the first route, both dismiss the dialog as usual.
  *
  * @returns the `Provider` and a `useNavigator` hook typed against `Routes`
  */
@@ -106,31 +94,9 @@ export const createNavigator = <Routes extends RouteMap>() => {
 			},
 		};
 
-		const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-			if (!canGoBack || !isUnclaimedEscape(e.nativeEvent)) {
-				return;
-			}
-			// leave Escape to nested popups and dialogs, but not the one enclosing this navigator.
-			if (
-				!(e.target instanceof Element) ||
-				!e.currentTarget.contains(e.target) ||
-				e.target.closest(POPUP_SELECTOR) !== e.currentTarget.closest(POPUP_SELECTOR)
-			) {
-				return;
-			}
-			// consume Escape before document handlers or the enclosing dialog can act on it.
-			e.stopPropagation();
-			e.preventDefault();
-			pop();
-		};
-
 		return (
 			<BaseContext.Provider value={navigator}>
-				<Context.Provider value={navigator}>
-					<div className={styles.root} onKeyDown={onKeyDown}>
-						{children}
-					</div>
-				</Context.Provider>
+				<Context.Provider value={navigator}>{children}</Context.Provider>
 			</BaseContext.Provider>
 		);
 	};
@@ -161,7 +127,7 @@ export function BackOrCloseButton() {
 	const { canGoBack, key, pop } = navigator;
 	const ref = useRef<HTMLButtonElement>(null);
 
-	// focus would otherwise fall to the body, outside the navigator's Escape handler.
+	// focus would otherwise fall to the body, outside the dialog.
 	useLayoutEffect(() => {
 		if (key === 0) {
 			return;
